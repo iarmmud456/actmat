@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario de Matemáticas: Números Decimales e Irracionales</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- jsPDF CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- ENCABEZADO INSTITUCIONAL -->
+    <header class="bg-slate-900 text-white border-b-4 border-indigo-500 shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white text-xl shadow-inner flex-shrink-0">
+                    <i class="fa-solid fa-square-root-variable"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold leading-tight tracking-tight">
+                        Cuestionario de Matemáticas: Números Decimales e Irracionales
+                    </h1>
+                    <p class="text-xs text-slate-300 hidden sm:block">
+                        Evaluación Académica &bull; 5 Bloques Temáticos &bull; 50 Preguntas
+                    </p>
+                </div>
+            </div>
+
+            <!-- Indicadores activos durante el examen -->
+            <div id="header-exam-indicators" class="hidden flex items-center space-x-3 sm:space-x-4">
+                <div class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl flex items-center space-x-2 text-amber-400 font-mono text-sm shadow-inner" title="Tiempo transcurrido">
+                    <i class="fa-regular fa-clock"></i>
+                    <span id="live-timer" class="font-bold tracking-wider">00:00</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-2 bg-slate-800 border border-slate-700 px-3.5 py-1.5 rounded-xl text-xs">
+                    <i class="fa-solid fa-user-graduate text-indigo-400"></i>
+                    <span id="header-student-label" class="font-semibold text-slate-200">--</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="max-w-7xl mx-auto px-4 py-6 sm:px-6 flex-grow w-full">
+
+        <!-- ========================================================= -->
+        <!-- PANTALLA 1: FORMULARIO DE IDENTIFICACIÓN INICIAL          -->
+        <!-- ========================================================= -->
+        <section id="screen-register" class="max-w-3xl mx-auto my-4 sm:my-8">
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <!-- Cabecera de tarjeta -->
+                <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 px-6 py-8 sm:px-10 text-white">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 mb-3">
+                                <i class="fa-solid fa-graduation-cap mr-1.5"></i> Unidad Didáctica de Matemáticas
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                                Identificación del Alumno/a
+                            </h2>
+                            <p class="text-slate-300 text-sm mt-1.5">
+                                Completa todos los campos obligatorios para iniciar la prueba de evaluación.
+                            </p>
+                        </div>
+                        <div class="w-16 h-16 rounded-2xl bg-indigo-600/30 border border-indigo-400/30 flex items-center justify-center text-3xl text-indigo-300 flex-shrink-0">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cuerpo del formulario -->
+                <form id="register-form" novalidate onsubmit="handleRegisterSubmit(event)" class="p-6 sm:p-10 space-y-6">
+                    <!-- Banner general de error de validación -->
+                    <div id="form-error-banner" class="hidden bg-red-50 border-l-4 border-red-600 p-4 rounded-r-xl flex items-start space-x-3" role="alert">
+                        <i class="fa-solid fa-circle-exclamation text-red-600 mt-0.5"></i>
+                        <div class="text-sm text-red-800">
+                            <p class="font-bold">Faltan datos obligatorios</p>
+                            <p>Por favor, revisa los campos marcados en rojo antes de comenzar el cuestionario.</p>
+                        </div>
+                    </div>
+
+                    <!-- Campo 1: Nombre completo -->
+                    <div>
+                        <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1.5">
+                            Nombre completo del alumno/a <span class="text-red-600">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input
+                                type="text"
+                                id="student-name"
+                                name="studentName"
+                                autocomplete="name"
+                                placeholder="Ej. Laura Martínez Gómez"
+                                oninput="clearFieldError('student-name', 'error-student-name')"
+                                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                            >
+                        </div>
+                        <p id="error-student-name" class="hidden text-xs font-semibold text-red-600 mt-1.5 flex items-center">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i> El nombre completo del alumno/a es obligatorio.
+                        </p>
+                    </div>
+
+                    <!-- Campos 2 y 3 en grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Campo 2: Curso / Grupo -->
+                        <div>
+                            <label for="student-group" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                Curso / Grupo <span class="text-red-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                    <i class="fa-solid fa-users-line"></i>
+                                </span>
+                                <input
+                                    type="text"
+                                    id="student-group"
+                                    name="studentGroup"
+                                    placeholder="Ej. 2º ESO A"
+                                    oninput="clearFieldError('student-group', 'error-student-group')"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                >
+                            </div>
+                            <p id="error-student-group" class="hidden text-xs font-semibold text-red-600 mt-1.5 flex items-center">
+                                <i class="fa-solid fa-triangle-exclamation mr-1"></i> Indica tu curso y grupo (ej. 2º ESO A).
+                            </p>
+                        </div>
+
+                        <!-- Campo 3: Centro Educativo -->
+                        <div>
+                            <label for="student-school" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                Centro Educativo <span class="text-red-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                    <i class="fa-solid fa-school"></i>
+                                </span>
+                                <input
+                                    type="text"
+                                    id="student-school"
+                                    name="studentSchool"
+                                    placeholder="Ej. IES Sierra Morena"
+                                    oninput="clearFieldError('student-school', 'error-student-school')"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                                >
+                            </div>
+                            <p id="error-student-school" class="hidden text-xs font-semibold text-red-600 mt-1.5 flex items-center">
+                                <i class="fa-solid fa-triangle-exclamation mr-1"></i> El nombre del centro educativo es obligatorio.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Información estructurada del examen -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center space-x-2 text-slate-900 font-bold text-sm">
+                            <i class="fa-solid fa-circle-info text-indigo-600 text-base"></i>
+                            <span>Estructura y Características del Examen</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-start space-x-2.5">
+                                <i class="fa-solid fa-layer-group text-indigo-600 mt-0.5 text-sm"></i>
+                                <div>
+                                    <p class="font-bold text-slate-900">50 Preguntas en 5 Bloques</p>
+                                    <p class="text-slate-500 mt-0.5">10 preguntas por cada bloque temático de la unidad.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-start space-x-2.5">
+                                <i class="fa-solid fa-shuffle text-emerald-600 mt-0.5 text-sm"></i>
+                                <div>
+                                    <p class="font-bold text-slate-900">Aleatorización Fisher-Yates</p>
+                                    <p class="text-slate-500 mt-0.5">Orden aleatorio de preguntas y opciones (A, B, C, D) en cada sesión.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-start space-x-2.5">
+                                <i class="fa-solid fa-stopwatch text-amber-600 mt-0.5 text-sm"></i>
+                                <div>
+                                    <p class="font-bold text-slate-900">Cronómetro y Navegador</p>
+                                    <p class="text-slate-500 mt-0.5">Control del tiempo en vivo y acceso directo a las 50 preguntas.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-start space-x-2.5">
+                                <i class="fa-solid fa-file-pdf text-red-600 mt-0.5 text-sm"></i>
+                                <div>
+                                    <p class="font-bold text-slate-900">Informe PDF Descargable</p>
+                                    <p class="text-slate-500 mt-0.5">Calificación sobre 10, desglose por bloques y corrección detallada.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-200 text-xs text-slate-600">
+                            <p class="font-semibold text-slate-800 mb-1">Contenidos evaluados:</p>
+                            <ol class="list-decimal list-inside space-y-0.5 text-slate-600">
+                                <li>Fracciones y expresiones decimales de una fracción</li>
+                                <li>Comparación y ordenación de decimales</li>
+                                <li>Operaciones con decimales</li>
+                                <li>Identificación de irracionales</li>
+                                <li>Problemas de aplicación</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold py-4 px-6 rounded-xl shadow-lg shadow-indigo-600/25 transition-all flex items-center justify-center space-x-2.5 text-base cursor-pointer"
+                    >
+                        <span>Comenzar Cuestionario de 50 Preguntas</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PANTALLA 2: REALIZACIÓN DEL CUESTIONARIO                  -->
+        <!-- ========================================================= -->
+        <section id="screen-quiz" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- COLUMNA IZQUIERDA (8 cols): TARJETA DE PREGUNTA -->
+            <div class="lg:col-span-8 space-y-5">
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                    <!-- Barra superior de progreso -->
+                    <div class="bg-slate-50 px-5 py-4 sm:px-7 border-b border-slate-200 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="quiz-q-counter" class="bg-indigo-600 text-white font-bold text-xs px-3 py-1 rounded-full tracking-wide">
+                                    Pregunta 1 de 50
+                                </span>
+                                <span id="quiz-block-badge" class="bg-slate-200 text-slate-700 font-semibold text-xs px-3 py-1 rounded-full">
+                                    Bloque 1
+                                </span>
+                            </div>
+                            <span id="quiz-q-status" class="bg-slate-200 text-slate-700 font-semibold text-xs px-3 py-1 rounded-full">
+                                Pendiente
+                            </span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                            <div id="quiz-progress-fill" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 2%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Enunciado y Opciones -->
+                    <div class="p-5 sm:p-8">
+                        <h2 id="quiz-question-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+                            Cargando pregunta...
+                        </h2>
+
+                        <div id="quiz-options-list" class="space-y-3" role="radiogroup" aria-labelledby="quiz-question-text">
+                            <!-- Opciones A, B, C, D generadas por JS -->
+                        </div>
+
+                        <!-- Botón para desmarcar respuesta si está seleccionada -->
+                        <div class="mt-4 flex items-center justify-between min-h-[28px]">
+                            <p class="text-xs text-slate-400">
+                                <i class="fa-regular fa-hand-pointer mr-1"></i> Haz clic sobre una opción para marcarla o vuelve a pulsarla para dejarla en blanco.
+                            </p>
+                            <button
+                                id="btn-clear-answer"
+                                type="button"
+                                onclick="clearCurrentAnswer()"
+                                class="hidden text-xs font-semibold text-slate-500 hover:text-red-600 transition flex items-center space-x-1 px-2.5 py-1 rounded-lg hover:bg-red-50 cursor-pointer"
+                            >
+                                <i class="fa-solid fa-eraser"></i>
+                                <span>Dejar en blanco</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Controles inferiores de navegación -->
+                    <div class="bg-slate-50 px-5 py-4 sm:px-7 border-t border-slate-200 flex items-center justify-between gap-3">
+                        <button
+                            id="btn-prev-q"
+                            type="button"
+                            onclick="changeQuestion(-1)"
+                            class="px-4 py-2.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold rounded-xl text-sm transition flex items-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                        >
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                            <span>Anterior</span>
+                        </button>
+
+                        <div class="flex items-center space-x-2.5">
+                            <button
+                                id="btn-next-q"
+                                type="button"
+                                onclick="changeQuestion(1)"
+                                class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm shadow transition flex items-center space-x-2 cursor-pointer"
+                            >
+                                <span>Siguiente</span>
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                            <button
+                                id="btn-finish-bottom"
+                                type="button"
+                                onclick="openConfirmModal()"
+                                class="hidden px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow transition flex items-center space-x-2 cursor-pointer"
+                            >
+                                <i class="fa-solid fa-check-double"></i>
+                                <span>Finalizar y Entregar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA (4 cols): PANEL LATERAL NAVEGADOR NUMÉRICO STICKY -->
+            <aside class="lg:col-span-4 lg:sticky lg:top-20">
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="font-bold text-slate-900 text-sm flex items-center space-x-2">
+                            <i class="fa-solid fa-table-cells text-indigo-600"></i>
+                            <span>Navegador de Preguntas</span>
+                        </h3>
+                        <span class="text-xs font-semibold text-slate-500">50 ítems</span>
+                    </div>
+
+                    <!-- Contadores numéricos Respondidas / Pendientes -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-center">
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-700">Respondidas</span>
+                            <span id="counter-answered" class="text-xl font-extrabold text-emerald-700">0</span>
+                        </div>
+                        <div class="bg-slate-100 border border-slate-200 rounded-xl p-2.5 text-center">
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-600">Pendientes</span>
+                            <span id="counter-pending" class="text-xl font-extrabold text-slate-700">50</span>
+                        </div>
+                    </div>
+
+                    <!-- Cuadrícula 1..50 -->
+                    <div id="navigator-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[340px] overflow-y-auto p-1">
+                        <!-- 50 casillas generadas por JS -->
+                    </div>
+
+                    <!-- Leyenda visual -->
+                    <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-white ring-2 ring-blue-600 inline-block"></span>
+                            <span>Actual</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span>
+                            <span>Respondida</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+                            <span>Pendiente</span>
+                        </div>
+                    </div>
+
+                    <!-- Botón Finalizar y Entregar -->
+                    <button
+                        type="button"
+                        onclick="openConfirmModal()"
+                        class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl text-sm shadow transition flex items-center justify-center space-x-2 cursor-pointer"
+                    >
+                        <i class="fa-solid fa-paper-plane text-emerald-400"></i>
+                        <span>Finalizar y Entregar</span>
+                    </button>
+                </div>
+            </aside>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PANTALLA 3: RESULTADOS, DESGLOSE E INFORME PDF            -->
+        <!-- ========================================================= -->
+        <section id="screen-results" class="hidden space-y-6 max-w-6xl mx-auto">
+            <!-- Tarjeta Resumen Principal -->
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <div id="results-banner" class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 sm:p-8 text-white">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div class="space-y-1">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-indigo-200">
+                                <i class="fa-solid fa-award mr-1.5"></i> Evaluación Finalizada
+                            </span>
+                            <h2 id="results-headline" class="text-2xl sm:text-3xl font-extrabold">
+                                Informe de Resultados Académicos
+                            </h2>
+                            <p id="results-student-meta" class="text-xs sm:text-sm text-slate-300">
+                                Alumno: -- | Curso: -- | Centro: --
+                            </p>
+                        </div>
+
+                        <!-- Botones de acción principales -->
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button
+                                type="button"
+                                onclick="generateAcademicPDF()"
+                                class="px-5 py-3.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center space-x-2 text-sm cursor-pointer"
+                            >
+                                <i class="fa-solid fa-file-pdf text-lg"></i>
+                                <span>Descargar Informe Académico en PDF</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="startNewSession()"
+                                class="px-5 py-3.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold rounded-xl transition flex items-center justify-center space-x-2 text-sm cursor-pointer"
+                            >
+                                <i class="fa-solid fa-rotate"></i>
+                                <span>Nueva Sesión</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indicadores Numéricos Globales -->
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+                        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-indigo-700 mb-1">Nota Final</span>
+                            <span id="stat-grade-10" class="text-2xl sm:text-3xl font-extrabold text-indigo-900">0.00</span>
+                            <span class="block text-xs text-indigo-600 font-semibold">/ 10 puntos</span>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-blue-700 mb-1">% Acierto</span>
+                            <span id="stat-percentage" class="text-2xl sm:text-3xl font-extrabold text-blue-900">0%</span>
+                            <span class="block text-xs text-blue-600 font-semibold">Global</span>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-emerald-700 mb-1">Aciertos</span>
+                            <span id="stat-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-800">0</span>
+                            <span class="block text-xs text-emerald-600 font-semibold">de 50</span>
+                        </div>
+                        <div class="bg-red-50 border border-red-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-red-700 mb-1">Errores</span>
+                            <span id="stat-incorrect" class="text-2xl sm:text-3xl font-extrabold text-red-800">0</span>
+                            <span class="block text-xs text-red-600 font-semibold">falladas</span>
+                        </div>
+                        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-slate-600 mb-1">En Blanco</span>
+                            <span id="stat-blank" class="text-2xl sm:text-3xl font-extrabold text-slate-800">0</span>
+                            <span class="block text-xs text-slate-500 font-semibold">sin responder</span>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-amber-700 mb-1">Tiempo</span>
+                            <span id="stat-time" class="text-xl sm:text-2xl font-extrabold text-amber-900 mt-1">00:00</span>
+                            <span class="block text-xs text-amber-600 font-semibold">invertido</span>
+                        </div>
+                    </div>
+
+                    <!-- Desglose por los 5 Bloques Temáticos -->
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5">
+                        <h3 class="text-sm font-bold text-slate-900 mb-4 flex items-center space-x-2">
+                            <i class="fa-solid fa-chart-column text-indigo-600"></i>
+                            <span>Rendimiento por Bloques Temáticos (10 preguntas por bloque)</span>
+                        </h3>
+                        <div id="blocks-breakdown-grid" class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                            <!-- Tarjetas de los 5 bloques generadas por JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revisión Detallada y Filtrable de las 50 Preguntas -->
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8 space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 pb-4">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center space-x-2">
+                            <i class="fa-solid fa-clipboard-check text-indigo-600"></i>
+                            <span>Revisión Detallada de las 50 Preguntas</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Filtra por estado o bloque temático para analizar cada respuesta y su justificación.</p>
+                    </div>
+
+                    <!-- Controles de filtrado -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 text-xs font-semibold">
+                            <button type="button" onclick="setReviewFilter('all')" id="filter-btn-all" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm transition cursor-pointer">
+                                Todas (50)
+                            </button>
+                            <button type="button" onclick="setReviewFilter('correct')" id="filter-btn-correct" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                                Acertadas
+                            </button>
+                            <button type="button" onclick="setReviewFilter('incorrect')" id="filter-btn-incorrect" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                                Falladas
+                            </button>
+                            <button type="button" onclick="setReviewFilter('blank')" id="filter-btn-blank" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                                Sin responder
+                            </button>
+                        </div>
+
+                        <select id="filter-block-select" onchange="renderReviewList()" aria-label="Filtrar por bloque temático" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="all">Todos los bloques</option>
+                            <option value="1">Bloque 1: Fracciones y decimales</option>
+                            <option value="2">Bloque 2: Comparación y ordenación</option>
+                            <option value="3">Bloque 3: Operaciones con decimales</option>
+                            <option value="4">Bloque 4: Identificación de irracionales</option>
+                            <option value="5">Bloque 5: Problemas de aplicación</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="review-questions-container" class="space-y-4">
+                    <!-- Tarjetas de revisión generadas por JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL DE CONFIRMACIÓN DE ENTREGA (Sin alert/confirm nativo) -->
+    <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-5 animate-fade-in">
+            <div class="flex items-start space-x-3.5">
+                <div id="modal-confirm-icon" class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl flex-shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <h3 id="modal-confirm-title" class="text-lg font-bold text-slate-900">
+                        ¿Finalizar y entregar el cuestionario?
+                    </h3>
+                    <p id="modal-confirm-message" class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                        --
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-around text-center text-xs">
+                <div>
+                    <span class="block text-slate-500 font-medium">Respondidas</span>
+                    <span id="modal-answered-count" class="text-base font-extrabold text-emerald-700">0</span>
+                </div>
+                <div class="h-8 w-px bg-slate-200"></div>
+                <div>
+                    <span class="block text-slate-500 font-medium">Pendientes</span>
+                    <span id="modal-pending-count" class="text-base font-extrabold text-amber-600">50</span>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end space-x-3 pt-2">
+                <button
+                    type="button"
+                    onclick="closeConfirmModal()"
+                    class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm transition cursor-pointer"
+                >
+                    Seguir revisando
+                </button>
+                <button
+                    type="button"
+                    onclick="finalizeAndGradeQuiz()"
+                    class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition flex items-center space-x-2 cursor-pointer"
+                >
+                    <i class="fa-solid fa-check"></i>
+                    <span>Sí, entregar ahora</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-slate-900 text-slate-400 py-4 border-t border-slate-800 text-center text-xs mt-10">
+        <div class="max-w-7xl mx-auto px-4">
+            Cuestionario de Matemáticas: Números Decimales e Irracionales &bull; Evaluación Interactiva de 50 Preguntas
+        </div>
+    </footer>
+
+    <!-- LÓGICA JAVASCRIPT DE LA APLICACIÓN -->
+    <script>
+        // =========================================================================
+        // DEFINICIÓN DE LOS 5 BLOQUES TEMÁTICOS
+        // =========================================================================
+        const BLOCK_NAMES = {
+            1: "Bloque 1: Fracciones y expresiones decimales",
+            2: "Bloque 2: Comparación y ordenación de decimales",
+            3: "Bloque 3: Operaciones con decimales",
+            4: "Bloque 4: Identificación de irracionales",
+            5: "Bloque 5: Problemas de aplicación"
+        };
+
+        // =========================================================================
+        // BANCO COMPLETO DE 50 PREGUNTAS (10 POR BLOQUE)
+        // =========================================================================
+        const QUESTION_BANK = [
+            // ---------------------------------------------------------------------
+            // BLOQUE 1: Fracciones y expresiones decimales de una fracción (1 - 10)
+            // ---------------------------------------------------------------------
+            {
+                id: 1,
+                block: 1,
+                question: "¿Cuál es la expresión decimal correspondiente a la fracción 3/8 y cómo se clasifica?",
+                options: [
+                    "0,375 (decimal exacto)",
+                    "0,38 (decimal exacto)",
+                    "0,3757575... (decimal periódico mixto)",
+                    "0,333... (decimal periódico puro)"
+                ],
+                correctIndex: 0,
+                rationale: "Al dividir el numerador entre el denominador (3 ÷ 8 = 0,375), obtenemos un resto cero tras tres cifras decimales; por tanto, es un decimal exacto."
+            },
+            {
+                id: 2,
+                block: 1,
+                question: "¿Qué tipo de expresión decimal genera la fracción irreducible 5/12 y por qué?",
+                options: [
+                    "Periódico mixto, pues 5/12 = 0,41666... y el denominador 12 = 2² · 3 contiene factores 2 y 3.",
+                    "Decimal exacto, porque el numerador es menor que el denominador y 12 es par.",
+                    "Periódico puro, porque el denominador es múltiplo de 3.",
+                    "Decimal infinito no periódico (irracional), al no ser divisible entre 10."
+                ],
+                correctIndex: 0,
+                rationale: "Al descomponer el denominador 12 = 2² · 3 aparecen el factor 2 (genera anteperiodo) y el factor 3 (genera periodo), dando lugar al decimal periódico mixto 0,41666..."
+            },
+            {
+                id: 3,
+                block: 1,
+                question: "¿Qué condición debe cumplir el denominador de una fracción irreducible para generar un número decimal exacto?",
+                options: [
+                    "Sus únicos factores primos deben ser 2 y/o 5.",
+                    "Sus únicos factores primos deben ser 2 y/o 3.",
+                    "Debe ser obligatoriamente una potencia exacta de 10.",
+                    "Debe ser un número impar mayor que 5."
+                ],
+                correctIndex: 0,
+                rationale: "Una fracción irreducible genera un decimal exacto si y solo si la descomposición factorial de su denominador contiene únicamente los factores primos 2 y/o 5."
+            },
+            {
+                id: 4,
+                block: 1,
+                question: "¿Cuál es la fracción generatriz irreducible del número decimal exacto 0,45?",
+                options: [
+                    "9/20",
+                    "45/100",
+                    "9/25",
+                    "4/5"
+                ],
+                correctIndex: 0,
+                rationale: "Se escribe el número sin coma partido de la unidad seguida de dos ceros (45/100) y se simplifica dividiendo numerador y denominador entre 5: 45/100 = 9/20."
+            },
+            {
+                id: 5,
+                block: 1,
+                question: "¿Cuál es la fracción generatriz irreducible del decimal periódico puro 0,272727... (periodo 27)?",
+                options: [
+                    "3/11",
+                    "27/100",
+                    "27/90",
+                    "3/10"
+                ],
+                correctIndex: 0,
+                rationale: "Para un periódico puro de dos cifras en el periodo, la fracción es 27/99. Simplificando entre 9 obtenemos la fracción irreducible 3/11."
+            },
+            {
+                id: 6,
+                block: 1,
+                question: "¿Cuál es la fracción generatriz irreducible del decimal periódico mixto 1,2666... (anteperiodo 2 y periodo 6)?",
+                options: [
+                    "19/15",
+                    "114/99",
+                    "126/90",
+                    "19/18"
+                ],
+                correctIndex: 0,
+                rationale: "Aplicando la fórmula del periódico mixto: (126 - 12) / 90 = 114/90. Simplificando entre 6 se obtiene la fracción irreducible 19/15."
+            },
+            {
+                id: 7,
+                block: 1,
+                question: "¿Cómo se clasifica la expresión decimal de la fracción 14/35?",
+                options: [
+                    "Decimal exacto, pues al simplificarla resulta 2/5 = 0,4.",
+                    "Decimal periódico mixto, porque 35 = 5 · 7 contiene el factor primo 7.",
+                    "Decimal periódico puro, porque su denominador es múltiplo de 7.",
+                    "Decimal irracional, al tener denominador impar distinto de 5."
+                ],
+                correctIndex: 0,
+                rationale: "Antes de analizar el denominador hay que obtener la fracción irreducible: 14/35 = 2/5. Como el denominador es 5, su expresión es un decimal exacto (0,4)."
+            },
+            {
+                id: 8,
+                block: 1,
+                question: "En el número decimal 12,34585858... (con periodo 58), ¿cuáles son respectivamente su parte entera, su anteperiodo y su periodo?",
+                options: [
+                    "Parte entera: 12, anteperiodo: 34, periodo: 58",
+                    "Parte entera: 12, anteperiodo: 345, periodo: 8",
+                    "Parte entera: 12,34, anteperiodo: no tiene, periodo: 58",
+                    "Parte entera: 12, anteperiodo: 58, periodo: 34"
+                ],
+                correctIndex: 0,
+                rationale: "A la izquierda de la coma está la parte entera (12); entre la coma y el bloque que se repite está el anteperiodo (34); y el bloque repetido es el periodo (58)."
+            },
+            {
+                id: 9,
+                block: 1,
+                question: "¿Cuántas cifras tiene el periodo de la expresión decimal de la fracción 4/7?",
+                options: [
+                    "6 cifras (0,571428571428...)",
+                    "7 cifras (coincide con el denominador)",
+                    "3 cifras (0,571571...)",
+                    "1 cifra (periódico puro simple)"
+                ],
+                correctIndex: 0,
+                rationale: "Al efectuar la división 4 ÷ 7 se obtiene 0,571428571428..., cuyo bloque periódico '571428' consta exactamente de 6 cifras."
+            },
+            {
+                id: 10,
+                block: 1,
+                question: "¿Cuál es el valor exacto en forma entera o fraccionaria del número periódico puro 0,999... (periodo 9)?",
+                options: [
+                    "1 (puesto que 9/9 = 1)",
+                    "9/10 (igual a 0,9)",
+                    "99/100 (igual a 0,99)",
+                    "Es estrictamente menor que 1 y no tiene forma entera"
+                ],
+                correctIndex: 0,
+                rationale: "Calculando su fracción generatriz: N = 0,999... -> 10N = 9,999... -> 9N = 9 -> N = 9/9 = 1."
+            },
+
+            // ---------------------------------------------------------------------
+            // BLOQUE 2: Comparación y ordenación de decimales (11 - 20)
+            // ---------------------------------------------------------------------
+            {
+                id: 11,
+                block: 2,
+                question: "¿Cuál es la ordenación correcta de menor a mayor de los números: 0,405; 0,45; 0,455 y 0,4555...?",
+                options: [
+                    "0,405 < 0,45 < 0,455 < 0,4555...",
+                    "0,45 < 0,405 < 0,455 < 0,4555...",
+                    "0,4555... < 0,455 < 0,45 < 0,405",
+                    "0,405 < 0,455 < 0,45 < 0,4555..."
+                ],
+                correctIndex: 0,
+                rationale: "Igualando a cuatro cifras decimales: 0,4050 < 0,4500 < 0,4550 < 0,4555..., por lo que el orden creciente es 0,405 < 0,45 < 0,455 < 0,4555..."
+            },
+            {
+                id: 12,
+                block: 2,
+                question: "¿Cuál de los siguientes números decimales está estrictamente comprendido entre 2,34 y 2,35?",
+                options: [
+                    "2,346",
+                    "2,351",
+                    "2,339",
+                    "2,4"
+                ],
+                correctIndex: 0,
+                rationale: "Entre 2,340 y 2,350 se encuentran los números con 2 unidades, 3 décimas y 4 centésimas seguidas de milésimas no nulas, como 2,346."
+            },
+            {
+                id: 13,
+                block: 2,
+                question: "¿Cuál es el resultado de redondear el número 4,7862 a las centésimas?",
+                options: [
+                    "4,79",
+                    "4,78",
+                    "4,80",
+                    "4,786"
+                ],
+                correctIndex: 0,
+                rationale: "La cifra de las centésimas es 8 y la siguiente (milésimas) es 6 (≥ 5), por lo que se suma 1 a las centésimas obteniendo 4,79."
+            },
+            {
+                id: 14,
+                block: 2,
+                question: "¿Qué número se obtiene al truncar 9,1429 a las milésimas?",
+                options: [
+                    "9,142",
+                    "9,143",
+                    "9,14",
+                    "9,15"
+                ],
+                correctIndex: 0,
+                rationale: "Truncar a las milésimas consiste en eliminar todas las cifras posteriores a las milésimas sin modificar esta última, resultando 9,142."
+            },
+            {
+                id: 15,
+                block: 2,
+                question: "Al comparar los números decimales negativos -3,42 y -3,409, ¿qué relación de orden es correcta?",
+                options: [
+                    "-3,42 < -3,409, porque al tener mayor valor absoluto está más a la izquierda en la recta numérica.",
+                    "-3,42 > -3,409, porque 42 es menor que 409 en la parte decimal.",
+                    "-3,42 > -3,409, porque tiene menos cifras decimales.",
+                    "-3,42 = -3,409, porque el cero intermedio no altera el valor."
+                ],
+                correctIndex: 0,
+                rationale: "Entre dos números negativos es menor el que tiene mayor valor absoluto (|-3,420| = 3,420 > |-3,409| = 3,409), por tanto -3,42 < -3,409."
+            },
+            {
+                id: 16,
+                block: 2,
+                question: "¿Cuál es el resultado de redondear a las décimas el número 5,96?",
+                options: [
+                    "6,0",
+                    "5,9",
+                    "5,0",
+                    "6,1"
+                ],
+                correctIndex: 0,
+                rationale: "Como la cifra de las centésimas es 6 (≥ 5), sumamos una décima a 5,9; esto produce acarreo a las unidades dando 6,0."
+            },
+            {
+                id: 17,
+                block: 2,
+                question: "¿Cuál es el error absoluto cometido al aproximar el número 3,478 a las décimas por redondeo?",
+                options: [
+                    "0,022",
+                    "0,078",
+                    "0,22",
+                    "0,002"
+                ],
+                correctIndex: 0,
+                rationale: "El redondeo de 3,478 a las décimas es 3,5. El error absoluto es |Valor exacto - Valor aproximado| = |3,478 - 3,5| = 0,022."
+            },
+            {
+                id: 18,
+                block: 2,
+                question: "¿A qué número decimal equivale la suma de 3 décimas y 45 milésimas?",
+                options: [
+                    "0,345",
+                    "0,48",
+                    "3,045",
+                    "0,3045"
+                ],
+                correctIndex: 0,
+                rationale: "3 décimas equivalen a 0,3 y 45 milésimas equivalen a 0,045. Al sumarlos obtenemos 0,3 + 0,045 = 0,345."
+            },
+            {
+                id: 19,
+                block: 2,
+                question: "¿Cuál es la ordenación correcta de mayor a menor (decreciente) de: 1,2333... (periodo 3); 1,232323... (periodo 23); 1,232 y 1,23?",
+                options: [
+                    "1,2333... > 1,232323... > 1,232 > 1,23",
+                    "1,232323... > 1,2333... > 1,232 > 1,23",
+                    "1,23 > 1,232 > 1,232323... > 1,2333...",
+                    "1,2333... > 1,232 > 1,232323... > 1,23"
+                ],
+                correctIndex: 0,
+                rationale: "Comparando cifra a cifra hasta las diezmilésimas: 1,2333... > 1,2323... > 1,2320 > 1,2300."
+            },
+            {
+                id: 20,
+                block: 2,
+                question: "¿Qué cifra ocupa el orden de las diezmilésimas en el número decimal 7,04839?",
+                options: [
+                    "3",
+                    "8",
+                    "9",
+                    "4"
+                ],
+                correctIndex: 0,
+                rationale: "Tras la coma decimal los órdenes son: 0 (décimas), 4 (centésimas), 8 (milésimas), 3 (diezmilésimas) y 9 (cienmilésimas)."
+            },
+
+            // ---------------------------------------------------------------------
+            // BLOQUE 3: Operaciones con decimales (21 - 30)
+            // ---------------------------------------------------------------------
+            {
+                id: 21,
+                block: 3,
+                question: "¿Cuál es el resultado exacto de la operación combinada 14,5 - 3,78 + 2,095?",
+                options: [
+                    "12,815",
+                    "12,715",
+                    "8,625",
+                    "13,815"
+                ],
+                correctIndex: 0,
+                rationale: "Alineando las comas decimales: 14,500 - 3,780 = 10,720; y sumando 2,095 resulta 10,720 + 2,095 = 12,815."
+            },
+            {
+                id: 22,
+                block: 3,
+                question: "¿Cuál es el producto de multiplicar 2,35 × 0,4?",
+                options: [
+                    "0,94",
+                    "9,4",
+                    "0,094",
+                    "0,84"
+                ],
+                correctIndex: 0,
+                rationale: "Multiplicamos 235 × 4 = 940 y separamos 2 + 1 = 3 cifras decimales: 0,940 = 0,94."
+            },
+            {
+                id: 23,
+                block: 3,
+                question: "¿Cuál es el resultado de dividir 4,32 ÷ 0,12?",
+                options: [
+                    "36",
+                    "3,6",
+                    "0,36",
+                    "360"
+                ],
+                correctIndex: 0,
+                rationale: "Multiplicando dividendo y divisor por 100 para eliminar decimales en el divisor: 432 ÷ 12 = 36."
+            },
+            {
+                id: 24,
+                block: 3,
+                question: "¿Cuál es el resultado de calcular 0,045 × 1000 ÷ 100?",
+                options: [
+                    "0,45",
+                    "4,5",
+                    "0,0045",
+                    "45"
+                ],
+                correctIndex: 0,
+                rationale: "Multiplicar por 1000 y dividir entre 100 equivale a multiplicar por 10, desplazando la coma un lugar a la derecha: 0,45."
+            },
+            {
+                id: 25,
+                block: 3,
+                question: "¿Cuál es el cociente de la división 18 ÷ 0,25?",
+                options: [
+                    "72",
+                    "4,5",
+                    "7,2",
+                    "0,72"
+                ],
+                correctIndex: 0,
+                rationale: "Como 0,25 = 1/4, dividir entre 0,25 equivale a multiplicar por 4 (o hacer 1800 ÷ 25), lo que da 72."
+            },
+            {
+                id: 26,
+                block: 3,
+                question: "¿Cuál es el valor exacto de la potencia (0,3)³?",
+                options: [
+                    "0,027",
+                    "0,9",
+                    "0,27",
+                    "0,009"
+                ],
+                correctIndex: 0,
+                rationale: "(0,3)³ = 0,3 × 0,3 × 0,3 = 0,09 × 0,3 = 0,027 (3³ = 27 con tres cifras decimales)."
+            },
+            {
+                id: 27,
+                block: 3,
+                question: "¿Cuál es el valor de la raíz cuadrada exacta √0,64?",
+                options: [
+                    "0,8",
+                    "0,08",
+                    "0,32",
+                    "8"
+                ],
+                correctIndex: 0,
+                rationale: "Buscamos un número cuyo cuadrado sea 0,64: dado que 0,8 × 0,8 = 0,64, la raíz exacta es 0,8."
+            },
+            {
+                id: 28,
+                block: 3,
+                question: "Aplicando la jerarquía de operaciones, ¿cuál es el resultado de 10 - 2,4 × (1,5 + 2)?",
+                options: [
+                    "1,6",
+                    "26,6",
+                    "4,4",
+                    "2,6"
+                ],
+                correctIndex: 0,
+                rationale: "Primero el paréntesis: 1,5 + 2 = 3,5. Después la multiplicación: 2,4 × 3,5 = 8,4. Finalmente la resta: 10 - 8,4 = 1,6."
+            },
+            {
+                id: 29,
+                block: 3,
+                question: "¿Cuál es la suma exacta de los decimales periódicos 0,333... (periodo 3) + 0,666... (periodo 6)?",
+                options: [
+                    "1",
+                    "0,9",
+                    "0,99",
+                    "1,1"
+                ],
+                correctIndex: 0,
+                rationale: "Expresando ambos en forma de fracción generatriz: 0,333... = 1/3 y 0,666... = 2/3. Su suma es 1/3 + 2/3 = 3/3 = 1."
+            },
+            {
+                id: 30,
+                block: 3,
+                question: "¿Cuál es el cociente exacto de dividir 7,5 ÷ 0,4?",
+                options: [
+                    "18,75",
+                    "1,875",
+                    "18,5",
+                    "3,0"
+                ],
+                correctIndex: 0,
+                rationale: "Multiplicando por 10 ambos términos: 75 ÷ 4 = 18,75."
+            },
+
+            // ---------------------------------------------------------------------
+            // BLOQUE 4: Identificación de irracionales (31 - 40)
+            // ---------------------------------------------------------------------
+            {
+                id: 31,
+                block: 4,
+                question: "¿Cuál es la definición matemática correcta de un número irracional?",
+                options: [
+                    "Un número con expresión decimal infinita no periódica que no puede escribirse como fracción de dos enteros.",
+                    "Un número con expresión decimal infinita periódica que proviene de dividir entre 3 o 7.",
+                    "Un número decimal negativo que carece de representación en la recta real.",
+                    "Un número decimal exacto que posee más de diez cifras decimales."
+                ],
+                correctIndex: 0,
+                rationale: "Los números irracionales (I) se caracterizan por tener infinitas cifras decimales sin ningún periodo que se repita, por lo que no admiten fracción generatriz."
+            },
+            {
+                id: 32,
+                block: 4,
+                question: "¿Cuál de los siguientes números es irracional?",
+                options: [
+                    "√5",
+                    "22/7",
+                    "3,14",
+                    "1,414141..."
+                ],
+                correctIndex: 0,
+                rationale: "5 no es un cuadrado perfecto, por lo que √5 = 2,2360679... tiene infinitas cifras decimales no periódicas. Los otros tres son racionales."
+            },
+            {
+                id: 33,
+                block: 4,
+                question: "¿Cuál de los siguientes números NO es irracional (es decir, es un número racional)?",
+                options: [
+                    "√16",
+                    "π (pi)",
+                    "√3",
+                    "El número áureo Φ"
+                ],
+                correctIndex: 0,
+                rationale: "√16 = 4, que es un número entero y por tanto racional (4 = 4/1). En cambio, π, √3 y Φ son irracionales."
+            },
+            {
+                id: 34,
+                block: 4,
+                question: "¿Cómo se clasifica el número 0,123456789101112... formado al concatenar todos los números naturales?",
+                options: [
+                    "Irracional, ya que sus cifras decimales son infinitas y no presentan ningún bloque periódico que se repita.",
+                    "Racional periódico puro, porque sigue una regla de formación conocida.",
+                    "Racional decimal exacto, porque termina después del número 12.",
+                    "Racional periódico mixto, con anteperiodo 123."
+                ],
+                correctIndex: 0,
+                rationale: "Aunque sigue una ley de formación ordenada (constante de Champernowne), sus cifras son infinitas y jamás repiten un bloque fijo; es irracional."
+            },
+            {
+                id: 35,
+                block: 4,
+                question: "¿Cómo se clasifica el número √0,09?",
+                options: [
+                    "Racional, porque √0,09 = 0,3 = 3/10.",
+                    "Irracional, porque todas las raíces cuadradas de decimales son irracionales.",
+                    "Irracional, porque 0,09 es menor que la unidad.",
+                    "Racional periódico puro, igual a 0,333..."
+                ],
+                correctIndex: 0,
+                rationale: "0,09 = 9/100; al extraer la raíz cuadrada se obtiene √(9/100) = 3/10 = 0,3, que es un decimal exacto y por tanto racional."
+            },
+            {
+                id: 36,
+                block: 4,
+                question: "¿Qué relación existe entre el conjunto de los números racionales (Q) y el de los irracionales (I)?",
+                options: [
+                    "Son conjuntos disjuntos cuya unión forma el conjunto de los números reales (R).",
+                    "Los números irracionales son un subconjunto dentro de los números racionales.",
+                    "Comparten como elementos comunes el cero y los decimales exactos.",
+                    "Su intersección constituye el conjunto de los números enteros (Z)."
+                ],
+                correctIndex: 0,
+                rationale: "Ningún número puede ser racional e irracional a la vez (Q ∩ I = ∅), y juntos completan toda la recta real (Q ∪ I = R)."
+            },
+            {
+                id: 37,
+                block: 4,
+                question: "¿Cuál es la justificación matemática correcta de por qué 3,1416 no es igual a π?",
+                options: [
+                    "3,1416 es un decimal exacto y por tanto racional, mientras que π tiene infinitas cifras decimales no periódicas.",
+                    "Porque π es exactamente igual a la fracción 22/7 y no a 3,1416.",
+                    "Porque 3,1416 es un decimal periódico puro de cuatro cifras.",
+                    "Porque π es un número entero negativo en geometría."
+                ],
+                correctIndex: 0,
+                rationale: "3,1416 tiene un número finito de decimales (31416/10000, racional), siendo solo una aproximación por redondeo del número irracional π."
+            },
+            {
+                id: 38,
+                block: 4,
+                question: "¿Qué número irracional expresa la longitud exacta de la diagonal de un cuadrado de 1 m de lado?",
+                options: [
+                    "√2",
+                    "1,41",
+                    "2",
+                    "√3"
+                ],
+                correctIndex: 0,
+                rationale: "Por el teorema de Pitágoras, d = √(1² + 1²) = √2 m, primer número irracional descubierto históricamente."
+            },
+            {
+                id: 39,
+                block: 4,
+                question: "¿Cuál es la naturaleza numérica de la expresión 2 + √7?",
+                options: [
+                    "Irracional, porque la suma de un número racional y uno irracional es siempre irracional.",
+                    "Racional, porque 2 es un número entero exacto.",
+                    "Natural, al sumar dos cantidades positivas.",
+                    "Racional periódico mixto."
+                ],
+                correctIndex: 0,
+                rationale: "Sumar un número entero (2) a un irracional (√7) solo desplaza su parte entera, manteniendo infinitas cifras decimales no periódicas."
+            },
+            {
+                id: 40,
+                block: 4,
+                question: "¿Cómo se clasifica el número decimal 5,01001000100001...?",
+                options: [
+                    "Irracional: aunque sigue un patrón creciente de ceros, no existe un periodo fijo que se repita indefinidamente.",
+                    "Racional periódico mixto, cuyo periodo es 01.",
+                    "Racional periódico puro, porque solo utiliza los dígitos 0 y 1.",
+                    "Racional decimal exacto."
+                ],
+                correctIndex: 0,
+                rationale: "Cada bloque añade un cero más que el anterior, por lo que no hay ningún grupo finito de cifras que se repita periódicamente; es irracional."
+            },
+
+            // ---------------------------------------------------------------------
+            // BLOQUE 5: Problemas de aplicación (41 - 50)
+            // ---------------------------------------------------------------------
+            {
+                id: 41,
+                block: 5,
+                question: "En el mercado compras 2,4 kg de manzanas a 1,85 €/kg y 1,5 kg de plátanos a 2,10 €/kg. ¿Cuál es el coste total de la compra?",
+                options: [
+                    "7,59 €",
+                    "7,49 €",
+                    "8,15 €",
+                    "6,95 €"
+                ],
+                correctIndex: 0,
+                rationale: "Manzanas: 2,4 × 1,85 = 4,44 €. Plátanos: 1,5 × 2,10 = 3,15 €. Coste total: 4,44 + 3,15 = 7,59 €."
+            },
+            {
+                id: 42,
+                block: 5,
+                question: "Se desean envasar 19,5 litros de zumo en botellas de 0,75 litros de capacidad cada una. ¿Cuántas botellas se llenan completamente?",
+                options: [
+                    "26 botellas",
+                    "25 botellas",
+                    "28 botellas",
+                    "15 botellas"
+                ],
+                correctIndex: 0,
+                rationale: "Dividimos el volumen total entre la capacidad de cada botella: 19,5 ÷ 0,75 = 1950 ÷ 75 = 26 botellas exactas."
+            },
+            {
+                id: 43,
+                block: 5,
+                question: "Un vehículo consume 5,4 litros de combustible cada 100 km. ¿Cuántos litros consumirá en un viaje de 350 km?",
+                options: [
+                    "18,9 litros",
+                    "16,2 litros",
+                    "19,4 litros",
+                    "18,0 litros"
+                ],
+                correctIndex: 0,
+                rationale: "En 350 km hay 3,5 tramos de 100 km: 5,4 × 3,5 = 18,9 litros."
+            },
+            {
+                id: 44,
+                block: 5,
+                question: "¿Cuál es el área de un terreno rectangular que mide 12,4 m de largo por 8,5 m de ancho?",
+                options: [
+                    "105,4 m²",
+                    "102,4 m²",
+                    "41,8 m²",
+                    "105,8 m²"
+                ],
+                correctIndex: 0,
+                rationale: "El área del rectángulo es largo × ancho = 12,4 × 8,5 = 105,4 m²."
+            },
+            {
+                id: 45,
+                block: 5,
+                question: "¿Cuál es el precio final de una prenda que cuesta 64,50 € tras aplicarle un descuento del 20%?",
+                options: [
+                    "51,60 €",
+                    "44,50 €",
+                    "52,60 €",
+                    "12,90 €"
+                ],
+                correctIndex: 0,
+                rationale: "Descuento del 20%: 64,50 × 0,20 = 12,90 €. Precio final: 64,50 - 12,90 = 51,60 € (o bien 64,50 × 0,80 = 51,60 €)."
+            },
+            {
+                id: 46,
+                block: 5,
+                question: "Un paquete de 0,35 kg de queso cuesta 4,90 €. ¿A cuánto sale el precio por kilogramo?",
+                options: [
+                    "14,00 €/kg",
+                    "1,72 €/kg",
+                    "12,50 €/kg",
+                    "14,50 €/kg"
+                ],
+                correctIndex: 0,
+                rationale: "El precio unitario se calcula dividiendo el coste entre el peso: 4,90 ÷ 0,35 = 490 ÷ 35 = 14,00 €/kg."
+            },
+            {
+                id: 47,
+                block: 5,
+                question: "Pagas con un billete de 50 € tres libros que cuestan 12,75 € cada uno. ¿Cuánto dinero te devuelven de cambio?",
+                options: [
+                    "11,75 €",
+                    "12,75 €",
+                    "11,25 €",
+                    "37,25 €"
+                ],
+                correctIndex: 0,
+                rationale: "Importe de los tres libros: 3 × 12,75 = 38,25 €. Cambio recibido: 50,00 - 38,25 = 11,75 €."
+            },
+            {
+                id: 48,
+                block: 5,
+                question: "Una rueda tiene 0,6 m de diámetro. Tomando π ≈ 3,14, ¿qué distancia recorre al dar 10 vueltas completas?",
+                options: [
+                    "18,84 m",
+                    "37,68 m",
+                    "1,884 m",
+                    "9,42 m"
+                ],
+                correctIndex: 0,
+                rationale: "Longitud de una vuelta: L = π · d = 3,14 × 0,6 = 1,884 m. En 10 vueltas recorre 1,884 × 10 = 18,84 m."
+            },
+            {
+                id: 49,
+                block: 5,
+                question: "En Matemáticas los exámenes ponderan 0,7 y el trabajo diario 0,3. Si obtienes un 7,8 en exámenes y un 9,0 en trabajo, ¿cuál es tu nota final?",
+                options: [
+                    "8,16",
+                    "8,40",
+                    "8,06",
+                    "8,26"
+                ],
+                correctIndex: 0,
+                rationale: "Media ponderada: (7,8 × 0,7) + (9,0 × 0,3) = 5,46 + 2,70 = 8,16."
+            },
+            {
+                id: 50,
+                block: 5,
+                question: "En un mapa a escala, 1 cm equivale a 2,5 km reales. ¿Cuál es la distancia real entre dos localidades separadas 7,4 cm en el mapa?",
+                options: [
+                    "18,5 km",
+                    "17,5 km",
+                    "2,96 km",
+                    "18,0 km"
+                ],
+                correctIndex: 0,
+                rationale: "Multiplicamos la medida del mapa por la equivalencia real: 7,4 × 2,5 = 18,5 km."
+            }
+        ];
+
+        // =========================================================================
+        // ESTADO DE LA SESIÓN
+        // =========================================================================
+        let studentInfo = {
+            name: '',
+            group: '',
+            school: ''
+        };
+        let sessionQuestions = [];
+        let userAnswers = new Array(50).fill(null);
+        let currentIdx = 0;
+        let elapsedSeconds = 0;
+        let timerHandle = null;
+        let currentReviewFilter = 'all';
+
+        // =========================================================================
+        // ALGORITMO DE ALEATORIZACIÓN FISHER-YATES
+        // =========================================================================
+        function shuffleFisherYates(array) {
+            const copy = [...array];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const temp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = temp;
+            }
+            return copy;
+        }
+
+        // Prepara una nueva sesión aleatorizando las 50 preguntas y sus 4 opciones
+        function buildRandomizedSession() {
+            const randomizedQuestions = shuffleFisherYates(QUESTION_BANK);
+
+            sessionQuestions = randomizedQuestions.map((q) => {
+                const correctOptionText = q.options[q.correctIndex];
+                const randomizedOptions = shuffleFisherYates(q.options);
+                const updatedCorrectIndex = randomizedOptions.indexOf(correctOptionText);
+
+                return {
+                    id: q.id,
+                    block: q.block,
+                    question: q.question,
+                    options: randomizedOptions,
+                    correctIndex: updatedCorrectIndex,
+                    rationale: q.rationale
+                };
+            });
+
+            userAnswers = new Array(sessionQuestions.length).fill(null);
+            currentIdx = 0;
+            elapsedSeconds = 0;
+        }
+
+        // =========================================================================
+        // CRONÓMETRO EN VIVO
+        // =========================================================================
+        function formatDuration(totalSecs) {
+            const hrs = Math.floor(totalSecs / 3600);
+            const mins = Math.floor((totalSecs % 3600) / 60);
+            const secs = totalSecs % 60;
+
+            const mm = String(mins).padStart(2, '0');
+            const ss = String(secs).padStart(2, '0');
+
+            if (hrs > 0) {
+                const hh = String(hrs).padStart(2, '0');
+                return `${hh}:${mm}:${ss}`;
+            }
+            return `${mm}:${ss}`;
+        }
+
+        function startLiveTimer() {
+            stopLiveTimer();
+            elapsedSeconds = 0;
+            document.getElementById('live-timer').textContent = formatDuration(0);
+            timerHandle = setInterval(() => {
+                elapsedSeconds++;
+                document.getElementById('live-timer').textContent = formatDuration(elapsedSeconds);
+            }, 1000);
+        }
+
+        function stopLiveTimer() {
+            if (timerHandle !== null) {
+                clearInterval(timerHandle);
+                timerHandle = null;
+            }
+        }
+
+        // =========================================================================
+        // VALIDACIÓN Y REGISTRO INICIAL
+        // =========================================================================
+        function clearFieldError(inputId, errorId) {
+            const inputEl = document.getElementById(inputId);
+            const errorEl = document.getElementById(errorId);
+            inputEl.classList.remove('border-red-500', 'bg-red-50/40');
+            inputEl.classList.add('border-slate-300');
+            errorEl.classList.add('hidden');
+            document.getElementById('form-error-banner').classList.add('hidden');
+        }
+
+        function setFieldError(inputId, errorId) {
+            const inputEl = document.getElementById(inputId);
+            const errorEl = document.getElementById(errorId);
+            inputEl.classList.remove('border-slate-300');
+            inputEl.classList.add('border-red-500', 'bg-red-50/40');
+            errorEl.classList.remove('hidden');
+        }
+
+        function handleRegisterSubmit(event) {
+            event.preventDefault();
+
+            const nameVal = document.getElementById('student-name').value.trim();
+            const groupVal = document.getElementById('student-group').value.trim();
+            const schoolVal = document.getElementById('student-school').value.trim();
+
+            let isValid = true;
+
+            if (!nameVal) {
+                setFieldError('student-name', 'error-student-name');
+                isValid = false;
+            }
+            if (!groupVal) {
+                setFieldError('student-group', 'error-student-group');
+                isValid = false;
+            }
+            if (!schoolVal) {
+                setFieldError('student-school', 'error-student-school');
+                isValid = false;
+            }
+
+            if (!isValid) {
+                document.getElementById('form-error-banner').classList.remove('hidden');
+                return;
+            }
+
+            studentInfo = {
+                name: nameVal,
+                group: groupVal,
+                school: schoolVal
+            };
+
+            document.getElementById('header-student-label').textContent = `${studentInfo.name} · ${studentInfo.group}`;
+
+            buildRandomizedSession();
+            startLiveTimer();
+
+            document.getElementById('screen-register').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            document.getElementById('header-exam-indicators').classList.remove('hidden');
+
+            renderNavigatorGrid();
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // RENDERIZADO DEL NAVEGADOR NUMÉRICO Y PREGUNTA ACTUAL
+        // =========================================================================
+        function renderNavigatorGrid() {
+            const grid = document.getElementById('navigator-grid');
+            grid.innerHTML = '';
+
+            let answeredCount = 0;
+
+            sessionQuestions.forEach((_, idx) => {
+                const isAnswered = userAnswers[idx] !== null;
+                if (isAnswered) answeredCount++;
+                const isCurrent = idx === currentIdx;
+
+                const cellBtn = document.createElement('button');
+                cellBtn.type = 'button';
+                cellBtn.textContent = idx + 1;
+                cellBtn.setAttribute('aria-label', `Ir a la pregunta ${idx + 1}`);
+                cellBtn.onclick = () => goToQuestion(idx);
+
+                let btnClasses = 'w-full aspect-square rounded-lg font-bold text-xs flex items-center justify-center transition-all cursor-pointer ';
+
+                if (isCurrent) {
+                    btnClasses += 'ring-2 ring-blue-600 ring-offset-1 z-10 ';
+                }
+
+                if (isAnswered) {
+                    btnClasses += 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs';
+                } else {
+                    btnClasses += 'bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200';
+                }
+
+                cellBtn.className = btnClasses;
+                grid.appendChild(cellBtn);
+            });
+
+            document.getElementById('counter-answered').textContent = answeredCount;
+            document.getElementById('counter-pending').textContent = sessionQuestions.length - answeredCount;
+        }
+
+        function renderCurrentQuestion() {
+            const q = sessionQuestions[currentIdx];
+            const selectedOption = userAnswers[currentIdx];
+            const isAnswered = selectedOption !== null;
+
+            // Encabezado de tarjeta
+            document.getElementById('quiz-q-counter').textContent = `Pregunta ${currentIdx + 1} de ${sessionQuestions.length}`;
+            document.getElementById('quiz-block-badge').textContent = BLOCK_NAMES[q.block];
+
+            const statusEl = document.getElementById('quiz-q-status');
+            if (isAnswered) {
+                statusEl.textContent = 'Respondida';
+                statusEl.className = 'bg-emerald-100 text-emerald-800 font-bold text-xs px-3 py-1 rounded-full';
+                document.getElementById('btn-clear-answer').classList.remove('hidden');
+            } else {
+                statusEl.textContent = 'Pendiente';
+                statusEl.className = 'bg-slate-200 text-slate-700 font-semibold text-xs px-3 py-1 rounded-full';
+                document.getElementById('btn-clear-answer').classList.add('hidden');
+            }
+
+            const progressPct = ((currentIdx + 1) / sessionQuestions.length) * 100;
+            document.getElementById('quiz-progress-fill').style.width = `${progressPct}%`;
+
+            // Enunciado
+            document.getElementById('quiz-question-text').textContent = `${currentIdx + 1}. ${q.question}`;
+
+            // Opciones A, B, C, D
+            const optionsList = document.getElementById('quiz-options-list');
+            optionsList.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optText, optIdx) => {
+                const isSelected = selectedOption === optIdx;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('role', 'radio');
+                btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+                btn.onclick = () => toggleOptionSelection(optIdx);
+
+                btn.className = `w-full text-left p-4 rounded-xl border transition-all flex items-start space-x-3.5 cursor-pointer ${
+                    isSelected
+                        ? 'border-indigo-600 bg-indigo-50/80 text-indigo-950 font-semibold shadow-sm ring-1 ring-indigo-600'
+                        : 'border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-800'
+                }`;
+
+                const badge = document.createElement('span');
+                badge.className = `w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors ${
+                    isSelected
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-slate-100 text-slate-600 border border-slate-300'
+                }`;
+                badge.textContent = letters[optIdx];
+
+                const labelSpan = document.createElement('span');
+                labelSpan.className = 'text-sm sm:text-base leading-snug';
+                labelSpan.textContent = optText;
+
+                btn.appendChild(badge);
+                btn.appendChild(labelSpan);
+                optionsList.appendChild(btn);
+            });
+
+            // Botones anterior / siguiente / finalizar
+            document.getElementById('btn-prev-q').disabled = (currentIdx === 0);
+
+            if (currentIdx === sessionQuestions.length - 1) {
+                document.getElementById('btn-next-q').classList.add('hidden');
+                document.getElementById('btn-finish-bottom').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-next-q').classList.remove('hidden');
+                document.getElementById('btn-finish-bottom').classList.add('hidden');
+            }
+
+            renderNavigatorGrid();
+        }
+
+        function toggleOptionSelection(optionIdx) {
+            if (userAnswers[currentIdx] === optionIdx) {
+                userAnswers[currentIdx] = null;
+            } else {
+                userAnswers[currentIdx] = optionIdx;
+            }
+            renderCurrentQuestion();
+        }
+
+        function clearCurrentAnswer() {
+            userAnswers[currentIdx] = null;
+            renderCurrentQuestion();
+        }
+
+        function changeQuestion(step) {
+            const next = currentIdx + step;
+            if (next >= 0 && next < sessionQuestions.length) {
+                currentIdx = next;
+                renderCurrentQuestion();
+            }
+        }
+
+        function goToQuestion(idx) {
+            if (idx >= 0 && idx < sessionQuestions.length) {
+                currentIdx = idx;
+                renderCurrentQuestion();
+            }
+        }
+
+        // =========================================================================
+        // MODAL DE CONFIRMACIÓN DE ENTREGA
+        // =========================================================================
+        function openConfirmModal() {
+            const answered = userAnswers.filter((a) => a !== null).length;
+            const pending = sessionQuestions.length - answered;
+
+            document.getElementById('modal-answered-count').textContent = answered;
+            document.getElementById('modal-pending-count').textContent = pending;
+
+            const iconEl = document.getElementById('modal-confirm-icon');
+            const msgEl = document.getElementById('modal-confirm-message');
+
+            if (pending > 0) {
+                iconEl.className = 'w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl flex-shrink-0';
+                iconEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+                msgEl.innerHTML = `Aún te quedan <strong>${pending} pregunta(s) sin responder</strong>. Si entregas ahora, esas preguntas contarán como en blanco. ¿Deseas finalizar de todos modos?`;
+            } else {
+                iconEl.className = 'w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0';
+                iconEl.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                msgEl.textContent = 'Has respondido a las 50 preguntas del cuestionario. ¿Confirmas la entrega para obtener tu calificación e informe PDF?';
+            }
+
+            document.getElementById('modal-confirm').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('modal-confirm').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // CORRECCIÓN Y PANTALLA DE RESULTADOS
+        // =========================================================================
+        function computeEvaluationMetrics() {
+            let correct = 0;
+            let incorrect = 0;
+            let blank = 0;
+
+            const blockStats = {
+                1: { total: 0, correct: 0, incorrect: 0, blank: 0 },
+                2: { total: 0, correct: 0, incorrect: 0, blank: 0 },
+                3: { total: 0, correct: 0, incorrect: 0, blank: 0 },
+                4: { total: 0, correct: 0, incorrect: 0, blank: 0 },
+                5: { total: 0, correct: 0, incorrect: 0, blank: 0 }
+            };
+
+            sessionQuestions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                blockStats[q.block].total++;
+
+                if (ans === null) {
+                    blank++;
+                    blockStats[q.block].blank++;
+                } else if (ans === q.correctIndex) {
+                    correct++;
+                    blockStats[q.block].correct++;
+                } else {
+                    incorrect++;
+                    blockStats[q.block].incorrect++;
+                }
+            });
+
+            const grade10 = ((correct / sessionQuestions.length) * 10).toFixed(2);
+            const percentage = Math.round((correct / sessionQuestions.length) * 100);
+
+            return {
+                correct,
+                incorrect,
+                blank,
+                grade10,
+                percentage,
+                blockStats
+            };
+        }
+
+        function finalizeAndGradeQuiz() {
+            closeConfirmModal();
+            stopLiveTimer();
+
+            const metrics = computeEvaluationMetrics();
+            const timeStr = formatDuration(elapsedSeconds);
+
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-results').classList.remove('hidden');
+
+            document.getElementById('results-student-meta').textContent =
+                `Alumno/a: ${studentInfo.name}  |  Curso/Grupo: ${studentInfo.group}  |  Centro: ${studentInfo.school}  |  Fecha: ${new Date().toLocaleDateString('es-ES')}`;
+
+            document.getElementById('stat-grade-10').textContent = metrics.grade10;
+            document.getElementById('stat-percentage').textContent = `${metrics.percentage}%`;
+            document.getElementById('stat-correct').textContent = metrics.correct;
+            document.getElementById('stat-incorrect').textContent = metrics.incorrect;
+            document.getElementById('stat-blank').textContent = metrics.blank;
+            document.getElementById('stat-time').textContent = timeStr;
+
+            // Desglose por bloques temáticos
+            const blocksGrid = document.getElementById('blocks-breakdown-grid');
+            blocksGrid.innerHTML = '';
+
+            for (let b = 1; b <= 5; b++) {
+                const st = metrics.blockStats[b];
+                const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl border border-slate-200 p-3.5 flex flex-col justify-between space-y-2';
+                card.innerHTML = `
+                    <div>
+                        <span class="text-[11px] font-bold text-indigo-600 uppercase">Bloque ${b}</span>
+                        <p class="text-xs font-bold text-slate-800 line-clamp-2 mt-0.5">${BLOCK_NAMES[b].replace(`Bloque ${b}: `, '')}</p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-xs font-bold">
+                            <span class="text-slate-700">${st.correct} / ${st.total} aciertos</span>
+                            <span class="${pct >= 50 ? 'text-emerald-600' : 'text-red-600'}">${pct}%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                            <div class="${pct >= 50 ? 'bg-emerald-500' : 'bg-red-500'} h-1.5 rounded-full" style="width: ${pct}%;"></div>
+                        </div>
+                    </div>
+                `;
+                blocksGrid.appendChild(card);
+            }
+
+            currentReviewFilter = 'all';
+            document.getElementById('filter-block-select').value = 'all';
+            updateFilterButtonsUI();
+            renderReviewList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setReviewFilter(filterType) {
+            currentReviewFilter = filterType;
+            updateFilterButtonsUI();
+            renderReviewList();
+        }
+
+        function updateFilterButtonsUI() {
+            const types = ['all', 'correct', 'incorrect', 'blank'];
+            types.forEach((t) => {
+                const btn = document.getElementById(`filter-btn-${t}`);
+                if (t === currentReviewFilter) {
+                    btn.className = 'px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm transition cursor-pointer';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
+                }
+            });
+        }
+
+        function renderReviewList() {
+            const container = document.getElementById('review-questions-container');
+            container.innerHTML = '';
+
+            const selectedBlock = document.getElementById('filter-block-select').value;
+            const letters = ['A', 'B', 'C', 'D'];
+            let visibleCount = 0;
+
+            sessionQuestions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                const status = ans === null ? 'blank' : (ans === q.correctIndex ? 'correct' : 'incorrect');
+
+                if (currentReviewFilter !== 'all' && status !== currentReviewFilter) return;
+                if (selectedBlock !== 'all' && String(q.block) !== selectedBlock) return;
+
+                visibleCount++;
+
+                const userText = ans !== null ? `${letters[ans]}) ${q.options[ans]}` : 'Sin responder';
+                const correctText = `${letters[q.correctIndex]}) ${q.options[q.correctIndex]}`;
+
+                let borderStyle = 'border-slate-200 bg-slate-50/50';
+                let badgeHtml = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700"><i class="fa-regular fa-circle mr-1"></i>Sin responder</span>';
+
+                if (status === 'correct') {
+                    borderStyle = 'border-emerald-200 bg-emerald-50/40';
+                    badgeHtml = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-circle-check mr-1"></i>Acertada</span>';
+                } else if (status === 'incorrect') {
+                    borderStyle = 'border-red-200 bg-red-50/40';
+                    badgeHtml = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800"><i class="fa-solid fa-circle-xmark mr-1"></i>Fallada</span>';
+                }
+
+                const card = document.createElement('article');
+                card.className = `p-4 sm:p-5 rounded-2xl border ${borderStyle} space-y-2.5`;
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div class="space-y-1 max-w-3xl">
+                            <span class="text-[11px] font-bold text-indigo-600 uppercase tracking-wide">${BLOCK_NAMES[q.block]}</span>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">${idx + 1}. ${q.question}</h4>
+                        </div>
+                        <div class="flex-shrink-0">${badgeHtml}</div>
+                    </div>
+
+                    <div class="text-xs sm:text-sm space-y-1 pt-1">
+                        <p class="${status === 'correct' ? 'text-emerald-900 font-semibold' : (status === 'incorrect' ? 'text-red-800 font-semibold' : 'text-slate-600 italic')}">
+                            <strong>Tu respuesta:</strong> ${userText}
+                        </p>
+                        ${status !== 'correct' ? `<p class="text-emerald-900 font-semibold"><strong>Respuesta correcta:</strong> ${correctText}</p>` : ''}
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border border-slate-200/80 text-xs text-slate-700 leading-relaxed">
+                        <strong class="text-indigo-700"><i class="fa-solid fa-lightbulb mr-1"></i>Justificación didáctica:</strong> ${q.rationale}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            if (visibleCount === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 text-slate-500 text-sm bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+                        <i class="fa-solid fa-filter-circle-xmark text-2xl text-slate-400 mb-2"></i>
+                        <p>No hay preguntas que coincidan con el filtro seleccionado.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function startNewSession() {
+            buildRandomizedSession();
+            startLiveTimer();
+
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+
+            renderNavigatorGrid();
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // SANEAMIENTO DE TEXTO PARA jsPDF (FUENTE HELVETICA ESTÁNDAR)
+        // =========================================================================
+        function sanitizePdfText(text) {
+            if (!text) return '';
+            return String(text)
+                .replace(/π/g, 'pi')
+                .replace(/√/g, 'raiz de ')
+                .replace(/²/g, '^2')
+                .replace(/³/g, '^3')
+                .replace(/×/g, 'x')
+                .replace(/÷/g, '/')
+                .replace(/≈/g, 'aprox.')
+                .replace(/€/g, 'EUR')
+                .replace(/Φ/g, 'Phi')
+                .replace(/·/g, '*')
+                .replace(/≤/g, '<=')
+                .replace(/≥/g, '>=')
+                .replace(/≠/g, '!=')
+                .replace(/∩/g, 'interseccion')
+                .replace(/∪/g, 'union')
+                .replace(/∅/g, 'vacio')
+                .replace(/→/g, '->')
+                .replace(/[—–]/g, '-')
+                .replace(/[“”]/g, '"')
+                .replace(/[‘’]/g, "'");
+        }
+
+        // =========================================================================
+        // GENERADOR DE INFORME PDF ACADÉMICO CON jsPDF
+        // =========================================================================
+        function generateAcademicPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'p',
+                unit: 'mm',
+                format: 'a4'
+            });
+
+            const metrics = computeEvaluationMetrics();
+            const timeStr = formatDuration(elapsedSeconds);
+            const dateStr = new Date().toLocaleString('es-ES');
+            const letters = ['A', 'B', 'C', 'D'];
+
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+            const marginLeft = 14;
+            const marginRight = 14;
+            const usableWidth = pageWidth - marginLeft - marginRight;
+            const bottomLimit = pageHeight - 18;
+
+            // --- ENCABEZADO INSTITUCIONAL ---
+            doc.setFillColor(15, 23, 42); // Slate-900
+            doc.rect(0, 0, pageWidth, 28, 'F');
+            doc.setFillColor(79, 70, 229); // Indigo-600 acento
+            doc.rect(0, 28, pageWidth, 2, 'F');
+
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(14);
+            doc.text(sanitizePdfText('INFORME ACADÉMICO DE EVALUACIÓN - MATEMÁTICAS'), marginLeft, 12);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9.5);
+            doc.setTextColor(203, 213, 225);
+            doc.text(sanitizePdfText('Unidad Didáctica: Números Decimales e Irracionales (50 Preguntas)'), marginLeft, 20);
+
+            // --- FICHA DEL ALUMNO Y CUADRO DE CALIFICACIÓN ---
+            let y = 37;
+
+            // Caja izquierda: Datos del estudiante
+            doc.setFillColor(248, 250, 252);
+            doc.setDrawColor(203, 213, 225);
+            doc.rect(marginLeft, y, 112, 28, 'FD');
+
+            doc.setTextColor(15, 23, 42);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9);
+            doc.text(sanitizePdfText(`Alumno/a: ${studentInfo.name}`), marginLeft + 3, y + 6.5);
+            doc.text(sanitizePdfText(`Curso / Grupo: ${studentInfo.group}`), marginLeft + 3, y + 12.5);
+            doc.text(sanitizePdfText(`Centro Educativo: ${studentInfo.school}`), marginLeft + 3, y + 18.5);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.5);
+            doc.setTextColor(71, 85, 105);
+            doc.text(sanitizePdfText(`Fecha: ${dateStr}  |  Tiempo: ${timeStr}`), marginLeft + 3, y + 24.5);
+
+            // Caja derecha: Calificación global
+            doc.setFillColor(238, 242, 255);
+            doc.setDrawColor(165, 180, 252);
+            doc.rect(marginLeft + 116, y, 66, 28, 'FD');
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8);
+            doc.setTextColor(67, 56, 202);
+            doc.text('CALIFICACIÓN FINAL', marginLeft + 120, y + 6);
+
+            doc.setFontSize(16);
+            doc.setTextColor(30, 27, 75);
+            doc.text(`${metrics.grade10} / 10`, marginLeft + 120, y + 14.5);
+
+            doc.setFontSize(8.5);
+            doc.setTextColor(15, 23, 42);
+            doc.text(`Acierto: ${metrics.percentage}% (${metrics.correct}/50)`, marginLeft + 120, y + 20.5);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(7.5);
+            doc.setTextColor(71, 85, 105);
+            doc.text(`Aciertos: ${metrics.correct} | Fallos: ${metrics.incorrect} | Blanco: ${metrics.blank}`, marginLeft + 120, y + 25.5);
+
+            y += 34;
+
+            // --- TABLA RESUMEN POR BLOQUES TEMÁTICOS ---
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10);
+            doc.setTextColor(15, 23, 42);
+            doc.text(sanitizePdfText('Resumen de Resultados por Bloques Temáticos'), marginLeft, y);
+            y += 3;
+
+            for (let b = 1; b <= 5; b++) {
+                const st = metrics.blockStats[b];
+                const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+
+                doc.setFillColor(b % 2 === 0 ? 248 : 255, 250, 252);
+                doc.setDrawColor(226, 232, 240);
+                doc.rect(marginLeft, y, usableWidth, 6.5, 'FD');
+
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8.2);
+                doc.setTextColor(30, 41, 59);
+                doc.text(sanitizePdfText(BLOCK_NAMES[b]), marginLeft + 2.5, y + 4.5);
+
+                doc.setFont('helvetica', 'bold');
+                doc.text(
+                    sanitizePdfText(`Aciertos: ${st.correct}/${st.total} (${pct}%)  |  Fallos: ${st.incorrect}  |  Blanco: ${st.blank}`),
+                    marginLeft + 115,
+                    y + 4.5
+                );
+                y += 6.5;
+            }
+
+            y += 7;
+
+            // --- REVISIÓN DETALLADA DE LAS 50 PREGUNTAS ---
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.setTextColor(15, 23, 42);
+            doc.text(sanitizePdfText('Revisión Detallada de las 50 Preguntas'), marginLeft, y);
+            y += 5;
+
+            sessionQuestions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                const status = ans === null ? 'SIN RESPONDER' : (ans === q.correctIndex ? 'ACERTADA' : 'FALLADA');
+
+                const qTitleText = sanitizePdfText(`${idx + 1}. [${BLOCK_NAMES[q.block]}] ${q.question}`);
+                const userAnsText = sanitizePdfText(
+                    ans !== null ? `Respuesta elegida: ${letters[ans]}) ${q.options[ans]}` : 'Respuesta elegida: Sin responder'
+                );
+                const correctAnsText = sanitizePdfText(`Respuesta correcta: ${letters[q.correctIndex]}) ${q.options[q.correctIndex]}`);
+                const rationaleText = sanitizePdfText(`Justificación: ${q.rationale}`);
+
+                const splitTitle = doc.splitTextToSize(qTitleText, usableWidth - 30);
+                const splitUser = doc.splitTextToSize(userAnsText, usableWidth - 6);
+                const splitCorrect = status !== 'ACERTADA' ? doc.splitTextToSize(correctAnsText, usableWidth - 6) : [];
+                const splitRationale = doc.splitTextToSize(rationaleText, usableWidth - 6);
+
+                const blockHeight =
+                    (splitTitle.length * 4) +
+                    (splitUser.length * 3.8) +
+                    (splitCorrect.length * 3.8) +
+                    (splitRationale.length * 3.6) + 6;
+
+                if (y + blockHeight > bottomLimit) {
+                    doc.addPage();
+                    y = 16;
+                }
+
+                // Título de pregunta
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(8.8);
+                doc.setTextColor(15, 23, 42);
+                doc.text(splitTitle, marginLeft, y);
+
+                // Etiqueta de estado a la derecha
+                if (status === 'ACERTADA') {
+                    doc.setFillColor(209, 250, 229);
+                    doc.setTextColor(6, 95, 70);
+                    doc.rect(pageWidth - marginRight - 26, y - 3, 26, 4.8, 'F');
+                    doc.setFontSize(7);
+                    doc.text('ACERTADA', pageWidth - marginRight - 23.5, y + 0.3);
+                } else if (status === 'FALLADA') {
+                    doc.setFillColor(254, 226, 226);
+                    doc.setTextColor(153, 27, 27);
+                    doc.rect(pageWidth - marginRight - 26, y - 3, 26, 4.8, 'F');
+                    doc.setFontSize(7);
+                    doc.text('FALLADA', pageWidth - marginRight - 22, y + 0.3);
+                } else {
+                    doc.setFillColor(241, 245, 249);
+                    doc.setTextColor(71, 85, 105);
+                    doc.rect(pageWidth - marginRight - 26, y - 3, 26, 4.8, 'F');
+                    doc.setFontSize(6.5);
+                    doc.text('SIN RESPONDER', pageWidth - marginRight - 25, y + 0.3);
+                }
+
+                y += splitTitle.length * 4;
+
+                // Respuesta elegida
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8.2);
+                if (status === 'ACERTADA') {
+                    doc.setTextColor(6, 95, 70);
+                } else if (status === 'FALLADA') {
+                    doc.setTextColor(153, 27, 27);
+                } else {
+                    doc.setTextColor(100, 116, 139);
+                }
+                doc.text(splitUser, marginLeft + 3, y);
+                y += splitUser.length * 3.8;
+
+                // Respuesta correcta si no acertó
+                if (status !== 'ACERTADA') {
+                    doc.setTextColor(6, 95, 70);
+                    doc.text(splitCorrect, marginLeft + 3, y);
+                    y += splitCorrect.length * 3.8;
+                }
+
+                // Justificación didáctica
+                doc.setFontSize(7.8);
+                doc.setTextColor(71, 85, 105);
+                doc.text(splitRationale, marginLeft + 3, y);
+                y += splitRationale.length * 3.6 + 3.5;
+
+                // Separador horizontal suave
+                doc.setDrawColor(226, 232, 240);
+                doc.line(marginLeft, y - 1.5, pageWidth - marginRight, y - 1.5);
+            });
+
+            // --- NUMERACIÓN DE PÁGINAS EN PIE DE PÁGINA ("Página X de Y") ---
+            const totalPages = doc.internal.getNumberOfPages();
+            for (let p = 1; p <= totalPages; p++) {
+                doc.setPage(p);
+                doc.setDrawColor(203, 213, 225);
+                doc.line(marginLeft, pageHeight - 12, pageWidth - marginRight, pageHeight - 12);
+
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8);
+                doc.setTextColor(100, 116, 139);
+                doc.text(
+                    sanitizePdfText(`Cuestionario de Matemáticas: Números Decimales e Irracionales - ${studentInfo.name}`),
+                    marginLeft,
+                    pageHeight - 7
+                );
+                doc.text(
+                    sanitizePdfText(`Página ${p} de ${totalPages}`),
+                    pageWidth - marginRight - 22,
+                    pageHeight - 7
+                );
+            }
+
+            const safeStudentName = studentInfo.name
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9]/g, '_');
+
+            doc.save(`Informe_Matematicas_Decimales_Irracionales_${safeStudentName}.pdf`);
+        }
+    </script>
+</body>
+</html>
