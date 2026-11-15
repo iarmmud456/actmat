@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario de Matemáticas: Números Naturales y Operaciones Combinadas</title>
+    <!-- Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente tipográfica Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Iconos FontAwesome vía CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Librería jsPDF 2.5.1 vía CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between antialiased selection:bg-indigo-100 selection:text-indigo-950">
+
+    <!-- ===================================================================== -->
+    <!-- CABECERA FIJA SUPERIOR                                                -->
+    <!-- ===================================================================== -->
+    <header class="bg-slate-900 text-white border-b-4 border-indigo-500 shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 sm:px-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Título e icono institucional -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white text-lg shadow-inner flex-shrink-0">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-extrabold leading-tight tracking-tight">
+                            Cuestionario de Matemáticas: Números Naturales y Operaciones Combinadas
+                        </h1>
+                        <p class="text-xs text-slate-300 hidden sm:block">
+                            Evaluación Académica &bull; 5 Bloques Temáticos &bull; 40 Preguntas
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Datos del alumno y cronómetro en vivo durante la prueba -->
+                <div id="header-exam-bar" class="hidden flex items-center space-x-3 sm:space-x-4">
+                    <div class="hidden md:flex items-center space-x-2 bg-slate-800 border border-slate-700 px-3.5 py-1.5 rounded-xl text-xs">
+                        <i class="fa-solid fa-user-graduate text-emerald-400"></i>
+                        <span id="header-student-badge" class="font-semibold text-slate-100">--</span>
+                    </div>
+                    <div class="bg-slate-800 border border-slate-700 px-3.5 py-1.5 rounded-xl flex items-center space-x-2 text-amber-400 font-mono text-sm shadow-inner" title="Tiempo transcurrido">
+                        <i class="fa-regular fa-clock"></i>
+                        <span id="header-live-timer" class="font-bold tracking-wider">00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de progreso global en cabecera -->
+            <div id="header-progress-section" class="hidden mt-3 pt-2.5 border-t border-slate-800">
+                <div class="flex items-center justify-between text-[11px] text-slate-300 mb-1">
+                    <span>Progreso global del cuestionario</span>
+                    <span id="header-progress-text" class="font-bold text-emerald-400">0 de 40 respondidas (0%)</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                    <div id="header-progress-fill" class="bg-gradient-to-r from-indigo-500 to-emerald-400 h-2 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENEDOR PRINCIPAL DE VISTAS                                        -->
+    <!-- ===================================================================== -->
+    <main class="max-w-7xl mx-auto px-4 py-6 sm:px-6 flex-grow w-full">
+
+        <!-- ================================================================= -->
+        <!-- PANTALLA 1: IDENTIFICACIÓN CON VALIDACIÓN ESTRICTA                -->
+        <!-- ================================================================= -->
+        <section id="screen-identification" class="max-w-3xl mx-auto my-4 sm:my-8">
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <!-- Encabezado de tarjeta académica -->
+                <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 px-6 py-8 sm:px-10 text-white">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 mb-3">
+                                <i class="fa-solid fa-graduation-cap mr-1.5"></i> Evaluación de Matemáticas &bull; Números Naturales
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                                Identificación del Alumno/a
+                            </h2>
+                            <p class="text-slate-300 text-sm mt-1.5">
+                                Completa tus datos académicos obligatorios para iniciar la sesión evaluativa.
+                            </p>
+                        </div>
+                        <div class="w-16 h-16 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-3xl text-indigo-300 flex-shrink-0">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario con validación inline en tiempo real -->
+                <form id="student-id-form" novalidate onsubmit="handleBeginQuiz(event)" class="p-6 sm:p-10 space-y-6">
+                    <!-- Banner de alerta si existen errores -->
+                    <div id="form-validation-alert" class="hidden bg-red-50 border-l-4 border-red-600 p-4 rounded-r-xl flex items-start space-x-3" role="alert">
+                        <i class="fa-solid fa-circle-exclamation text-red-600 mt-0.5 text-base"></i>
+                        <div class="text-sm text-red-800">
+                            <p class="font-bold">Revisa los datos obligatorios antes de continuar</p>
+                            <p class="text-xs mt-0.5">Todos los campos marcados con asterisco (*) son necesarios para emitir tu informe académico.</p>
+                        </div>
+                    </div>
+
+                    <!-- Campo 1: Nombre y apellidos (mínimo 3 caracteres) -->
+                    <div>
+                        <label for="field-student-name" class="block text-sm font-bold text-slate-700 mb-1.5">
+                            Nombre y apellidos del alumno/a <span class="text-red-600">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input
+                                type="text"
+                                id="field-student-name"
+                                name="studentName"
+                                autocomplete="name"
+                                placeholder="Ej. Sofía Morales Delgado"
+                                oninput="validateNameRealtime()"
+                                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition"
+                            >
+                        </div>
+                        <p id="error-student-name" class="hidden text-xs font-semibold text-red-600 mt-1.5 flex items-center">
+                            <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>
+                            <span id="error-student-name-text">Introduce tu nombre y apellidos (mínimo 3 caracteres).</span>
+                        </p>
+                    </div>
+
+                    <!-- Campos 2 y 3 en grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Campo 2: Curso / Grupo -->
+                        <div>
+                            <label for="field-student-group" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                Curso / Grupo <span class="text-red-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                    <i class="fa-solid fa-users-line"></i>
+                                </span>
+                                <input
+                                    type="text"
+                                    id="field-student-group"
+                                    name="studentGroup"
+                                    placeholder="Ej. 1º ESO A"
+                                    oninput="validateSimpleFieldRealtime('field-student-group', 'error-student-group')"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition"
+                                >
+                            </div>
+                            <p id="error-student-group" class="hidden text-xs font-semibold text-red-600 mt-1.5 flex items-center">
+                                <i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Indica tu curso y grupo (ej. 1º ESO A).
+                            </p>
+                        </div>
+
+                        <!-- Campo 3: Centro Educativo -->
+                        <div>
+                            <label for="field-student-school" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                Centro Educativo <span class="text-red-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                    <i class="fa-solid fa-school"></i>
+                                </span>
+                                <input
+                                    type="text"
+                                    id="field-student-school"
+                                    name="studentSchool"
+                                    placeholder="Ej. IES Jándula"
+                                    oninput="validateSimpleFieldRealtime('field-student-school', 'error-student-school')"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition"
+                                >
+                            </div>
+                            <p id="error-student-school" class="hidden text-xs font-semibold text-red-600 mt-1.5 flex items-center">
+                                <i class="fa-solid fa-triangle-exclamation mr-1.5"></i> El nombre del centro educativo es obligatorio.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta informativa previa con estructura de la prueba -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center space-x-2 text-slate-900 font-bold text-sm">
+                            <i class="fa-solid fa-circle-info text-indigo-600 text-base"></i>
+                            <span>Estructura y Normas del Cuestionario</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-900">40 Preguntas en 5 Bloques</p>
+                                    <p class="text-slate-500 mt-0.5">8 preguntas por bloque temático (0,25 puntos cada acierto).</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-shuffle"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-900">Aleatorización Completa</p>
+                                    <p class="text-slate-500 mt-0.5">Barajado Fisher-Yates de las 40 preguntas y sus 4 opciones.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-stopwatch"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-900">Cronómetro en Vivo</p>
+                                    <p class="text-slate-500 mt-0.5">Control de tiempo y panel de navegación directa de 40 casillas.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-900">Informe Académico PDF</p>
+                                    <p class="text-slate-500 mt-0.5">Descarga automática con calificación, desglose y soluciones.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200 text-xs text-slate-600">
+                            <p class="font-bold text-slate-800 mb-1.5">Bloques temáticos evaluados:</p>
+                            <ul class="space-y-1 text-slate-600">
+                                <li><span class="font-semibold text-indigo-700">Bloque 1:</span> Sistema de numeración decimal y valor posicional (8 preguntas)</li>
+                                <li><span class="font-semibold text-indigo-700">Bloque 2:</span> Descomposición en potencias de base 10 (8 preguntas)</li>
+                                <li><span class="font-semibold text-indigo-700">Bloque 3:</span> Propiedades de las operaciones y jerarquía sin paréntesis (8 preguntas)</li>
+                                <li><span class="font-semibold text-indigo-700">Bloque 4:</span> Operaciones combinadas con paréntesis y corchetes (8 preguntas)</li>
+                                <li><span class="font-semibold text-indigo-700">Bloque 5:</span> Problemas de aplicación con números naturales (8 preguntas)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold py-4 px-6 rounded-xl shadow-lg shadow-indigo-600/25 transition-all flex items-center justify-center space-x-2.5 text-base cursor-pointer"
+                    >
+                        <span>Comenzar Cuestionario</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PANTALLA 2: REALIZACIÓN DEL CUESTIONARIO Y NAVEGADOR NUMÉRICO     -->
+        <!-- ================================================================= -->
+        <section id="screen-quiz" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- COLUMNA IZQUIERDA: TARJETA CENTRAL DE PREGUNTA (8 columnas) -->
+            <div class="lg:col-span-8 space-y-5">
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                    <!-- Cabecera de la pregunta -->
+                    <div class="bg-slate-50 px-5 py-4 sm:px-8 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="quiz-number-pill" class="bg-indigo-600 text-white font-bold text-xs px-3.5 py-1.5 rounded-full tracking-wide shadow-xs">
+                                Pregunta 1 de 40
+                            </span>
+                            <span id="quiz-block-pill" class="bg-slate-200/80 text-slate-800 font-semibold text-xs px-3 py-1 rounded-full">
+                                Bloque 1
+                            </span>
+                        </div>
+                        <span id="quiz-state-pill" class="bg-slate-200 text-slate-700 font-semibold text-xs px-3 py-1 rounded-full">
+                            Pendiente
+                        </span>
+                    </div>
+
+                    <!-- Enunciado y botones de opción -->
+                    <div class="p-5 sm:p-8">
+                        <h2 id="quiz-question-statement" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+                            --
+                        </h2>
+
+                        <!-- 4 Opciones (A, B, C, D) -->
+                        <div id="quiz-options-wrapper" class="space-y-3" role="radiogroup" aria-labelledby="quiz-question-statement">
+                            <!-- Generado por JS -->
+                        </div>
+
+                        <!-- Ayuda y botón Borrar respuesta -->
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 min-h-[36px]">
+                            <p class="text-xs text-slate-500">
+                                <i class="fa-regular fa-hand-pointer text-indigo-500 mr-1"></i> Puedes volver a pulsar sobre tu selección para desmarcarla.
+                            </p>
+                            <button
+                                id="btn-clear-choice"
+                                type="button"
+                                onclick="clearChoiceForCurrentQuestion()"
+                                class="hidden text-xs font-semibold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 px-3 py-1.5 rounded-lg transition flex items-center space-x-1.5 cursor-pointer"
+                            >
+                                <i class="fa-solid fa-eraser"></i>
+                                <span>Borrar respuesta</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pie de navegación Anterior / Siguiente -->
+                    <div class="bg-slate-50 px-5 py-4 sm:px-8 border-t border-slate-200 flex items-center justify-between gap-3">
+                        <button
+                            id="btn-prev-question"
+                            type="button"
+                            onclick="moveQuestion(-1)"
+                            class="px-4 py-2.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold rounded-xl text-sm transition flex items-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                        >
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                            <span>Anterior</span>
+                        </button>
+
+                        <button
+                            id="btn-next-question"
+                            type="button"
+                            onclick="moveQuestion(1)"
+                            class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm shadow transition flex items-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                        >
+                            <span>Siguiente</span>
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: PANEL LATERAL FIJO DE 40 CASILLAS (4 columnas) -->
+            <aside class="lg:col-span-4 lg:sticky lg:top-28">
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="font-bold text-slate-900 text-sm flex items-center space-x-2">
+                            <i class="fa-solid fa-table-cells text-indigo-600"></i>
+                            <span>Navegador de Preguntas</span>
+                        </h3>
+                        <span class="text-xs font-semibold text-slate-500">40 ítems</span>
+                    </div>
+
+                    <!-- Contadores dinámicos -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-center">
+                            <span class="block text-[11px] font-bold uppercase tracking-wide text-emerald-700">Respondidas</span>
+                            <span id="sidebar-answered-counter" class="text-base sm:text-lg font-extrabold text-emerald-800">0 / 40</span>
+                        </div>
+                        <div class="bg-slate-100 border border-slate-200 rounded-xl p-2.5 text-center">
+                            <span class="block text-[11px] font-bold uppercase tracking-wide text-slate-600">Pendientes</span>
+                            <span id="sidebar-pending-counter" class="text-base sm:text-lg font-extrabold text-slate-800">40</span>
+                        </div>
+                    </div>
+
+                    <!-- Cuadrícula de 40 casillas numeradas (1 a 40) -->
+                    <div id="navigator-grid-40" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 p-1">
+                        <!-- 40 casillas generadas por JS -->
+                    </div>
+
+                    <!-- Leyenda visual -->
+                    <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-white ring-2 ring-blue-600 inline-block"></span>
+                            <span>Actual</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span>
+                            <span>Respondida</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+                            <span>Pendiente</span>
+                        </div>
+                    </div>
+
+                    <!-- Botón Finalizar y Entregar Prueba -->
+                    <button
+                        type="button"
+                        onclick="openSubmitConfirmModal()"
+                        class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-4 rounded-xl text-sm shadow-md transition flex items-center justify-center space-x-2 cursor-pointer"
+                    >
+                        <i class="fa-solid fa-flag-checkered text-emerald-400"></i>
+                        <span>Finalizar y Entregar Prueba</span>
+                    </button>
+                </div>
+            </aside>
+
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PANTALLA 3: RESULTADOS, DESGLOSE E INFORME PDF ACADÉMICO          -->
+        <!-- ================================================================= -->
+        <section id="screen-results" class="hidden space-y-6 max-w-6xl mx-auto">
+
+            <!-- Tarjeta Resumen de Calificación -->
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 sm:p-8 text-white">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">
+                                    <i class="fa-solid fa-award mr-1.5"></i> Evaluación Completada
+                                </span>
+                                <span id="results-qualitative-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500 text-white">
+                                    --
+                                </span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                                Informe de Resultados Académicos
+                            </h2>
+                            <p id="results-student-summary" class="text-xs sm:text-sm text-slate-300">
+                                Alumno/a: -- | Curso/Grupo: -- | Centro: --
+                            </p>
+                        </div>
+
+                        <!-- Botones principales de acción -->
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button
+                                type="button"
+                                onclick="generatePdfAcademicReport()"
+                                class="px-5 py-3.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl shadow-lg shadow-red-600/25 transition flex items-center justify-center space-x-2 text-sm cursor-pointer"
+                            >
+                                <i class="fa-solid fa-file-pdf text-lg"></i>
+                                <span>Descargar Informe en PDF</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="startFreshRandomizedAttempt()"
+                                class="px-5 py-3.5 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold rounded-xl transition flex items-center justify-center space-x-2 text-sm cursor-pointer"
+                            >
+                                <i class="fa-solid fa-shuffle"></i>
+                                <span>Iniciar Nuevo Intento (Nueva Aleatorización)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indicadores Numéricos -->
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+                        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-indigo-700 mb-1">Nota Final</span>
+                            <span id="res-final-score" class="text-2xl sm:text-3xl font-extrabold text-indigo-950">0.00</span>
+                            <span class="block text-xs font-semibold text-indigo-700">sobre 10</span>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-blue-700 mb-1">Calificación</span>
+                            <span id="res-qualitative-label" class="text-base sm:text-lg font-extrabold text-blue-950 block mt-1.5">--</span>
+                            <span id="res-accuracy-pct" class="block text-xs font-bold text-blue-600 mt-1">0% acierto</span>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-emerald-700 mb-1">Aciertos</span>
+                            <span id="res-hits" class="text-2xl sm:text-3xl font-extrabold text-emerald-800">0</span>
+                            <span class="block text-xs font-semibold text-emerald-600">de 40</span>
+                        </div>
+                        <div class="bg-red-50 border border-red-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-red-700 mb-1">Fallos</span>
+                            <span id="res-misses" class="text-2xl sm:text-3xl font-extrabold text-red-800">0</span>
+                            <span class="block text-xs font-semibold text-red-600">incorrectas</span>
+                        </div>
+                        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Sin responder</span>
+                            <span id="res-blanks" class="text-2xl sm:text-3xl font-extrabold text-slate-800">0</span>
+                            <span class="block text-xs font-semibold text-slate-500">en blanco</span>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-amber-700 mb-1">Tiempo total</span>
+                            <span id="res-duration" class="text-xl sm:text-2xl font-extrabold text-amber-900 block mt-1">00:00</span>
+                            <span class="block text-xs font-semibold text-amber-700 mt-0.5">empleado</span>
+                        </div>
+                    </div>
+
+                    <!-- Barras de Rendimiento Desglosado por los 5 Bloques Temáticos -->
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6">
+                        <h3 class="text-sm font-bold text-slate-900 mb-4 flex items-center space-x-2">
+                            <i class="fa-solid fa-chart-simple text-indigo-600"></i>
+                            <span>Rendimiento Desglosado por Bloques Temáticos (8 preguntas por bloque)</span>
+                        </h3>
+                        <div id="results-blocks-bars" class="space-y-3.5">
+                            <!-- Generado por JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revisión Interactiva de las 40 Preguntas -->
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8 space-y-5">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-200 pb-4">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center space-x-2">
+                            <i class="fa-solid fa-clipboard-list text-indigo-600"></i>
+                            <span>Revisión Detallada de las 40 Preguntas</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Filtra por estado o por bloque temático para consultar tu respuesta, la solución y su explicación paso a paso.</p>
+                    </div>
+
+                    <!-- Filtros de revisión -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 border border-slate-200 text-xs font-semibold">
+                            <button type="button" id="filter-status-all" onclick="setReviewFilterStatus('all')" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition cursor-pointer">
+                                Todas (40)
+                            </button>
+                            <button type="button" id="filter-status-correct" onclick="setReviewFilterStatus('correct')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                                Acertadas
+                            </button>
+                            <button type="button" id="filter-status-incorrect" onclick="setReviewFilterStatus('incorrect')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                                Falladas
+                            </button>
+                            <button type="button" id="filter-status-blank" onclick="setReviewFilterStatus('blank')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                                Sin responder
+                            </button>
+                        </div>
+
+                        <select
+                            id="filter-block-dropdown"
+                            onchange="renderInteractiveReviewCards()"
+                            aria-label="Filtrar por bloque temático"
+                            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600"
+                        >
+                            <option value="all">Todos los bloques temáticos</option>
+                            <option value="1">Bloque 1: Sistema decimal y valor posicional</option>
+                            <option value="2">Bloque 2: Descomposición en potencias de 10</option>
+                            <option value="3">Bloque 3: Propiedades y jerarquía sin paréntesis</option>
+                            <option value="4">Bloque 4: Operaciones con paréntesis y corchetes</option>
+                            <option value="5">Bloque 5: Problemas de aplicación</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="review-cards-list" class="space-y-4">
+                    <!-- Tarjetas de revisión generadas por JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL PERSONALIZADO DE CONFIRMACIÓN DE ENTREGA (SIN window.confirm)   -->
+    <!-- ===================================================================== -->
+    <div id="submit-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-5">
+            <div class="flex items-start space-x-3.5">
+                <div id="submit-modal-icon" class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl flex-shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <h3 id="submit-modal-title" class="text-lg font-bold text-slate-900">
+                        ¿Finalizar y entregar la prueba?
+                    </h3>
+                    <p id="submit-modal-message" class="text-sm text-slate-600 mt-1 leading-relaxed">
+                        --
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 grid grid-cols-2 gap-3 text-center text-xs">
+                <div class="bg-white p-2.5 rounded-lg border border-emerald-200">
+                    <span class="block text-slate-500 font-medium">Respondidas</span>
+                    <span id="modal-answered-num" class="text-lg font-extrabold text-emerald-700">0 / 40</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                    <span class="block text-slate-500 font-medium">Sin responder</span>
+                    <span id="modal-pending-num" class="text-lg font-extrabold text-amber-600">40</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 pt-1">
+                <button
+                    type="button"
+                    onclick="closeSubmitConfirmModal()"
+                    class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm transition cursor-pointer"
+                >
+                    Seguir revisando
+                </button>
+                <button
+                    type="button"
+                    onclick="confirmDeliveryAndGrade()"
+                    class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition flex items-center justify-center space-x-2 cursor-pointer"
+                >
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>Sí, entregar ahora</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PIE DE PÁGINA                                                         -->
+    <!-- ===================================================================== -->
+    <footer class="bg-slate-900 text-slate-400 py-4 border-t border-slate-800 text-center text-xs mt-10">
+        <div class="max-w-7xl mx-auto px-4">
+            Cuestionario de Matemáticas: Números Naturales y Operaciones Combinadas &bull; Evaluación Interactiva de 40 Preguntas
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA DE APLICACIÓN EN JAVASCRIPT                                    -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // DEFINICIÓN DE LOS 5 BLOQUES TEMÁTICOS
+        // ---------------------------------------------------------------------
+        const BLOCK_LABELS = {
+            1: "Bloque 1: Sistema de numeración decimal y valor posicional",
+            2: "Bloque 2: Descomposición en potencias de base 10",
+            3: "Bloque 3: Propiedades de las operaciones y jerarquía sin paréntesis",
+            4: "Bloque 4: Operaciones combinadas con paréntesis y corchetes",
+            5: "Bloque 5: Problemas de aplicación con números naturales"
+        };
+
+        // ---------------------------------------------------------------------
+        // BANCO COMPLETO DE 40 PREGUNTAS EXACTAS Y VERIFICADAS
+        // El índice 0 de `opciones` es siempre la respuesta correcta antes de barajar.
+        // ---------------------------------------------------------------------
+        const BANCO_PREGUNTAS = [
+            // ================= BLOQUE 1 (P1 - P8) =================
+            {
+                id: 1,
+                bloque: 1,
+                enunciado: "En el número 47 805 329, ¿qué valor en unidades tiene la cifra 8?",
+                opciones: [
+                    "800 000 unidades (8 centenas de millar)",
+                    "80 000 unidades (8 decenas de millar)",
+                    "8 000 000 unidades (8 unidades de millón)",
+                    "8 000 unidades (8 unidades de millar)"
+                ],
+                explicacion: "Contando desde la derecha (unidades, decenas, centenas, unidades de millar, decenas de millar, centenas de millar), el 8 ocupa el sexto lugar, que corresponde a las centenas de millar: 8 × 100 000 = 800 000 unidades."
+            },
+            {
+                id: 2,
+                bloque: 1,
+                enunciado: "¿A cuántas decenas equivale exactamente 3 decenas de millar?",
+                opciones: [
+                    "3 000 decenas",
+                    "300 decenas",
+                    "30 000 decenas",
+                    "30 decenas"
+                ],
+                explicacion: "3 decenas de millar equivalen a 3 × 10 000 = 30 000 unidades. Como 1 decena son 10 unidades, dividimos 30 000 ÷ 10 = 3 000 decenas."
+            },
+            {
+                id: 3,
+                bloque: 1,
+                enunciado: "¿Cuál es la característica fundamental del sistema de numeración decimal que hace que una misma cifra tenga distinto valor según el lugar que ocupe?",
+                opciones: [
+                    "Que es un sistema posicional y de base 10 (cada unidad de un orden equivale a 10 unidades del orden inmediato inferior)",
+                    "Que es un sistema aditivo similar al romano",
+                    "Que utiliza doce símbolos fundamentales",
+                    "Que el valor de cada cifra es fijo independientemente de su posición"
+                ],
+                explicacion: "En el sistema decimal (base 10), el valor de cada dígito depende de la posición que ocupa en el número y cada orden de unidades vale 10 veces el orden inmediato inferior."
+            },
+            {
+                id: 4,
+                bloque: 1,
+                enunciado: "¿Cómo se escribe con cifras el número «cuatrocientos cinco millones sesenta mil dieciocho»?",
+                opciones: [
+                    "405 060 018",
+                    "405 600 018",
+                    "450 060 018",
+                    "405 006 018"
+                ],
+                explicacion: "Descomponemos por clases: 405 millones (405 000 000) + 60 millares (60 000) + 18 unidades (18) = 405 060 018."
+            },
+            {
+                id: 5,
+                bloque: 1,
+                enunciado: "¿Cuál es el mayor número natural de 6 cifras distintas que se puede formar utilizando únicamente los dígitos 2, 0, 9, 5, 1 y 7?",
+                opciones: [
+                    "975 210",
+                    "975 201",
+                    "975 120",
+                    "999 999"
+                ],
+                explicacion: "Para formar el mayor número posible con cifras distintas debemos situar los dígitos mayores en los órdenes superiores (de izquierda a derecha): 9 > 7 > 5 > 2 > 1 > 0, obteniendo 975 210."
+            },
+            {
+                id: 6,
+                bloque: 1,
+                enunciado: "Al redondear el número 6 849 720 a las centenas de millar, ¿qué resultado se obtiene?",
+                opciones: [
+                    "6 800 000",
+                    "6 900 000",
+                    "6 850 000",
+                    "7 000 000"
+                ],
+                explicacion: "La cifra de las centenas de millar es 8 (6 849 720). Como la cifra siguiente (decenas de millar) es 4, que es menor que 5, mantenemos el 8 y sustituimos las cifras de la derecha por ceros: 6 800 000."
+            },
+            {
+                id: 7,
+                bloque: 1,
+                enunciado: "¿Qué número natural está formado por 5 UMM + 14 CM + 23 D + 9 U?",
+                opciones: [
+                    "6 400 239",
+                    "5 140 239",
+                    "6 402 309",
+                    "5 410 239"
+                ],
+                explicacion: "Convertimos cada orden a unidades: 5 UMM = 5 000 000; 14 CM = 1 400 000; 23 D = 230; 9 U = 9. Sumando todo: 5 000 000 + 1 400 000 + 230 + 9 = 6 400 239."
+            },
+            {
+                id: 8,
+                bloque: 1,
+                enunciado: "¿Cuál de las siguientes ordenaciones de menor a mayor es correcta?",
+                opciones: [
+                    "1 098 999 < 1 100 001 < 1 100 100 < 1 101 000",
+                    "1 100 001 < 1 098 999 < 1 100 100 < 1 101 000",
+                    "1 098 999 < 1 100 100 < 1 100 001 < 1 101 000",
+                    "1 098 999 < 1 100 001 < 1 101 000 < 1 100 100"
+                ],
+                explicacion: "Comparamos cifra a cifra desde la izquierda: 1 098 999 tiene 0 centenas de millar (el menor); los tres siguientes tienen 1 centena de millar y 0 decenas de millar, diferenciándose en unidades de millar (0 < 1) y centenas (0 < 1)."
+            },
+
+            // ================= BLOQUE 2 (P9 - P16) =================
+            {
+                id: 9,
+                bloque: 2,
+                enunciado: "¿Cuál es el valor numérico de la potencia 10⁶?",
+                opciones: [
+                    "1 000 000",
+                    "60",
+                    "100 000",
+                    "10 000 000"
+                ],
+                explicacion: "Una potencia de base 10 con exponente natural n equivale a la unidad seguida de n ceros. Por tanto, 10⁶ = 1 000 000 (un millón)."
+            },
+            {
+                id: 10,
+                bloque: 2,
+                enunciado: "¿Cuál es la descomposición polinómica correcta en potencias de base 10 del número 704 520?",
+                opciones: [
+                    "7 · 10⁵ + 4 · 10³ + 5 · 10² + 2 · 10¹",
+                    "7 · 10⁶ + 4 · 10⁴ + 5 · 10³ + 2 · 10²",
+                    "7 · 10⁵ + 4 · 10⁴ + 5 · 10² + 2 · 10¹",
+                    "7 · 10⁴ + 4 · 10³ + 5 · 10² + 2 · 10⁰"
+                ],
+                explicacion: "704 520 = 700 000 + 4 000 + 500 + 20 = 7 · 10⁵ + 4 · 10³ + 5 · 10² + 2 · 10¹. Los órdenes con cifra 0 (decenas de millar y unidades) no aportan sumandos."
+            },
+            {
+                id: 11,
+                bloque: 2,
+                enunciado: "¿A qué número natural corresponde la expresión polinómica 3 · 10⁷ + 8 · 10⁵ + 6 · 10² + 9 · 10⁰?",
+                opciones: [
+                    "30 800 609",
+                    "3 800 609",
+                    "30 800 690",
+                    "38 000 609"
+                ],
+                explicacion: "Calculamos cada término: 3 · 10⁷ = 30 000 000; 8 · 10⁵ = 800 000; 6 · 10² = 600; 9 · 10⁰ = 9 · 1 = 9. Al sumar obtenemos 30 800 609."
+            },
+            {
+                id: 12,
+                bloque: 2,
+                enunciado: "En la descomposición polinómica de un número natural, ¿a qué equivale el término 4 · 10⁰?",
+                opciones: [
+                    "A 4 unidades, porque 10⁰ = 1",
+                    "A 0 unidades, porque 10⁰ = 0",
+                    "A 40 unidades, porque 10⁰ = 10",
+                    "A 400 unidades, porque 10⁰ = 100"
+                ],
+                explicacion: "Por convenio de potencias, cualquier número distinto de cero elevado al exponente 0 es igual a 1 (10⁰ = 1). Por ello, 4 · 10⁰ = 4 · 1 = 4 unidades."
+            },
+            {
+                id: 13,
+                bloque: 2,
+                enunciado: "La distancia media aproximada entre la Tierra y el Sol es de 150 000 000 km. ¿Cómo se expresa esta cantidad de forma abreviada utilizando una potencia de base 10?",
+                opciones: [
+                    "15 · 10⁷ km",
+                    "15 · 10⁸ km",
+                    "15 · 10⁶ km",
+                    "150 · 10⁷ km"
+                ],
+                explicacion: "El número 150 000 000 está formado por 15 seguido de 7 ceros (10 000 000 = 10⁷), por lo que su escritura abreviada es 15 · 10⁷ km."
+            },
+            {
+                id: 14,
+                bloque: 2,
+                enunciado: "Al descomponer el número 92 050 300 en potencias de 10, ¿qué exponente lleva la potencia de 10 que multiplica a la cifra 2?",
+                opciones: [
+                    "Exponente 6 (2 · 10⁶)",
+                    "Exponente 7 (2 · 10⁷)",
+                    "Exponente 5 (2 · 10⁵)",
+                    "Exponente 8 (2 · 10⁸)"
+                ],
+                explicacion: "En 92 050 300, la cifra 2 ocupa el lugar de las unidades de millón (2 000 000), que tiene 6 ceros detrás, por lo que corresponde a 2 · 10⁶."
+            },
+            {
+                id: 15,
+                bloque: 2,
+                enunciado: "¿Cuál de las siguientes expresiones polinómicas representa el número natural mayor?",
+                opciones: [
+                    "6 · 10⁶ + 1 · 10⁴",
+                    "5 · 10⁶ + 9 · 10⁵ + 9 · 10⁴",
+                    "5 · 10⁶ + 9 · 10⁵",
+                    "9 · 10⁵ + 9 · 10⁴"
+                ],
+                explicacion: "Comparamos sus valores: 6 · 10⁶ + 1 · 10⁴ = 6 010 000, mientras que 5 · 10⁶ + 9 · 10⁵ + 9 · 10⁴ = 5 990 000; 5 · 10⁶ + 9 · 10⁵ = 5 900 000 y 9 · 10⁵ + 9 · 10⁴ = 990 000."
+            },
+            {
+                id: 16,
+                bloque: 2,
+                enunciado: "¿Cuántos ceros tiene al final el número natural que resulta de calcular 43 · 10⁵?",
+                opciones: [
+                    "5 ceros (4 300 000)",
+                    "6 ceros (43 000 000)",
+                    "4 ceros (430 000)",
+                    "7 ceros (430 000 000)"
+                ],
+                explicacion: "Multiplicar un número natural por 10⁵ equivale a multiplicarlo por 100 000, es decir, añadir 5 ceros a su derecha: 43 · 10⁵ = 4 300 000."
+            },
+
+            // ================= BLOQUE 3 (P17 - P24) =================
+            {
+                id: 17,
+                bloque: 3,
+                enunciado: "¿Qué propiedad de los números naturales se aplica en la igualdad 14 · (20 + 5) = 14 · 20 + 14 · 5?",
+                opciones: [
+                    "Propiedad distributiva del producto respecto de la suma",
+                    "Propiedad asociativa de la multiplicación",
+                    "Propiedad conmutativa de la suma",
+                    "Propiedad del elemento neutro"
+                ],
+                explicacion: "La propiedad distributiva establece que multiplicar un número por una suma es igual a sumar los productos de dicho número por cada sumando: a · (b + c) = a · b + a · c."
+            },
+            {
+                id: 18,
+                bloque: 3,
+                enunciado: "En una división entera de números naturales, el divisor es 18, el cociente es 24 y el resto es 7. ¿Cuál es el dividendo?",
+                opciones: [
+                    "439",
+                    "432",
+                    "425",
+                    "450"
+                ],
+                explicacion: "Aplicando la prueba de la división (Dividendo = divisor × cociente + resto): D = 18 · 24 + 7 = 432 + 7 = 439."
+            },
+            {
+                id: 19,
+                bloque: 3,
+                enunciado: "Calcula el resultado de la operación combinada sin paréntesis: 24 − 6 · 3 + 12 ÷ 4",
+                opciones: [
+                    "9",
+                    "57",
+                    "3",
+                    "15"
+                ],
+                explicacion: "Sin paréntesis, se realizan primero multiplicaciones y divisiones: 6 · 3 = 18 y 12 ÷ 4 = 3. Después sumas y restas de izquierda a derecha: 24 − 18 + 3 = 6 + 3 = 9."
+            },
+            {
+                id: 20,
+                bloque: 3,
+                enunciado: "¿Cuál es el resultado de 36 ÷ 6 · 3 + 5?",
+                opciones: [
+                    "23",
+                    "7",
+                    "17",
+                    "48"
+                ],
+                explicacion: "La división y la multiplicación tienen la misma jerarquía, por lo que se resuelven de izquierda a derecha: 36 ÷ 6 = 6; luego 6 · 3 = 18; y finalmente 18 + 5 = 23."
+            },
+            {
+                id: 21,
+                bloque: 3,
+                enunciado: "Resuelve la operación combinada: 50 − 3 · 4² + 10 ÷ 2",
+                opciones: [
+                    "7",
+                    "15",
+                    "31",
+                    "29"
+                ],
+                explicacion: "Primero calculamos la potencia (4² = 16); después multiplicación y división (3 · 16 = 48 y 10 ÷ 2 = 5); por último sumas y restas de izquierda a derecha: 50 − 48 + 5 = 2 + 5 = 7."
+            },
+            {
+                id: 22,
+                bloque: 3,
+                enunciado: "Extrayendo factor común en la expresión 27 · 8 + 27 · 12, ¿qué expresión equivalente se obtiene y cuál es su valor?",
+                opciones: [
+                    "27 · (8 + 12) = 540",
+                    "54 · (8 + 12) = 1 080",
+                    "27 · (8 · 12) = 2 592",
+                    "20 · (27 + 27) = 1 080"
+                ],
+                explicacion: "Como 27 se repite como factor en ambos sumandos, extraemos factor común: 27 · (8 + 12) = 27 · 20 = 540."
+            },
+            {
+                id: 23,
+                bloque: 3,
+                enunciado: "Calcula el valor de 45 − 15 − 8 + 12 respetando el orden correcto de las operaciones:",
+                opciones: [
+                    "34",
+                    "10",
+                    "26",
+                    "38"
+                ],
+                explicacion: "Cuando solo hay sumas y restas sin paréntesis, se opera estrictamente de izquierda a derecha: 45 − 15 = 30; 30 − 8 = 22; 22 + 12 = 34."
+            },
+            {
+                id: 24,
+                bloque: 3,
+                enunciado: "En una división entera cuyo divisor es 15, ¿cuál es el mayor resto posible que se puede obtener?",
+                opciones: [
+                    "14",
+                    "15",
+                    "16",
+                    "1"
+                ],
+                explicacion: "En toda división entera, el resto debe ser siempre menor que el divisor (r < d). Si el divisor es 15, el resto máximo posible es 15 − 1 = 14."
+            },
+
+            // ================= BLOQUE 4 (P25 - P32) =================
+            {
+                id: 25,
+                bloque: 4,
+                enunciado: "Calcula el resultado de (28 − 12) ÷ 4 + 3 · (5 + 2)",
+                opciones: [
+                    "25",
+                    "49",
+                    "22",
+                    "35"
+                ],
+                explicacion: "Resolvemos primero los paréntesis: (28 − 12) = 16 y (5 + 2) = 7. Luego división y multiplicación: 16 ÷ 4 = 4 y 3 · 7 = 21. Por último sumamos: 4 + 21 = 25."
+            },
+            {
+                id: 26,
+                bloque: 4,
+                enunciado: "Resuelve la operación combinada: 60 − [25 + 3 · (12 − 7)]",
+                opciones: [
+                    "20",
+                    "140",
+                    "30",
+                    "10"
+                ],
+                explicacion: "Operamos de dentro hacia fuera: (12 − 7) = 5; multiplicamos 3 · 5 = 15; sumamos en el corchete [25 + 15] = 40; y restamos 60 − 40 = 20."
+            },
+            {
+                id: 27,
+                bloque: 4,
+                enunciado: "Calcula el valor de (18 + 6 · 2) ÷ (15 − 3 · 3)",
+                opciones: [
+                    "5",
+                    "8",
+                    "1",
+                    "4"
+                ],
+                explicacion: "En cada paréntesis hacemos primero la multiplicación: (18 + 12) = 30 y (15 − 9) = 6. Finalmente dividimos ambos resultados: 30 ÷ 6 = 5."
+            },
+            {
+                id: 28,
+                bloque: 4,
+                enunciado: "Resuelve la expresión: 4 · [18 − (4 + 2 · 3)] + 9",
+                opciones: [
+                    "41",
+                    "17",
+                    "5",
+                    "68"
+                ],
+                explicacion: "Paréntesis interior: 4 + 6 = 10. Corchete: 18 − 10 = 8. Multiplicación: 4 · 8 = 32. Suma final: 32 + 9 = 41."
+            },
+            {
+                id: 29,
+                bloque: 4,
+                enunciado: "¿Cuál es el resultado de 100 ÷ [2 · (14 − 9) + 15]?",
+                opciones: [
+                    "4",
+                    "25",
+                    "2",
+                    "5"
+                ],
+                explicacion: "Paréntesis interior: 14 − 9 = 5. Dentro del corchete multiplicamos primero: 2 · 5 = 10, y luego sumamos: 10 + 15 = 25. Por último: 100 ÷ 25 = 4."
+            },
+            {
+                id: 30,
+                bloque: 4,
+                enunciado: "Calcula (3² + 11) · 2 − (24 ÷ 6 + 1)",
+                opciones: [
+                    "35",
+                    "37",
+                    "29",
+                    "45"
+                ],
+                explicacion: "Primer paréntesis: 9 + 11 = 20. Segundo paréntesis: 4 + 1 = 5. Multiplicamos y restamos: 20 · 2 − 5 = 40 − 5 = 35."
+            },
+            {
+                id: 31,
+                bloque: 4,
+                enunciado: "Resuelve paso a paso: 72 ÷ (12 − 4) + 5 · [14 − (6 + 3)]",
+                opciones: [
+                    "34",
+                    "24",
+                    "19",
+                    "44"
+                ],
+                explicacion: "Primer término: 72 ÷ 8 = 9. Segundo término: 6 + 3 = 9; 14 − 9 = 5; 5 · 5 = 25. Suma total: 9 + 25 = 34."
+            },
+            {
+                id: 32,
+                bloque: 4,
+                enunciado: "¿Qué número natural falta en el recuadro para que se cumpla la igualdad 5 · (□ + 4) − 10 = 35?",
+                opciones: [
+                    "5",
+                    "9",
+                    "7",
+                    "3"
+                ],
+                explicacion: "Si 5 · (□ + 4) − 10 = 35, entonces 5 · (□ + 4) = 45. Dividiendo entre 5, □ + 4 = 9, de donde □ = 9 − 4 = 5."
+            },
+
+            // ================= BLOQUE 5 (P33 - P40) =================
+            {
+                id: 33,
+                bloque: 5,
+                enunciado: "Una empresa de logística almacena 12 palés. Cada palé contiene 15 cajas y en cada caja hay 24 botellas de aceite. Si vende 1 850 botellas, ¿cuántas botellas quedan en el almacén?",
+                opciones: [
+                    "2 470 botellas",
+                    "4 320 botellas",
+                    "2 570 botellas",
+                    "2 370 botellas"
+                ],
+                explicacion: "Total de botellas iniciales: 12 · 15 · 24 = 180 · 24 = 4 320 botellas. Restamos las vendidas: 4 320 − 1 850 = 2 470 botellas quedan en el almacén."
+            },
+            {
+                id: 34,
+                bloque: 5,
+                enunciado: "Un instituto organiza una excursión para 164 alumnos y 8 profesores. Si cada autobús tiene capacidad para 45 plazas, ¿cuántos autobuses se necesitan contratar como mínimo y cuántas plazas quedarán libres?",
+                opciones: [
+                    "4 autobuses y quedan 8 plazas libres",
+                    "3 autobuses y quedan 37 plazas libres",
+                    "4 autobuses y quedan 37 plazas libres",
+                    "4 autobuses y quedan 0 plazas libres"
+                ],
+                explicacion: "Viajan 164 + 8 = 172 personas. Al dividir 172 ÷ 45 obtenemos cociente 3 y resto 37, por lo que se necesitan 4 autobuses (4 · 45 = 180 plazas) y sobran 180 − 172 = 8 plazas libres."
+            },
+            {
+                id: 35,
+                bloque: 5,
+                enunciado: "Un comerciante compra 35 cajas de naranjas a 18 € cada caja. En el transporte se estropea el equivalente a 3 cajas y vende las restantes a 24 € cada una. ¿Qué beneficio neto obtiene?",
+                opciones: [
+                    "138 €",
+                    "210 €",
+                    "768 €",
+                    "156 €"
+                ],
+                explicacion: "Coste de compra: 35 · 18 = 630 €. Vende 35 − 3 = 32 cajas a 24 €: 32 · 24 = 768 € de ingresos. Beneficio = 768 − 630 = 138 €."
+            },
+            {
+                id: 36,
+                bloque: 5,
+                enunciado: "En una biblioteca hay 4 estanterías con 6 baldas cada una y 35 libros en cada balda. Si se prestan 195 libros y se reciben 60 libros nuevos, ¿cuántos libros hay ahora en la biblioteca?",
+                opciones: [
+                    "705 libros",
+                    "585 libros",
+                    "840 libros",
+                    "715 libros"
+                ],
+                explicacion: "Libros iniciales: 4 · 6 · 35 = 840 libros. Tras los préstamos y nuevas incorporaciones: 840 − 195 + 60 = 645 + 60 = 705 libros."
+            },
+            {
+                id: 37,
+                bloque: 5,
+                enunciado: "Marta tiene 48 años y su hija Elena tiene 14 años. ¿Cuántos años tenían entre las dos hace 6 años y cuántos años tendrá Marta cuando Elena tenga 25 años?",
+                opciones: [
+                    "Tenían 50 años entre las dos, y Marta tendrá 59 años",
+                    "Tenían 56 años entre las dos, y Marta tendrá 59 años",
+                    "Tenían 50 años entre las dos, y Marta tendrá 62 años",
+                    "Tenían 44 años entre las dos, y Marta tendrá 55 años"
+                ],
+                explicacion: "Hace 6 años Marta tenía 42 y Elena 8, sumando 42 + 8 = 50 años. Como la diferencia de edad es constante (48 − 14 = 34 años), cuando Elena tenga 25 años Marta tendrá 25 + 34 = 59 años."
+            },
+            {
+                id: 38,
+                bloque: 5,
+                enunciado: "Para equipar un aula de informática se compran 18 ordenadores a 540 € cada uno y 18 monitores a 160 € cada uno. Si el centro recibe un descuento total de 450 €, ¿cuál es el importe final a pagar?",
+                opciones: [
+                    "12 150 €",
+                    "12 600 €",
+                    "13 050 €",
+                    "11 700 €"
+                ],
+                explicacion: "Aplicando la propiedad distributiva: 18 · (540 + 160) − 450 = 18 · 700 − 450 = 12 600 − 450 = 12 150 €."
+            },
+            {
+                id: 39,
+                bloque: 5,
+                enunciado: "Un depósito contiene 2 400 litros de agua. Se abre un grifo que vierte 35 litros por minuto y, simultáneamente, un desagüe que vacía 20 litros por minuto. ¿Cuántos litros habrá en el depósito al cabo de 40 minutos?",
+                opciones: [
+                    "3 000 litros",
+                    "1 800 litros",
+                    "3 800 litros",
+                    "2 415 litros"
+                ],
+                explicacion: "Cada minuto el depósito gana 35 − 20 = 15 litros netos. Al cabo de 40 minutos habrá entrado un neto de 15 · 40 = 600 litros, sumando 2 400 + 600 = 3 000 litros."
+            },
+            {
+                id: 40,
+                bloque: 5,
+                enunciado: "Un agricultor recolecta 3 850 kg de aceitunas. Guarda 250 kg para consumo propio y el resto lo envasa en sacos de 45 kg cada uno. ¿Cuántos sacos completos llena?",
+                opciones: [
+                    "80 sacos",
+                    "85 sacos",
+                    "75 sacos",
+                    "90 sacos"
+                ],
+                explicacion: "Aceitunas destinadas a envasar: 3 850 − 250 = 3 600 kg. Dividimos entre la capacidad de cada saco: 3 600 ÷ 45 = 80 sacos completos."
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // VARIABLES DE ESTADO DE SESIÓN
+        // ---------------------------------------------------------------------
+        let studentRecord = {
+            name: '',
+            group: '',
+            school: ''
+        };
+
+        let sessionQuestions = [];
+        let userChoices = new Array(40).fill(null);
+        let currentQuestionIdx = 0;
+        let elapsedSecs = 0;
+        let timerInterval = null;
+        let reviewFilterStatus = 'all';
+
+        // ---------------------------------------------------------------------
+        // ALGORITMO FISHER-YATES (SIN MUTAR EL ARRAY ORIGINAL)
+        // ---------------------------------------------------------------------
+        function shuffleFisherYates(array) {
+            const copy = [...array];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = tmp;
+            }
+            return copy;
+        }
+
+        // Genera una sesión con las 40 preguntas y sus 4 opciones barajadas
+        function initializeRandomizedSession() {
+            const shuffledQuestions = shuffleFisherYates(BANCO_PREGUNTAS);
+
+            sessionQuestions = shuffledQuestions.map((q) => {
+                // La respuesta correcta original siempre está en el índice 0
+                const correctText = q.opciones[0];
+                const shuffledOptions = shuffleFisherYates(q.opciones);
+                const newCorrectIndex = shuffledOptions.indexOf(correctText);
+
+                return {
+                    id: q.id,
+                    bloque: q.bloque,
+                    enunciado: q.enunciado,
+                    opciones: shuffledOptions,
+                    correctIndex: newCorrectIndex,
+                    explicacion: q.explicacion
+                };
+            });
+
+            userChoices = new Array(sessionQuestions.length).fill(null);
+            currentQuestionIdx = 0;
+            elapsedSecs = 0;
+        }
+
+        // ---------------------------------------------------------------------
+        // CRONÓMETRO EN VIVO (MM:SS)
+        // ---------------------------------------------------------------------
+        function formatMMSS(totalSeconds) {
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function startLiveTimer() {
+            stopLiveTimer();
+            elapsedSecs = 0;
+            document.getElementById('header-live-timer').textContent = formatMMSS(0);
+            timerInterval = setInterval(() => {
+                elapsedSecs++;
+                document.getElementById('header-live-timer').textContent = formatMMSS(elapsedSecs);
+            }, 1000);
+        }
+
+        function stopLiveTimer() {
+            if (timerInterval !== null) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // VALIDACIÓN INLINE EN TIEMPO REAL Y AL ENVIAR IDENTIFICACIÓN
+        // ---------------------------------------------------------------------
+        function setFieldInvalid(inputId, errorId) {
+            const inputEl = document.getElementById(inputId);
+            const errorEl = document.getElementById(errorId);
+            inputEl.classList.remove('border-slate-300', 'focus:ring-indigo-600', 'focus:border-indigo-600');
+            inputEl.classList.add('border-red-500', 'bg-red-50/40', 'focus:ring-red-500', 'focus:border-red-500');
+            errorEl.classList.remove('hidden');
+        }
+
+        function setFieldValid(inputId, errorId) {
+            const inputEl = document.getElementById(inputId);
+            const errorEl = document.getElementById(errorId);
+            inputEl.classList.remove('border-red-500', 'bg-red-50/40', 'focus:ring-red-500', 'focus:border-red-500');
+            inputEl.classList.add('border-slate-300', 'focus:ring-indigo-600', 'focus:border-indigo-600');
+            errorEl.classList.add('hidden');
+        }
+
+        function validateNameRealtime() {
+            const val = document.getElementById('field-student-name').value.trim();
+            const textSpan = document.getElementById('error-student-name-text');
+            if (val.length === 0) {
+                textSpan.textContent = 'El nombre y apellidos del alumno/a es obligatorio.';
+                setFieldInvalid('field-student-name', 'error-student-name');
+                return false;
+            }
+            if (val.length < 3) {
+                textSpan.textContent = 'Introduce al menos 3 caracteres para el nombre y apellidos.';
+                setFieldInvalid('field-student-name', 'error-student-name');
+                return false;
+            }
+            setFieldValid('field-student-name', 'error-student-name');
+            document.getElementById('form-validation-alert').classList.add('hidden');
+            return true;
+        }
+
+        function validateSimpleFieldRealtime(inputId, errorId) {
+            const val = document.getElementById(inputId).value.trim();
+            if (val.length === 0) {
+                setFieldInvalid(inputId, errorId);
+                return false;
+            }
+            setFieldValid(inputId, errorId);
+            document.getElementById('form-validation-alert').classList.add('hidden');
+            return true;
+        }
+
+        function handleBeginQuiz(event) {
+            event.preventDefault();
+
+            const nameOk = validateNameRealtime();
+            const groupOk = validateSimpleFieldRealtime('field-student-group', 'error-student-group');
+            const schoolOk = validateSimpleFieldRealtime('field-student-school', 'error-student-school');
+
+            if (!nameOk || !groupOk || !schoolOk) {
+                document.getElementById('form-validation-alert').classList.remove('hidden');
+                return;
+            }
+
+            studentRecord = {
+                name: document.getElementById('field-student-name').value.trim(),
+                group: document.getElementById('field-student-group').value.trim(),
+                school: document.getElementById('field-student-school').value.trim()
+            };
+
+            document.getElementById('header-student-badge').textContent = `${studentRecord.name} · ${studentRecord.group}`;
+
+            initializeRandomizedSession();
+            startLiveTimer();
+
+            document.getElementById('screen-identification').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            document.getElementById('header-exam-bar').classList.remove('hidden');
+            document.getElementById('header-progress-section').classList.remove('hidden');
+
+            renderNavigatorGrid40();
+            renderActiveQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ---------------------------------------------------------------------
+        // RENDERIZADO DE LA PREGUNTA ACTUAL Y DEL NAVEGADOR DE 40 CASILLAS
+        // ---------------------------------------------------------------------
+        function updateCountersAndProgress() {
+            const total = sessionQuestions.length;
+            const answered = userChoices.filter((c) => c !== null).length;
+            const pending = total - answered;
+            const pct = Math.round((answered / total) * 100);
+
+            document.getElementById('header-progress-text').textContent = `${answered} de ${total} respondidas (${pct}%)`;
+            document.getElementById('header-progress-fill').style.width = `${pct}%`;
+
+            document.getElementById('sidebar-answered-counter').textContent = `${answered} / ${total}`;
+            document.getElementById('sidebar-pending-counter').textContent = `${pending}`;
+        }
+
+        function renderNavigatorGrid40() {
+            const grid = document.getElementById('navigator-grid-40');
+            grid.innerHTML = '';
+
+            sessionQuestions.forEach((_, idx) => {
+                const isAnswered = userChoices[idx] !== null;
+                const isCurrent = idx === currentQuestionIdx;
+
+                const cellBtn = document.createElement('button');
+                cellBtn.type = 'button';
+                cellBtn.textContent = idx + 1;
+                cellBtn.setAttribute('aria-label', `Ir a la pregunta ${idx + 1}`);
+                cellBtn.onclick = () => goToQuestionIndex(idx);
+
+                let classes = 'w-full aspect-square rounded-lg font-bold text-xs flex items-center justify-center transition-all cursor-pointer ';
+
+                if (isCurrent) {
+                    classes += 'ring-2 ring-blue-600 ring-offset-1 z-10 ';
+                }
+
+                if (isAnswered) {
+                    classes += 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs';
+                } else {
+                    classes += 'bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200';
+                }
+
+                cellBtn.className = classes;
+                grid.appendChild(cellBtn);
+            });
+
+            updateCountersAndProgress();
+        }
+
+        function renderActiveQuestion() {
+            const q = sessionQuestions[currentQuestionIdx];
+            const selectedOptionIdx = userChoices[currentQuestionIdx];
+            const isAnswered = selectedOptionIdx !== null;
+
+            // Badges superiores
+            document.getElementById('quiz-number-pill').textContent = `Pregunta ${currentQuestionIdx + 1} de ${sessionQuestions.length}`;
+            document.getElementById('quiz-block-pill').textContent = BLOCK_LABELS[q.bloque];
+
+            const statePill = document.getElementById('quiz-state-pill');
+            const eraseBtn = document.getElementById('btn-clear-choice');
+
+            if (isAnswered) {
+                statePill.textContent = 'Respondida';
+                statePill.className = 'bg-emerald-100 text-emerald-800 font-bold text-xs px-3 py-1 rounded-full';
+                eraseBtn.classList.remove('hidden');
+            } else {
+                statePill.textContent = 'Pendiente';
+                statePill.className = 'bg-slate-200 text-slate-700 font-semibold text-xs px-3 py-1 rounded-full';
+                eraseBtn.classList.add('hidden');
+            }
+
+            // Enunciado
+            document.getElementById('quiz-question-statement').textContent = `${currentQuestionIdx + 1}. ${q.enunciado}`;
+
+            // Opciones A, B, C, D
+            const optionsWrapper = document.getElementById('quiz-options-wrapper');
+            optionsWrapper.innerHTML = '';
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            q.opciones.forEach((optText, idx) => {
+                const isSelected = selectedOptionIdx === idx;
+
+                const optBtn = document.createElement('button');
+                optBtn.type = 'button';
+                optBtn.setAttribute('role', 'radio');
+                optBtn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+                optBtn.onclick = () => selectOrToggleOption(idx);
+
+                optBtn.className = `w-full text-left p-4 rounded-xl border transition-all flex items-start space-x-3.5 cursor-pointer ${
+                    isSelected
+                        ? 'border-indigo-600 bg-indigo-50/85 text-indigo-950 font-semibold shadow-xs ring-1 ring-indigo-600'
+                        : 'border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-800'
+                }`;
+
+                const letterBadge = document.createElement('span');
+                letterBadge.className = `w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors ${
+                    isSelected
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-slate-100 text-slate-600 border border-slate-300'
+                }`;
+                letterBadge.textContent = optionLetters[idx];
+
+                const textSpan = document.createElement('span');
+                textSpan.className = 'text-sm sm:text-base leading-snug';
+                textSpan.textContent = optText;
+
+                optBtn.appendChild(letterBadge);
+                optBtn.appendChild(textSpan);
+                optionsWrapper.appendChild(optBtn);
+            });
+
+            // Botones Anterior / Siguiente
+            document.getElementById('btn-prev-question').disabled = (currentQuestionIdx === 0);
+            document.getElementById('btn-next-question').disabled = (currentQuestionIdx === sessionQuestions.length - 1);
+
+            renderNavigatorGrid40();
+        }
+
+        function selectOrToggleOption(optionIdx) {
+            if (userChoices[currentQuestionIdx] === optionIdx) {
+                userChoices[currentQuestionIdx] = null;
+            } else {
+                userChoices[currentQuestionIdx] = optionIdx;
+            }
+            renderActiveQuestion();
+        }
+
+        function clearChoiceForCurrentQuestion() {
+            userChoices[currentQuestionIdx] = null;
+            renderActiveQuestion();
+        }
+
+        function moveQuestion(delta) {
+            const next = currentQuestionIdx + delta;
+            if (next >= 0 && next < sessionQuestions.length) {
+                currentQuestionIdx = next;
+                renderActiveQuestion();
+            }
+        }
+
+        function goToQuestionIndex(idx) {
+            if (idx >= 0 && idx < sessionQuestions.length) {
+                currentQuestionIdx = idx;
+                renderActiveQuestion();
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // MODAL DE CONFIRMACIÓN PERSONALIZADO
+        // ---------------------------------------------------------------------
+        function openSubmitConfirmModal() {
+            const answered = userChoices.filter((c) => c !== null).length;
+            const pending = sessionQuestions.length - answered;
+
+            document.getElementById('modal-answered-num').textContent = `${answered} / 40`;
+            document.getElementById('modal-pending-num').textContent = `${pending}`;
+
+            const iconEl = document.getElementById('submit-modal-icon');
+            const msgEl = document.getElementById('submit-modal-message');
+
+            if (pending > 0) {
+                iconEl.className = 'w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl flex-shrink-0';
+                iconEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+                msgEl.innerHTML = `Atención: aún quedan <strong>${pending} pregunta(s) sin responder</strong>. Si entregas ahora, contarán como en blanco. ¿Confirmas la entrega?`;
+            } else {
+                iconEl.className = 'w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0';
+                iconEl.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                msgEl.innerHTML = 'Has respondido a las <strong>40 preguntas</strong> del cuestionario. ¿Deseas finalizar y ver tu calificación académica?';
+            }
+
+            document.getElementById('submit-confirm-modal').classList.remove('hidden');
+        }
+
+        function closeSubmitConfirmModal() {
+            document.getElementById('submit-confirm-modal').classList.add('hidden');
+        }
+
+        // ---------------------------------------------------------------------
+        // CÁLCULO DE NOTA Y PANTALLA DE RESULTADOS
+        // ---------------------------------------------------------------------
+        function computeQualitativeLabel(score) {
+            if (score >= 9.0) return 'Sobresaliente';
+            if (score >= 7.0) return 'Notable';
+            if (score >= 6.0) return 'Bien';
+            if (score >= 5.0) return 'Suficiente';
+            return 'Insuficiente';
+        }
+
+        function evaluateSessionResults() {
+            let hits = 0;
+            let misses = 0;
+            let blanks = 0;
+
+            const blockBreakdown = {
+                1: { total: 0, hits: 0, misses: 0, blanks: 0 },
+                2: { total: 0, hits: 0, misses: 0, blanks: 0 },
+                3: { total: 0, hits: 0, misses: 0, blanks: 0 },
+                4: { total: 0, hits: 0, misses: 0, blanks: 0 },
+                5: { total: 0, hits: 0, misses: 0, blanks: 0 }
+            };
+
+            sessionQuestions.forEach((q, idx) => {
+                const choice = userChoices[idx];
+                blockBreakdown[q.bloque].total++;
+
+                if (choice === null) {
+                    blanks++;
+                    blockBreakdown[q.bloque].blanks++;
+                } else if (choice === q.correctIndex) {
+                    hits++;
+                    blockBreakdown[q.bloque].hits++;
+                } else {
+                    misses++;
+                    blockBreakdown[q.bloque].misses++;
+                }
+            });
+
+            // Cada acierto vale 10 / 40 = 0.25 puntos
+            const numericScore = hits * 0.25;
+            const formattedScore = numericScore.toFixed(2);
+            const qualitative = computeQualitativeLabel(numericScore);
+            const percentage = Math.round((hits / 40) * 100);
+
+            return {
+                hits,
+                misses,
+                blanks,
+                numericScore,
+                formattedScore,
+                qualitative,
+                percentage,
+                blockBreakdown
+            };
+        }
+
+        function confirmDeliveryAndGrade() {
+            closeSubmitConfirmModal();
+            stopLiveTimer();
+
+            const results = evaluateSessionResults();
+            const durationStr = formatMMSS(elapsedSecs);
+
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('header-progress-section').classList.add('hidden');
+            document.getElementById('screen-results').classList.remove('hidden');
+
+            document.getElementById('results-student-summary').textContent =
+                `Alumno/a: ${studentRecord.name}  |  Curso/Grupo: ${studentRecord.group}  |  Centro: ${studentRecord.school}  |  Fecha: ${new Date().toLocaleDateString('es-ES')}`;
+
+            document.getElementById('res-final-score').textContent = results.formattedScore;
+            document.getElementById('res-qualitative-label').textContent = results.qualitative;
+            document.getElementById('res-accuracy-pct').textContent = `${results.percentage}% acierto`;
+            document.getElementById('res-hits').textContent = results.hits;
+            document.getElementById('res-misses').textContent = results.misses;
+            document.getElementById('res-blanks').textContent = results.blanks;
+            document.getElementById('res-duration').textContent = durationStr;
+
+            const badge = document.getElementById('results-qualitative-badge');
+            badge.textContent = `${results.qualitative} (${results.formattedScore}/10)`;
+            if (results.numericScore >= 7) {
+                badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500 text-white';
+            } else if (results.numericScore >= 5) {
+                badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-slate-950';
+            } else {
+                badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-red-500 text-white';
+            }
+
+            // Barras de rendimiento desglosado por los 5 bloques
+            const barsContainer = document.getElementById('results-blocks-bars');
+            barsContainer.innerHTML = '';
+
+            for (let b = 1; b <= 5; b++) {
+                const bInfo = results.blockBreakdown[b];
+                const bPct = bInfo.total > 0 ? Math.round((bInfo.hits / bInfo.total) * 100) : 0;
+                const fillClass = bPct >= 75 ? 'bg-emerald-500' : (bPct >= 50 ? 'bg-indigo-600' : 'bg-red-500');
+
+                const item = document.createElement('div');
+                item.className = 'bg-white p-3.5 rounded-xl border border-slate-200 space-y-2';
+                item.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="font-bold text-slate-800">${BLOCK_LABELS[b]}</span>
+                        <span class="font-extrabold ${bPct >= 50 ? 'text-emerald-700' : 'text-red-600'}">
+                            ${bInfo.hits} / ${bInfo.total} aciertos (${bPct}%)
+                        </span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                        <div class="${fillClass} h-2.5 rounded-full transition-all duration-500" style="width: ${bPct}%;"></div>
+                    </div>
+                `;
+                barsContainer.appendChild(item);
+            }
+
+            // Reiniciar filtros y mostrar revisión interactiva
+            reviewFilterStatus = 'all';
+            document.getElementById('filter-block-dropdown').value = 'all';
+            updateReviewFilterTabs();
+            renderInteractiveReviewCards();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setReviewFilterStatus(status) {
+            reviewFilterStatus = status;
+            updateReviewFilterTabs();
+            renderInteractiveReviewCards();
+        }
+
+        function updateReviewFilterTabs() {
+            ['all', 'correct', 'incorrect', 'blank'].forEach((key) => {
+                const btn = document.getElementById(`filter-status-${key}`);
+                if (key === reviewFilterStatus) {
+                    btn.className = 'px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition cursor-pointer';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
+                }
+            });
+        }
+
+        function renderInteractiveReviewCards() {
+            const container = document.getElementById('review-cards-list');
+            container.innerHTML = '';
+
+            const blockFilter = document.getElementById('filter-block-dropdown').value;
+            const letters = ['A', 'B', 'C', 'D'];
+            let renderedCount = 0;
+
+            sessionQuestions.forEach((q, idx) => {
+                const choice = userChoices[idx];
+                const state = choice === null ? 'blank' : (choice === q.correctIndex ? 'correct' : 'incorrect');
+
+                if (reviewFilterStatus !== 'all' && state !== reviewFilterStatus) return;
+                if (blockFilter !== 'all' && String(q.bloque) !== blockFilter) return;
+
+                renderedCount++;
+
+                const userAnswerText = choice !== null
+                    ? `${letters[choice]}) ${q.opciones[choice]}`
+                    : 'Sin responder';
+                const correctAnswerText = `${letters[q.correctIndex]}) ${q.opciones[q.correctIndex]}`;
+
+                let cardStyle = 'border-slate-200 bg-slate-50/50';
+                let statusBadge = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700"><i class="fa-regular fa-circle mr-1"></i>Sin responder</span>';
+
+                if (state === 'correct') {
+                    cardStyle = 'border-emerald-200 bg-emerald-50/40';
+                    statusBadge = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-circle-check mr-1"></i>Acertada</span>';
+                } else if (state === 'incorrect') {
+                    cardStyle = 'border-red-200 bg-red-50/40';
+                    statusBadge = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800"><i class="fa-solid fa-circle-xmark mr-1"></i>Fallada</span>';
+                }
+
+                const card = document.createElement('article');
+                card.className = `p-4 sm:p-5 rounded-2xl border ${cardStyle} space-y-2.5`;
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div class="space-y-1 max-w-3xl">
+                            <span class="text-[11px] font-bold text-indigo-700 uppercase tracking-wide">${BLOCK_LABELS[q.bloque]}</span>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">${idx + 1}. ${q.enunciado}</h4>
+                        </div>
+                        <div class="flex-shrink-0">${statusBadge}</div>
+                    </div>
+
+                    <div class="text-xs sm:text-sm space-y-1 pt-1">
+                        <p class="${state === 'correct' ? 'text-emerald-900 font-semibold' : (state === 'incorrect' ? 'text-red-800 font-semibold' : 'text-slate-600 italic')}">
+                            <strong>Respuesta marcada:</strong> ${userAnswerText}
+                        </p>
+                        ${state !== 'correct' ? `<p class="text-emerald-900 font-semibold"><strong>Respuesta correcta:</strong> ${correctAnswerText}</p>` : ''}
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200/90 text-xs text-slate-700 leading-relaxed">
+                        <strong class="text-indigo-700"><i class="fa-solid fa-book-open mr-1"></i>Explicación didáctica:</strong> ${q.explicacion}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            if (renderedCount === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 text-slate-500 text-sm bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+                        <i class="fa-solid fa-filter-circle-xmark text-2xl text-slate-400 mb-2"></i>
+                        <p>No hay preguntas que coincidan con el filtro seleccionado.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function startFreshRandomizedAttempt() {
+            initializeRandomizedSession();
+            startLiveTimer();
+
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            document.getElementById('header-progress-section').classList.remove('hidden');
+
+            renderNavigatorGrid40();
+            renderActiveQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ---------------------------------------------------------------------
+        // SANEAMIENTO DE TEXTO PARA jsPDF (HELVETICA ESTÁNDAR)
+        // Mantiene tildes y ñ del español, pero convierte símbolos matemáticos
+        // no soportados por Helvetica estándar para evitar caracteres corruptos.
+        // ---------------------------------------------------------------------
+        function sanitizePdfText(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/·/g, 'x')
+                .replace(/×/g, 'x')
+                .replace(/÷/g, ':')
+                .replace(/−/g, '-')
+                .replace(/—/g, '-')
+                .replace(/–/g, '-')
+                .replace(/⁰/g, '^0')
+                .replace(/¹/g, '^1')
+                .replace(/²/g, '^2')
+                .replace(/³/g, '^3')
+                .replace(/⁴/g, '^4')
+                .replace(/⁵/g, '^5')
+                .replace(/⁶/g, '^6')
+                .replace(/⁷/g, '^7')
+                .replace(/⁸/g, '^8')
+                .replace(/⁹/g, '^9')
+                .replace(/□/g, '[ ]')
+                .replace(/€/g, 'EUR');
+        }
+
+        // ---------------------------------------------------------------------
+        // GENERACIÓN DE INFORME ACADÉMICO MULTIPÁGINA EN PDF CON jsPDF
+        // ---------------------------------------------------------------------
+        function generatePdfAcademicReport() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'p',
+                unit: 'mm',
+                format: 'a4'
+            });
+
+            const results = evaluateSessionResults();
+            const durationStr = formatMMSS(elapsedSecs);
+            const dateTimeStr = new Date().toLocaleString('es-ES');
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+            const marginLeft = 14;
+            const marginRight = 14;
+            const usableWidth = pageWidth - marginLeft - marginRight;
+
+            // 1. CABECERA INSTITUCIONAL
+            doc.setFillColor(15, 23, 42); // Slate-900
+            doc.rect(0, 0, pageWidth, 30, 'F');
+            doc.setFillColor(79, 70, 229); // Indigo-600
+            doc.rect(0, 30, pageWidth, 2, 'F');
+
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(13.5);
+            doc.text(sanitizePdfText('INFORME ACADÉMICO DE EVALUACIÓN - MATEMÁTICAS'), marginLeft, 12);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9);
+            doc.setTextColor(203, 213, 225);
+            doc.text(sanitizePdfText('Unidad: Números Naturales y Operaciones Combinadas (40 Preguntas)'), marginLeft, 19);
+
+            doc.setFontSize(8);
+            doc.setTextColor(148, 163, 184);
+            doc.text(sanitizePdfText(`Emitido el: ${dateTimeStr}`), marginLeft, 25.5);
+
+            // 2. FICHA DEL ALUMNO Y RESULTADO GLOBAL
+            let y = 38;
+
+            // Caja izquierda: Datos del estudiante
+            doc.setFillColor(248, 250, 252);
+            doc.setDrawColor(203, 213, 225);
+            doc.rect(marginLeft, y, 108, 30, 'FD');
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8);
+            doc.setTextColor(67, 56, 202);
+            doc.text(sanitizePdfText('FICHA DEL ALUMNO/A'), marginLeft + 3.5, y + 5.5);
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9);
+            doc.setTextColor(15, 23, 42);
+            doc.text(sanitizePdfText(`Nombre: ${studentRecord.name}`), marginLeft + 3.5, y + 12.5);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.5);
+            doc.setTextColor(51, 65, 85);
+            doc.text(sanitizePdfText(`Curso / Grupo: ${studentRecord.group}`), marginLeft + 3.5, y + 18.5);
+            doc.text(sanitizePdfText(`Centro Educativo: ${studentRecord.school}`), marginLeft + 3.5, y + 24.5);
+
+            // Caja derecha: Calificación obtenida
+            doc.setFillColor(238, 242, 255);
+            doc.setDrawColor(165, 180, 252);
+            doc.rect(marginLeft + 112, y, 70, 30, 'FD');
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8);
+            doc.setTextColor(67, 56, 202);
+            doc.text(sanitizePdfText('CALIFICACIÓN FINAL'), marginLeft + 115.5, y + 5.5);
+
+            doc.setFontSize(14.5);
+            doc.setTextColor(15, 23, 42);
+            doc.text(sanitizePdfText(`${results.formattedScore} / 10`), marginLeft + 115.5, y + 13);
+
+            doc.setFontSize(8.8);
+            doc.setTextColor(5, 150, 105);
+            doc.text(sanitizePdfText(`${results.qualitative} (${results.percentage}%)`), marginLeft + 115.5, y + 19);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(7.5);
+            doc.setTextColor(51, 65, 85);
+            doc.text(
+                sanitizePdfText(`Aciertos: ${results.hits} | Fallos: ${results.misses} | Blanco: ${results.blanks}`),
+                marginLeft + 115.5,
+                y + 24.2
+            );
+            doc.text(
+                sanitizePdfText(`Tiempo empleado: ${durationStr}`),
+                marginLeft + 115.5,
+                y + 28.2
+            );
+
+            y += 36;
+
+            // 3. TABLA DE RESULTADOS POR BLOQUES TEMÁTICOS
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10);
+            doc.setTextColor(15, 23, 42);
+            doc.text(sanitizePdfText('Tabla de Resultados por Bloques Temáticos (8 preguntas por bloque)'), marginLeft, y);
+            y += 3.5;
+
+            doc.setFillColor(30, 27, 75);
+            doc.rect(marginLeft, y, usableWidth, 6.5, 'F');
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8);
+            doc.setTextColor(255, 255, 255);
+            doc.text(sanitizePdfText('Bloque Temático'), marginLeft + 3, y + 4.4);
+            doc.text(sanitizePdfText('Aciertos / Total'), marginLeft + 130, y + 4.4);
+            doc.text(sanitizePdfText('Porcentaje'), marginLeft + 162, y + 4.4);
+            y += 6.5;
+
+            for (let b = 1; b <= 5; b++) {
+                const bInfo = results.blockBreakdown[b];
+                const bPct = bInfo.total > 0 ? Math.round((bInfo.hits / bInfo.total) * 100) : 0;
+
+                doc.setFillColor(b % 2 === 0 ? 248 : 255, 250, 252);
+                doc.setDrawColor(226, 232, 240);
+                doc.rect(marginLeft, y, usableWidth, 6.5, 'FD');
+
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8);
+                doc.setTextColor(30, 41, 59);
+                doc.text(sanitizePdfText(BLOCK_LABELS[b]), marginLeft + 3, y + 4.4);
+
+                doc.setFont('helvetica', 'bold');
+                doc.text(sanitizePdfText(`${bInfo.hits} / ${bInfo.total}`), marginLeft + 136, y + 4.4);
+                doc.text(sanitizePdfText(`${bPct}%`), marginLeft + 166, y + 4.4);
+
+                y += 6.5;
+            }
+
+            y += 8;
+
+            // 4. LISTADO COMPLETO DE LAS 40 PREGUNTAS CORREGIDAS
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.setTextColor(15, 23, 42);
+            doc.text(sanitizePdfText('Listado Completo y Corrección de las 40 Preguntas'), marginLeft, y);
+            y += 5;
+
+            sessionQuestions.forEach((q, idx) => {
+                const choice = userChoices[idx];
+                const statusTag = choice === null
+                    ? 'SIN RESPONDER'
+                    : (choice === q.correctIndex ? 'ACERTADA' : 'FALLADA');
+
+                const qHeader = sanitizePdfText(`${idx + 1}. [${BLOCK_LABELS[q.bloque]}] ${q.enunciado}`);
+                const studentLine = sanitizePdfText(
+                    choice !== null
+                        ? `Respuesta del alumno/a: ${optionLetters[choice]}) ${q.opciones[choice]}`
+                        : 'Respuesta del alumno/a: Sin responder'
+                );
+                const solutionLine = sanitizePdfText(
+                    `Solución correcta: ${optionLetters[q.correctIndex]}) ${q.opciones[q.correctIndex]}`
+                );
+                const rationaleLine = sanitizePdfText(`Justificación didáctica: ${q.explicacion}`);
+
+                const splitHeader = doc.splitTextToSize(qHeader, usableWidth - 33);
+                const splitStudent = doc.splitTextToSize(studentLine, usableWidth - 6);
+                const splitSolution = statusTag !== 'ACERTADA'
+                    ? doc.splitTextToSize(solutionLine, usableWidth - 6)
+                    : [];
+                const splitRationale = doc.splitTextToSize(rationaleLine, usableWidth - 6);
+
+                const itemHeight =
+                    (splitHeader.length * 4) +
+                    (splitStudent.length * 3.8) +
+                    (splitSolution.length * 3.8) +
+                    (splitRationale.length * 3.6) + 6;
+
+                if (y + itemHeight > pageHeight - 18) {
+                    doc.addPage();
+                    y = 18;
+                }
+
+                // Enunciado
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(8.8);
+                doc.setTextColor(15, 23, 42);
+                doc.text(splitHeader, marginLeft, y);
+
+                // Etiqueta de estado
+                if (statusTag === 'ACERTADA') {
+                    doc.setFillColor(209, 250, 229);
+                    doc.setTextColor(6, 95, 70);
+                    doc.rect(pageWidth - marginRight - 29, y - 3.2, 29, 5, 'F');
+                    doc.setFontSize(7.2);
+                    doc.text('ACERTADA', pageWidth - marginRight - 25.5, y + 0.3);
+                } else if (statusTag === 'FALLADA') {
+                    doc.setFillColor(254, 226, 226);
+                    doc.setTextColor(153, 27, 27);
+                    doc.rect(pageWidth - marginRight - 29, y - 3.2, 29, 5, 'F');
+                    doc.setFontSize(7.2);
+                    doc.text('FALLADA', pageWidth - marginRight - 23.5, y + 0.3);
+                } else {
+                    doc.setFillColor(241, 245, 249);
+                    doc.setTextColor(71, 85, 105);
+                    doc.rect(pageWidth - marginRight - 29, y - 3.2, 29, 5, 'F');
+                    doc.setFontSize(6.5);
+                    doc.text('SIN RESPONDER', pageWidth - marginRight - 28, y + 0.3);
+                }
+
+                y += splitHeader.length * 4;
+
+                // Respuesta marcada
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8.2);
+                if (statusTag === 'ACERTADA') {
+                    doc.setTextColor(6, 95, 70);
+                } else if (statusTag === 'FALLADA') {
+                    doc.setTextColor(153, 27, 27);
+                } else {
+                    doc.setTextColor(100, 116, 139);
+                }
+                doc.text(splitStudent, marginLeft + 3, y);
+                y += splitStudent.length * 3.8;
+
+                // Solución correcta si no acertó
+                if (statusTag !== 'ACERTADA') {
+                    doc.setTextColor(6, 95, 70);
+                    doc.text(splitSolution, marginLeft + 3, y);
+                    y += splitSolution.length * 3.8;
+                }
+
+                // Justificación didáctica
+                doc.setFontSize(7.8);
+                doc.setTextColor(71, 85, 105);
+                doc.text(splitRationale, marginLeft + 3, y);
+                y += splitRationale.length * 3.6 + 3.5;
+
+                // Separador horizontal sutil
+                doc.setDrawColor(226, 232, 240);
+                doc.line(marginLeft, y - 1.5, pageWidth - marginRight, y - 1.5);
+            });
+
+            // 5. PIE DE PÁGINA "Página X de Y" EN TODAS LAS HOJAS
+            const totalPages = doc.internal.getNumberOfPages();
+            for (let p = 1; p <= totalPages; p++) {
+                doc.setPage(p);
+                doc.setDrawColor(203, 213, 225);
+                doc.line(marginLeft, pageHeight - 13, pageWidth - marginRight, pageHeight - 13);
+
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8);
+                doc.setTextColor(100, 116, 139);
+                doc.text(
+                    sanitizePdfText(`Cuestionario de Matemáticas: Números Naturales y Operaciones Combinadas - ${studentRecord.name}`),
+                    marginLeft,
+                    pageHeight - 8
+                );
+                doc.text(
+                    sanitizePdfText(`Página ${p} de ${totalPages}`),
+                    pageWidth - marginRight - 22,
+                    pageHeight - 8
+                );
+            }
+
+            const safeStudentName = studentRecord.name
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9]/g, '_');
+
+            doc.save(`Informe_Matematicas_Numeros_Naturales_${safeStudentName}.pdf`);
+        }
+    </script>
+</body>
+</html>
