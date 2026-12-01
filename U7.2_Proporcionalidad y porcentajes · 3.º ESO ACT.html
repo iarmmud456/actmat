@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Proporcionalidad y porcentajes - 3.º ESO Ámbito científico-técnico</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efff;--card:#fff;--ink:#2a1550;--soft:#6a5a96;--ok:#1f9e89;--hi:#b794f6;--bad:#e5533d;--line:#dccdf5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17102e;--card:#241a4a;--ink:#f3eefc;--soft:#b9acdf;--line:#3d3178;--ok:#46d1bb}}
+:root[data-theme="dark"]{--bg:#17102e;--card:#241a4a;--ink:#f3eefc;--soft:#b9acdf;--line:#3d3178;--ok:#46d1bb}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.1;margin:0 0 6px;font-weight:600}
+.sub{color:var(--soft);margin:0 0 16px}
+.name{display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-width:0}
+input:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;padding:4px 2px 14px}
+.tab{flex:0 0 auto;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.tab[aria-selected=true]{background:var(--hi);color:#2a1550}
+.tab.done{border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+details{background:var(--card);border:2px dashed var(--hi);border-radius:14px;padding:10px 14px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0}
+.q{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.q input{width:130px}
+.q .t{flex:1 1 100%}
+button.go{font:inherit;font-weight:600;background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:9px 16px;cursor:pointer}
+.msg{font-weight:600}.good{color:var(--ok)}.wrong{color:var(--bad)}
+.big{font-size:56px;font-weight:600;line-height:1}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;margin-top:8px}
+sup{font-size:.7em}
+.crit{padding:8px 0;border-bottom:1px solid var(--line)}.crit small{color:var(--soft);display:block}h2{font-size:20px;margin:18px 0 6px}.bar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ok)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{display:flex;gap:6px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:6px 12px;cursor:pointer;background:var(--card)}.q .opts input{width:auto;accent-color:var(--ok)}
+@media print{body{background:#fff;color:#000}main>.sub,.tabs,.go,#pm,.pbar,#pn,#av,.hb{display:none!important}.card{break-inside:avoid;border-color:#999}main{max-width:none}}
+.opts input[type=radio]{width:auto;min-width:0;padding:0;accent-color:var(--ok)}
+textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px;word-break:break-all}
+.gr{flex:1 1 100%}.gr svg{display:block}.gt{fill:var(--ink);font:12px Fredoka,"Trebuchet MS",sans-serif}.gl{stroke:var(--line);stroke-width:1}.gs{fill:var(--hi);stroke:var(--ink);stroke-width:2}.gc{fill:var(--card);stroke:var(--ink);stroke-width:2}.gp{fill:var(--ok);stroke:var(--ink);stroke-width:1}
+.avbar{display:flex;gap:10px;align-items:center;background:var(--bg);padding:6px 0;margin-bottom:6px}.bub{flex:1;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:8px 12px;font-size:15px;line-height:1.35}.hint{background:var(--card);border:2px dashed var(--hi);border-radius:12px;padding:6px 10px;font-size:15px}.avh{fill:var(--hi);stroke:var(--ink);stroke-width:2.5}.av1{fill:var(--ink)}.av2{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}.av3{fill:var(--ink);stroke:var(--ink);stroke-width:2}.hb{background:var(--hi)!important;color:#2a1550!important}
+.hintc{display:flex;gap:10px;align-items:center}.hav svg{width:46px;height:auto;display:block}
+@keyframes pop{0%{transform:scale(.6) rotate(-8deg)}60%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}.hav.pop svg{animation:pop .45s ease-out}@media(prefers-reduced-motion:reduce){.hav.pop svg{animation:none}}
+
+body{transition:background .4s;border-top:10px solid var(--hi)}
+.card{box-shadow:0 4px 0 var(--line)}
+.tab::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--hi);border:1.5px solid var(--ink);margin-right:6px}
+.ban{display:flex;gap:12px;align-items:center;background:var(--hi);color:#2a1550;border-radius:16px;padding:10px 16px;margin-bottom:14px;font-size:22px;font-weight:600;border:2px solid var(--ink)}
+.ban span{font-size:34px;line-height:1}.ban small{display:block;font-size:13px;font-weight:500;opacity:.8}
+.rhero{display:flex;flex-wrap:wrap;align-items:center;gap:14px;border-radius:18px;padding:16px;color:#2a1550;border:2px solid #2a1550;background:linear-gradient(120deg,#b794f6,#ff7aa8 40%,#ffb86b 70%,#4cc3e8)}
+.rav svg{width:100px;height:auto;display:block}
+.rtx{flex:1 1 180px;min-width:0}.rk{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}.rn{font-size:26px;font-weight:600;line-height:1.15;word-break:break-word}.rc{font-size:14px}.rs{font-size:22px;margin-top:4px}
+.rg{margin-left:auto;text-align:center;background:#fff;color:#2a1550;border:3px solid #2a1550;border-radius:50%;width:124px;height:124px;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.1}
+.rg .big{font-size:42px}.rg b{font-size:13px}
+.rmsg{margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.chip{flex:1 1 90px;border-radius:14px;padding:8px 10px;font-weight:600;color:#2a1550;text-align:center;font-size:13px;border:2px solid #2a1550}.chip b{display:block;font-size:24px;line-height:1.1}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.bc{border:2px solid var(--line);border-left:10px solid var(--c);border-radius:14px;padding:10px 12px;background:var(--card)}
+.bc .row{border:0;padding:0;align-items:center}.pill{background:var(--c);color:#2a1550;border-radius:999px;padding:2px 12px;font-weight:600;white-space:nowrap}.bc small{color:var(--soft);display:block;margin-top:4px;font-size:12px;line-height:1.3}
+.bh{color:#2a1550;border-radius:10px;padding:4px 12px;margin:14px 0 4px}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{border-top:0}.ban{display:none}}
+.pr{display:none}@media print{.pr{display:block}}</style></head><body><main>
+<h1>Proporcionalidad y porcentajes</h1>
+<p class="sub"><b>Ámbito científico-técnico · 3.º ESO</b>. 6 bloques, 15 ejercicios en cada uno (varios de ellos para elegir la respuesta correcta). Utiliza la coma decimal (por ejemplo, 2,35) y escribe solo el número, sin unidades ni el signo %. Los ejercicios cambian cada vez que empiezas de nuevo.</p>
+<div class="name"><label for="nm">Tu nombre:</label><input id="nm" placeholder="Nombre y apellidos" autocomplete="name"><label for="cs">Curso:</label><input id="cs" placeholder="p. ej. 3.º ESO B" size="12"></div>
+<div class="name pbar"><button class="go" onclick="svOpen()">Guardar mi progreso</button><button class="go" onclick="ldOpen()">Continuar con un código</button></div><div id="av" class="avbar" aria-live="polite"><div id="ava"></div><div class="bub"><span id="avt"></span><div><button class="go" onclick="speak(PRES,this)">🔊 Escuchar la presentación</button> <label for="vz" style="font-size:14px">Voz:</label> <select id="vz" onchange="setVz(this.value)" aria-label="Elegir voz" style="font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:4px 8px;max-width:210px"></select></div></div></div>
+<div id="pn"></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="view"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const MR=Math.random.bind(Math);let rnd=MR,seed=0;const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const R=(a,b)=>Math.floor(rnd()*(b-a+1))+a,P=a=>a[R(0,a.length-1)],f=n=>n.toLocaleString('es-ES'),S=(b,e)=>`${b}<sup>${e}</sup>`;
+const gcd=(a,b)=>b?gcd(b,a%b):a,sh=a=>[...a].sort(()=>rnd()-.5);
+const ft=(n,d)=>d==1?''+n:`${n}/${d}`,rd=(n,d)=>{const g=gcd(n,d);return[n/g,d/g]},Q=(t,n,d,r)=>{const[x,y]=rd(n,d);return{t,a:x/y,s:ft(x,y),fr:[x,y],red:r}},ans=q=>q.ca!=null?q.ca:q.dec?(q.k!=null?fx(q.a,q.k):dc(q.a)):q.s!=null?q.s:z(q.a);
+const dc=x=>String(+x.toFixed(6)).replace('.',','),Dd=(t,x)=>({t,a:+x.toFixed(6),s:dc(x),dec:1}),fx=(x,k)=>x.toFixed(k).replace('.',','),fs=([n,d])=>`${n}/${d}`,num=x=>+x.replace(',','.');
+const rs=()=>{const k=R(1,3);let t='';for(let i=0;i<k;i++)t+=R(0,9);if(t.endsWith('0'))t=t.slice(0,-1)+R(1,9);return t},dl=()=>{const e=R(1,9);let L;do{L=Array.from({length:4},()=>`${e},${rs()}`)}while(new Set(L.map(num)).size<4);return L};
+const isEx=d=>{d/=gcd(d,1);while(d%2==0)d/=2;while(d%5==0)d/=5;return d==1};
+const z=n=>n<0?'−'+(-n):''+n,nz=(a,b)=>{let x=0;while(!x)x=R(a,b);return x},sg=n=>n<0?'− '+(-n):'+ '+n;
+const SV=(w,h,i)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Ilustración" style="max-width:${w}px;width:100%;height:auto">${i}</svg>`;
+const pr=n=>n<0?`(${z(n)})`:`${n}`,pm=n=>n<0?`− ${-n}`:`+ ${n}`,n2=()=>P([-1,1])*R(2,9),ud=(n,a,b)=>{const s=new Set();while(s.size<n)s.add(R(a,b));return[...s]},lst=L=>L.map(z).join(' ; ');
+const rn=(lo,hi,pts,lab)=>{const n=hi-lo,w=n>16?20:26,x=v=>20+(v-lo)*w,W=40+n*w;let g=`<line x1="8" x2="${W-8}" y1="50" y2="50" style="stroke:var(--ink);stroke-width:2"/>`;
+for(let v=lo;v<=hi;v++)g+=`<line x1="${x(v)}" x2="${x(v)}" y1="44" y2="56" style="stroke:var(--ink);stroke-width:2"/>`+(lab.includes(v)?`<text class="gt" x="${x(v)}" y="74" text-anchor="middle">${z(v)}</text>`:'');
+pts.forEach(p=>g+=`<circle cx="${x(p.v)}" cy="50" r="6" style="fill:var(--hi);stroke:var(--ink);stroke-width:2"/><text class="gt" x="${x(p.v)}" y="32" text-anchor="middle" style="font-weight:700">${p.l}</text>`);return SV(W,86,g)};
+
+const FO=(cor,c)=>{const out=[cor];c.forEach(x=>{if(!out.some(y=>Math.abs(y[0]/y[1]-x[0]/x[1])<1e-12))out.push(x)});return out.slice(0,4).map(x=>{const[n,d]=rd(x[0],x[1]);return ft(n,d)})};
+const lcm=(a,b)=>a/gcd(a,b)*b,dv=n=>Array.from({length:n},(_,i)=>i+1).filter(d=>n%d==0),eu=c=>fx(c/100,2);
+const PQ=[[2,3],[3,4],[3,5],[4,5],[2,5],[5,6],[3,7],[2,7],[4,7],[5,8]],IP=[[4,6],[6,9],[3,4],[5,10],[6,8],[4,8],[8,12],[6,12],[10,15],[5,8],[9,12],[12,18],[4,10],[3,9],[6,10]];
+const iv=()=>{const[a,b]=P(IP);return{a,b,T:lcm(a,b)*R(1,4)}};
+const YN=(c,h)=>({o:[c?'sí':'no',c?'no':'sí'],hh:h});
+const VS=[30,40,45,60,72,90,120];
+const B=[
+{n:'Razón y proporción',e:'⚖️',tip:'Una razón es el cociente entre dos cantidades (a : b = a/b). Se puede simplificar como una fracción y expresar en decimal. Una proporción es la igualdad de dos razones: a/b = c/d. En toda proporción, el producto de los extremos es igual al producto de los medios (a·d = b·c). Para hallar un término desconocido se usa ese producto cruzado. Para comparar magnitudes, deben expresarse en las mismas unidades. Escala 1 : 50 000 significa que 1 cm del plano son 50 000 cm reales.',T:[
+()=>{const[a,b]=P(PQ),k=R(2,6);return{t:`Escribe la razón ${a*k} : ${b*k} como fracción irreducible.`,o:FO([a,b],[[b,a],[a*k,b*k+1],[a+1,b],[a,b+1],[a+b,b]]),hh:'Escribe la razón como fracción y simplifícala dividiendo numerador y denominador entre su máximo común divisor.'}},
+()=>{const b=P([2,4,5,8,10,20,25]),a=R(1,b-1);return{t:`La razón entre ${a} y ${b} se expresa como el cociente ${a} : ${b}. Escríbela en forma decimal.`,a:a/b,dec:1,hh:'Divide el primer número entre el segundo.'}},
+()=>{const[a,b]=P(PQ),k=R(2,5),y=R(0,1),c=a*k,d=y?b*k:b*k+P([-1,1]);return{t:`¿Forman una proporción las razones ${a}/${b} y ${c}/${d}?`,...YN(y,'Comprueba si el producto de los extremos es igual al producto de los medios.')}},
+()=>{const a=R(2,9);let b;do b=R(2,9);while(b==a);const k=R(2,6);return{t:`Halla x en la proporción ${a}/${b} = ${a*k}/x.`,a:b*k,hh:'Producto cruzado: a · x = b · c. Despeja x.'}},
+()=>{const d=R(2,6),m=R(2,6);let c;do c=R(2,9);while(c==d);return{t:`Halla x en la proporción x/${d*m} = ${c}/${d}.`,a:c*m,hh:'Producto cruzado: x · d = b · c. Despeja x.'}},
+()=>{const a=R(2,6),b=R(2,6),k=R(2,5);return{t:`En la proporción ${a}/${b} = ${a*k}/${b*k}, calcula el producto de los medios.`,a:b*a*k,hh:'Los medios son el segundo y el tercer término; los extremos, el primero y el cuarto. Multiplica los medios.'}},
+()=>{const[a,b]=P(PQ),k=R(2,6);return{t:`En una caja hay ${a*k} bolígrafos azules y ${b*k} rojos. ¿Cuál es la razón azules : rojos, simplificada?`,o:FO([a,b],[[b,a],[a*k,b*k+1],[a+1,b],[a,b+1],[a+b,b]]),hh:'Escribe azules/rojos y simplifica la fracción.'}},
+()=>{const s=P([25000,50000,100000]),cm=s==25000?4*R(1,8):s==50000?2*R(1,10):R(1,10);return{t:`En un mapa a escala 1 : ${f(s)}, dos pueblos están a ${cm} cm. ¿A cuántos kilómetros están en la realidad?`,a:cm*s/100000,dec:1,hh:'Multiplica los cm del mapa por la escala para obtener cm reales y pasa a km (1 km = 100 000 cm).'}},
+()=>{const v=R(40,110),t=R(2,6);return{t:`Un coche recorre ${v*t} km en ${t} horas a velocidad constante. ¿Cuál es la razón km/h, es decir, su velocidad media en km/h?`,a:v,hh:'La razón entre los kilómetros y las horas es la velocidad media.'}},
+()=>{const kg=R(2,8),p=5*R(30,90);return{t:`${kg} kg de cerezas cuestan ${eu(kg*p)} €. ¿Cuál es la razón euros/kg, es decir, el precio de cada kilo en euros?`,a:p/100,dec:1,k:2,hh:'Divide el precio total entre los kilos.'}},
+()=>{let a,b,c,d;do{a=R(1,9);b=R(a+1,12);c=R(1,9);d=R(c+1,12)}while(a*d==b*c);const big=a*d>b*c?`${a}/${b}`:`${c}/${d}`,sm=a*d>b*c?`${c}/${d}`:`${a}/${b}`;return{t:`¿Cuál de estas dos razones es mayor: ${a}/${b} o ${c}/${d}?`,o:[big,sm],hh:'Compara las fracciones con productos cruzados o pasándolas a decimal.'}},
+()=>{const x=P([4,6,8,9,10,12]);const ds=dv(x*x).filter(d=>d!=x&&d>1&&d<x*x);const a=P(ds),b=x*x/a;return{t:`Halla el término medio x (positivo) de la proporción ${a} / x = x / ${b}.`,a:x,hh:'Producto cruzado: x · x = a · b. Después calcula la raíz cuadrada.'}},
+()=>{const m=R(2,6);return{t:`Una pintura se prepara mezclando blanco y azul en razón 3 : 2. Si se usan ${3*m} litros de blanco, ¿cuántos litros de azul se necesitan?`,a:2*m,hh:'Por cada 3 litros de blanco hay 2 de azul. Calcula cuántos grupos de 3 hay.'}},
+()=>{const[a,b]=P(PQ),k=R(2,5);return{t:`¿Cuál de estas razones es equivalente a ${a}/${b}?`,o:[`${a*k}/${b*k}`,`${a*k}/${b*k+1}`,`${a*k+1}/${b*k}`,`${b*k}/${a*k}`],hh:'Dos razones son equivalentes si dan la misma fracción al simplificarlas.'}},
+()=>{const m=P([30,45,60,15]),h=P([2,3]);return{t:`¿Cuál es la razón entre ${m} minutos y ${h} horas, simplificada?`,o:FO([m,60*h],[[60*h,m],[m,h],[h,m],[m+1,60*h]]),hh:'Expresa ambas cantidades en la misma unidad (minutos) antes de hallar la razón.'}}
+]},
+{n:'Proporcionalidad directa',e:'📈',tip:'Dos magnitudes son directamente proporcionales si al multiplicar (o dividir) una por un número, la otra queda multiplicada (o dividida) por el mismo número. El cociente y/x es constante: es la constante de proporcionalidad. Se resuelve con una regla de tres directa o reduciendo a la unidad. Su gráfica es una recta que pasa por el origen. En un reparto directamente proporcional, cada parte es proporcional a su número de partes.',T:[
+()=>{const L=[['el número de entradas y el precio total','sí'],['la edad de una persona y su altura','no'],['los litros de gasolina y el precio que se paga','sí'],['los kilos de manzanas y el dinero a pagar','sí'],['el número de hermanos y la nota en matemáticas','no'],['el tiempo y la distancia recorrida a velocidad constante','sí'],['el lado de un cuadrado y su área','no']],x=P(L);return{t:`¿Son directamente proporcionales ${x[0]}?`,o:[x[1],x[1]=='sí'?'no':'sí'],hh:'Comprueba si al duplicar una magnitud la otra también se duplica.'}},
+()=>{const kg=R(2,8),p=5*R(30,90);return{t:`${kg} kg de naranjas cuestan ${eu(kg*p)} €. ¿Cuál es la constante de proporcionalidad (euros por kilo)?`,a:p/100,dec:1,k:2,hh:'La constante es el cociente entre el precio y los kilos.'}},
+()=>{const a=R(2,6),b=a+R(2,8),p=10*R(30,90);return{t:`${a} cuadernos cuestan ${eu(a*p)} €. ¿Cuánto cuestan ${b} cuadernos (en euros)?`,a:b*p/100,dec:1,k:2,hh:'Calcula el precio de un cuaderno y multiplícalo por el número de cuadernos.'}},
+()=>{const x1=R(2,6),k=R(2,9);let x2;do x2=R(2,12);while(x2==x1);return{t:`En una tabla de proporcionalidad directa, cuando x vale ${x1}, y vale ${x1*k}. ¿Cuánto vale y cuando x vale ${x2}?`,a:k*x2,hh:'Halla la constante y/x y multiplícala por el nuevo valor de x.'}},
+()=>{const v=R(40,110),t2=R(3,8);return{t:`Un coche recorre ${2*v} km en 2 horas a velocidad constante. ¿Cuántos kilómetros recorre en ${t2} horas?`,a:v*t2,hh:'Halla los kilómetros que recorre en una hora y multiplica por las horas.'}},
+()=>{const g=25*R(4,12),n1=R(2,6),n2=n1+R(2,6);return{t:`Una receta para ${n1} personas necesita ${g*n1} g de harina. ¿Cuántos gramos hacen falta para ${n2} personas?`,a:g*n2,hh:'Calcula la harina que corresponde a una persona y multiplica por el número de personas.'}},
+()=>{const p=R(3,9),m1=R(2,9);let m2;do m2=R(2,12);while(m2==m1);return{t:`${m1} metros de tela cuestan ${p*m1} €. ¿Cuántos metros se pueden comprar con ${p*m2} €?`,a:m2,hh:'Halla el precio de un metro y divide el dinero disponible entre ese precio.'}},
+()=>{const k=R(2,9),x=R(2,9);return{t:`Dos magnitudes son directamente proporcionales y cuando x = ${x}, y = ${k*x}. ¿Cuánto vale la constante de proporcionalidad k = y/x?`,a:k,hh:'Divide y entre x.'}},
+()=>{const n=R(2,9);return{t:`En una tabla de proporcionalidad directa: 2 → ${n}, 4 → ${n*2}, 6 → ${n*3}. ¿Qué valor de y corresponde a x = 10?`,a:5*n,hh:'Observa cuánto crece y cuando x aumenta 2 unidades; o halla la constante y/x.'}},
+()=>{const a=R(2,5);let b;do b=R(2,6);while(b==a);const m=R(5,40);return{t:`Se reparten ${(a+b)*m} € entre dos personas de forma directamente proporcional a ${a} y ${b}. ¿Cuánto recibe la que corresponde a ${b}?`,a:b*m,hh:'Divide el total entre la suma de las partes y multiplica por las partes de esa persona.'}},
+()=>{const a=R(2,4),b=a+R(1,2),c=b+R(1,3),m=R(10,60);return{t:`Tres socios invierten ${a}, ${b} y ${c} partes. Los beneficios son ${(a+b+c)*m} €. ¿Cuánto recibe el que invirtió ${c} partes?`,a:c*m,hh:'Valor de cada parte = beneficios ÷ total de partes.'}},
+()=>{const f2=P([2,3,4,5]);return{t:`En una proporcionalidad directa, si una magnitud se multiplica por ${f2}, la otra:`,o:[`se multiplica por ${f2}`,`se divide entre ${f2}`,`aumenta ${f2} unidades`,'no cambia'],hh:'En la directa, las dos magnitudes se multiplican (o dividen) por el mismo número.'}},
+()=>({t:'La gráfica de una relación de proporcionalidad directa es:',o:['una recta que pasa por el origen','una recta que no pasa por el origen','una hipérbola','una parábola'],hh:'Como y = k·x, la gráfica es una recta y para x = 0 se tiene y = 0.'}),
+()=>{const r=R(3,9),t1=R(2,6),t2=t1+R(2,8);return{t:`Un grifo vierte ${r*t1} litros en ${t1} minutos. ¿Cuántos litros vierte en ${t2} minutos?`,a:r*t2,hh:'Halla los litros por minuto y multiplica por los minutos.'}},
+()=>{const p=R(2,12),n1=10*R(2,10),n2=n1+10*R(2,10);return{t:`${n1} fotocopias cuestan ${eu(p*n1)} €. ¿Cuánto cuestan ${n2} fotocopias (en euros)?`,a:p*n2/100,dec:1,k:2,hh:'Calcula el precio de una fotocopia y multiplícalo por el número de copias.'}}
+]},
+{n:'Proporcionalidad inversa',e:'🔁',tip:'Dos magnitudes son inversamente proporcionales si al multiplicar una por un número, la otra queda dividida por ese mismo número. El producto x·y es constante (constante de proporcionalidad inversa). Se resuelve con una regla de tres inversa: se calcula el producto constante y se divide entre el nuevo dato. Su gráfica es una hipérbola. Ejemplos: obreros y días de trabajo, velocidad y tiempo en un recorrido fijo, personas y gasto por persona.',T:[
+()=>{const L=[['el número de obreros y los días que tardan en hacer una obra','inversa'],['los kilos de naranjas y el precio que se paga','directa'],['la velocidad de un coche y el tiempo que tarda en un viaje fijo','inversa'],['los litros de gasolina y su precio','directa'],['el número de grifos abiertos y el tiempo en llenar una piscina','inversa'],['la edad de una persona y su altura','ninguna'],['el número de amigos que pagan un regalo y lo que paga cada uno','inversa'],['las páginas leídas y el tiempo de lectura a ritmo constante','directa']],x=P(L);return{t:`La relación entre ${x[0]}, ¿es de proporcionalidad directa, inversa o ninguna de las dos?`,o:[x[1],...['directa','inversa','ninguna'].filter(v=>v!==x[1])],hh:'Si al aumentar una magnitud la otra aumenta en la misma proporción, es directa; si disminuye en esa proporción, es inversa.'}},
+()=>{const{a,b,T}=iv();return{t:`${a} obreros tardan ${T/a} días en terminar una obra. ¿Cuántos días tardarán ${b} obreros trabajando al mismo ritmo?`,a:T/b,hh:'Calcula los días de trabajo de un solo obrero (producto) y divide entre el nuevo número de obreros.'}},
+()=>{const v1=P(VS);let v2;do v2=P(VS);while(v2==v1);const D=360*R(1,3);return{t:`Un coche a ${v1} km/h tarda ${D/v1} horas en hacer un trayecto. ¿Cuántas horas tardará a ${v2} km/h?`,a:D/v2,dec:1,hh:'El producto velocidad · tiempo es la distancia y no cambia. Divide la distancia entre la nueva velocidad.'}},
+()=>{const a=R(3,12),b=R(3,12);return{t:`Dos magnitudes son inversamente proporcionales y cuando x = ${a}, y = ${b}. ¿Cuánto vale la constante de proporcionalidad k = x · y?`,a:a*b,hh:'Multiplica x por y.'}},
+()=>{const{a,b,T}=iv();return{t:`En una tabla de proporcionalidad inversa, cuando x vale ${a}, y vale ${T/a}. ¿Cuánto vale y cuando x vale ${b}?`,a:T/b,hh:'Calcula x · y y divide entre el nuevo valor de x.'}},
+()=>{const{a,b,T}=iv();return{t:`${a} grifos iguales llenan un depósito en ${T/a} horas. ¿Cuántos grifos hacen falta para llenarlo en ${T/b} horas?`,a:b,hh:'Producto grifos · horas constante: divide ese producto entre las nuevas horas.'}},
+()=>{const{a,b,T}=iv();return{t:`Un grupo de ${a} amigos paga un regalo y cada uno aporta ${T/a} €. Si el grupo fuera de ${b} amigos, ¿cuánto pondría cada uno (en euros)?`,a:T/b,hh:'El precio total del regalo es constante: calcula el total y divídelo entre el nuevo número de amigos.'}},
+()=>{const f2=P([2,3,4,5]);return{t:`En una proporcionalidad inversa, si una magnitud se multiplica por ${f2}, la otra:`,o:[`se divide entre ${f2}`,`se multiplica por ${f2}`,`aumenta ${f2} unidades`,'no cambia'],hh:'En la inversa, el producto de las dos magnitudes es constante.'}},
+()=>({t:'La gráfica de una relación de proporcionalidad inversa es:',o:['una hipérbola','una recta que pasa por el origen','una recta horizontal','una parábola'],hh:'Como x · y = k, entonces y = k/x, cuya gráfica es una hipérbola.'}),
+()=>{const{a,b,T}=iv();return{t:`${a} pintores tardan ${T/a} horas en pintar una valla. ¿Cuántas horas tardan ${b} pintores?`,a:T/b,hh:'A más pintores, menos horas: el producto pintores · horas es constante.'}},
+()=>{const{a,b,T}=iv();return{t:`Se reparten ${T} caramelos entre ${a} niños y cada uno recibe ${T/a}. Si se reparten entre ${b} niños, ¿cuántos caramelos recibe cada uno?`,a:T/b,hh:'El total de caramelos no cambia: divide entre el nuevo número de niños.'}},
+()=>{const{a,b,T}=iv();return{t:`Leyendo ${a} páginas al día se termina un libro en ${T/a} días. Si se leen ${b} páginas al día, ¿cuántos días se tarda?`,a:T/b,hh:'El número total de páginas es constante: dividelo entre las páginas diarias.'}},
+()=>{const{a,b,T}=iv();return{t:`El pienso de una granja alcanza para ${a} vacas durante ${T/a} días. ¿Para cuántos días alcanza si hay ${b} vacas?`,a:T/b,hh:'A más vacas, menos días: el producto vacas · días es constante.'}},
+()=>{const y=P(['aumentamos la velocidad y el tiempo del viaje disminuye','aumenta el número de trabajadores y disminuyen los días de obra','sube la cantidad de kilos y sube el precio']);const c=y.startsWith('sube')?'directa':'inversa';return{t:`En la situación «${y}», ¿qué tipo de proporcionalidad hay?`,o:[c,c=='directa'?'inversa':'directa'],hh:'Si una magnitud aumenta y la otra disminuye en la misma proporción, es inversa.'}},
+()=>{const k=P([24,36,48,60]),ds=dv(k).filter(d=>d>1&&d<k),x1=P(ds),y1=k/x1;let x2;do x2=P(ds);while(x2==x1);const c=`(${x2}, ${k/x2})`;const o=[...new Set([`(${x2}, ${k/x2+2})`,`(${x2+1}, ${k/x2})`,`(${x2*2}, ${k/x2*2})`,`(${x2}, ${k/x2-1})`])].filter(v=>v!==c).slice(0,3);return{t:`Dos magnitudes son inversamente proporcionales y cuando x = ${x1}, y = ${y1}. ¿Qué par (x, y) cumple la misma relación?`,o:[c,...o],hh:'Los pares válidos tienen el mismo producto x · y que (' + x1 + ', ' + y1 + ').'}}
+]},
+{n:'Porcentajes: concepto y cálculo',e:'💯',tip:'Un porcentaje es una razón con denominador 100: el p % es p/100. Para pasar un porcentaje a decimal se divide entre 100 (35 % = 0,35). Para calcular el p % de una cantidad C: C · p / 100. Si se conoce la parte y el total, el porcentaje es (parte / total) · 100. Si se conoce el porcentaje y la parte, el total es parte · 100 / p. Conocida la razón a/b, el porcentaje es (a/b) · 100.',T:[
+()=>{const p=P([5,10,15,20,25,30,35,40,45,50,60,75,80]);return{t:`Expresa el ${p} % como fracción irreducible.`,o:FO([p,100],[[100,p],[p,10],[p,1000],[p+1,100],[1,p]]),hh:'El p % es p/100. Simplifica la fracción.'}},
+()=>{const p=P([5,8,12,15,25,35,40,60,75,95]);return{t:`Expresa el ${p} % como número decimal.`,a:p/100,dec:1,hh:'Divide el porcentaje entre 100: desplaza la coma dos lugares a la izquierda.'}},
+()=>{const b=P([2,4,5,10,20,25,50]),a=R(1,b-1);return{t:`Expresa la fracción ${a}/${b} como porcentaje (escribe solo el número).`,a:a*100/b,dec:1,hh:'Multiplica la fracción por 100.'}},
+()=>{const p=P([10,15,20,25,30,40,50,60,75]),C=20*R(2,30);return{t:`Calcula el ${p} % de ${C}.`,a:p*C/100,dec:1,hh:'Multiplica la cantidad por p y divide entre 100.'}},
+()=>{const p=P([10,15,20,25,30,40,50,60]),C=20*R(2,30);return{t:`El ${p} % de una cantidad es ${p*C/100}. ¿Cuál es la cantidad total?`,a:C,hh:'Total = parte · 100 / porcentaje.'}},
+()=>{const T=20*R(1,25),p=5*R(1,19);return{t:`¿Qué porcentaje representa ${p*T/100} sobre ${T}? (escribe solo el número)`,a:p,hh:'Porcentaje = parte / total · 100.'}},
+()=>{const T=P([8,40,200,250]),n=R(1,T-1);return{t:`¿Qué porcentaje es ${n} de ${T}? (escribe solo el número, con coma decimal si hace falta)`,a:n*100/T,dec:1,hh:'Divide la parte entre el total y multiplica por 100.'}},
+()=>{const b=P([4,5,10,20,25]),n=R(1,b-1);return{t:`En una clase, la razón entre los alumnos que han aprobado y el total es ${n}/${b}. ¿Qué porcentaje de alumnos ha aprobado?`,a:n*100/b,dec:1,hh:'Convierte la razón en porcentaje multiplicando por 100.'}},
+()=>{const p=2*R(5,45),T=50*R(2,20);return{t:`En un colegio con ${T} alumnos, el ${p} % practica deporte. ¿Cuántos alumnos son?`,a:p*T/100,dec:1,hh:'Calcula el p % de la cantidad total.'}},
+()=>{const p=P([5,10,15,20,25,30,40]),m=R(3,25);return{t:`En un concierto, ${p*m/5} personas son menores de edad y representan el ${p} % de los asistentes. ¿Cuántos asistentes había?`,a:20*m,hh:'Total = parte · 100 / porcentaje.'}},
+()=>{const p1=P([20,25,30,40]),C1=20*R(3,15),p2=P([15,35,45,50]);let C2=20*R(3,15);let v1=p1*C1/100,v2=p2*C2/100;while(v1==v2){C2=20*R(3,15);v2=p2*C2/100}return{t:`¿Qué es mayor: el ${p1} % de ${C1} o el ${p2} % de ${C2}?`,o:v1>v2?[`el ${p1} % de ${C1}`,`el ${p2} % de ${C2}`]:[`el ${p2} % de ${C2}`,`el ${p1} % de ${C1}`],hh:'Calcula cada porcentaje por separado y compara los resultados.'}},
+()=>{const T=P([20,25,40,50,200]),n=R(1,T-1);return{t:`Un jugador encesta ${n} de ${T} tiros. ¿Qué porcentaje de aciertos tiene? (escribe solo el número)`,a:n*100/T,dec:1,hh:'Porcentaje = aciertos / tiros · 100.'}},
+()=>{const p=P([2,3,4,6,7,9,11,12,13,14]),m=R(11,99)*10;return{t:`Calcula el ${p} % de ${m}.`,a:p*m/100,dec:1,hh:'Calcula primero el 1 % (divide entre 100) y multiplica por el porcentaje.'}},
+()=>{const p=P([10,15,20,25,30,35,40]),T=20*R(5,50);return{t:`En un pueblo de ${f(T)} habitantes, el ${p} % son menores de 18 años. ¿Cuántos habitantes son mayores de edad?`,a:T*(100-p)/100,dec:1,hh:'Los mayores de edad son el (100 − p) % del total.'}},
+()=>{const a=R(10,45),b=R(10,45);return{t:`El ${a} % de los alumnos va al instituto en autobús y el ${b} % en coche. ¿Qué porcentaje llega de otra forma? (escribe solo el número)`,a:100-a-b,hh:'Resta de 100 los porcentajes conocidos.'}}
+]},
+{n:'Aumentos y disminuciones porcentuales',e:'📊',tip:'Aumento del p %: precio final = precio · (1 + p/100). Disminución del p %: precio final = precio · (1 − p/100). Los números (1 + p/100) y (1 − p/100) son los índices de variación. Para hallar el valor inicial se divide el valor final entre el índice. Para hallar el porcentaje de variación: (variación / valor inicial) · 100. Dos variaciones sucesivas se multiplican por el producto de sus índices; no se suman los porcentajes. El IVA es un aumento porcentual.',T:[
+()=>{const P0=20*R(2,30),p=5*R(1,12);return{t:`Un producto cuesta ${P0} € y sube un ${p} %. ¿Cuál es su nuevo precio (en euros)?`,a:P0*(100+p)/100,dec:1,hh:'Precio final = precio inicial · (1 + p/100).'}},
+()=>{const P0=20*R(2,30),p=5*R(1,12);return{t:`Una chaqueta cuesta ${P0} € y se rebaja un ${p} %. ¿Cuánto cuesta ahora (en euros)?`,a:P0*(100-p)/100,dec:1,hh:'Precio final = precio inicial · (1 − p/100).'}},
+()=>{const p=R(2,60),up=R(0,1);return{t:`Una cantidad ${up?'aumenta':'disminuye'} un ${p} %. ¿Por qué número hay que multiplicarla? (índice de variación, en decimal)`,a:(100+(up?p:-p))/100,dec:1,hh:up?'Índice de variación en un aumento: 1 + p/100.':'Índice de variación en una disminución: 1 − p/100.'}},
+()=>{const p=P([10,20,25,30,40,50]),m=R(2,30),O=20*m;return{t:`Tras una rebaja del ${p} % una bicicleta cuesta ${O*(100-p)/100} €. ¿Cuál era su precio original (en euros)?`,a:O,hh:'Precio final = precio original · (1 − p/100). Despeja el precio original.'}},
+()=>{const p=5*R(1,10),m=R(2,30),O=20*m;return{t:`Después de subir un ${p} %, un móvil cuesta ${O*(100+p)/100} €. ¿Cuánto costaba antes de la subida (en euros)?`,a:O,hh:'Precio final = precio original · (1 + p/100). Divide el precio final entre el índice.'}},
+()=>{const p=5*R(1,12),O=20*R(2,20);return{t:`El precio de un artículo pasa de ${O} € a ${O+O*p/100} €. ¿Cuál es el porcentaje de aumento? (escribe solo el número)`,a:p,hh:'Porcentaje = aumento / precio inicial · 100.'}},
+()=>{const p=5*R(1,12),O=20*R(2,20);return{t:`El precio de un artículo pasa de ${O} € a ${O-O*p/100} €. ¿Cuál es el porcentaje de disminución? (escribe solo el número)`,a:p,hh:'Porcentaje = disminución / precio inicial · 100.'}},
+()=>{const p=P([10,20,25,50]),m=R(1,3),P0=400*m;return{t:`Un precio de ${P0} € sube un ${p} % y, después, baja un ${p} %. ¿Cuál es el precio final (en euros)?`,a:P0*(100+p)*(100-p)/10000,dec:1,hh:'Multiplica el precio por los dos índices de variación seguidos.'}},
+()=>{const n=R(2,20),B0=50*n;return{t:`Una tablet cuesta ${B0} € sin IVA. Con un IVA del 21 %, ¿cuál es su precio final (en euros)?`,a:B0*121/100,dec:1,hh:'Precio con IVA = precio · 1,21.'}},
+()=>{const p=5*R(1,10),O=20*R(2,30);return{t:`Una camiseta cuesta ${O} € y tiene un descuento del ${p} %. ¿Cuántos euros se ahorran?`,a:O*p/100,dec:1,hh:'El ahorro es el p % del precio original.'}},
+()=>({t:'Un precio se aumenta un 20 % y después se disminuye un 20 %. El precio final es:',o:['menor que el inicial','igual que el inicial','mayor que el inicial'],hh:'Calcula con un precio de 100 €: 100 · 1,2 · 0,8.'}),
+()=>{const p=R(2,9),C=100*R(100,500);return{t:`Una ciudad tiene ${f(C)} habitantes y crece un ${p} %. ¿Cuántos habitantes tiene ahora?`,a:C*(100+p)/100,dec:1,hh:'Habitantes finales = habitantes iniciales · (1 + p/100).'}},
+()=>{const[a,b]=P([[20,10],[10,10],[30,20],[25,20],[50,10]]),m=R(1,4);return{t:`Un artículo de ${100*m} € tiene una rebaja del ${a} % y después un descuento adicional del ${b} % sobre el precio rebajado. ¿Cuánto cuesta finalmente (en euros)?`,a:m*(100-a)*(100-b)/100,dec:1,hh:'Multiplica el precio por los índices (1 − a/100) y (1 − b/100). No se suman los porcentajes.'}},
+()=>{const p=R(2,90);return{t:`Una cantidad se multiplica por ${fx(1+p/100,2)}. ¿Qué porcentaje de aumento representa? (escribe solo el número)`,a:p,hh:'Resta 1 al índice de variación y multiplica por 100.'}},
+()=>{const p=P([4,10,21]),n=R(2,20),B0=50*n;return{t:`Un producto cuesta ${B0} € sin IVA y ${eu(B0*(100+p))} € con IVA. ¿Qué porcentaje de IVA se ha aplicado? (escribe solo el número)`,a:p,hh:'Divide el precio con IVA entre el precio sin IVA para obtener el índice y réstale 1.'}}
+]},
+{n:'Problemas de la vida cotidiana',e:'🛒',tip:'Lee el enunciado, identifica las magnitudes y decide qué tipo de relación hay: razón, proporcionalidad directa, inversa o porcentaje. Resuelve con regla de tres o con índices de variación. Escribe las unidades y comprueba que la solución es lógica: si aumenta una magnitud, ¿tiene sentido que la otra aumente o disminuya? Los problemas con IVA, descuentos, intereses o escalas son aplicaciones frecuentes.',T:[
+()=>{const O=20*R(3,12),p=5*R(2,10);return{t:`Un abrigo cuesta ${O} € y tiene un descuento del ${p} %. ¿Cuánto pagas por él (en euros)?`,a:O*(100-p)/100,dec:1,hh:'Calcula el precio final con el índice (1 − p/100).'}},
+()=>{const B0=50*R(2,12);return{t:`Una factura es de ${B0} € más un 21 % de IVA. ¿Cuál es el importe total a pagar (en euros)?`,a:B0*121/100,dec:1,hh:'Importe total = base · 1,21.'}},
+()=>{const C=20*R(2,10);return{t:`Una cuenta en un restaurante es de ${C} € y se deja un 5 % de propina. ¿Cuánto se paga en total (en euros)?`,a:C*105/100,dec:1,hh:'Total = cuenta · 1,05.'}},
+()=>{const g=5*R(10,40),n1=R(2,6),n2=n1+R(2,6);return{t:`Una receta para ${n1} personas lleva ${g*n1} g de arroz. ¿Cuántos gramos hacen falta para ${n2} personas?`,a:g*n2,hh:'Es una proporcionalidad directa: calcula el arroz de una persona.'}},
+()=>{const v1=P(VS);let v2;do v2=P(VS);while(v2==v1);const D=360*R(1,3);return{t:`Un viaje de ${D} km se hace en ${D/v1} horas a ${v1} km/h. Si se hace a ${v2} km/h, ¿cuántas horas dura?`,a:D/v2,dec:1,hh:'Distancia = velocidad · tiempo. Divide la distancia entre la nueva velocidad.'}},
+()=>{const s=P([100,200,500]),cm=R(2,12);return{t:`En un plano a escala 1 : ${s}, un muro mide ${cm} cm. ¿Cuántos metros mide en la realidad?`,a:cm*s/100,dec:1,hh:'Multiplica los cm del plano por la escala y pasa de cm a m dividiendo entre 100.'}},
+()=>{const S=20*R(6,20),p=5*R(2,6);return{t:`Una persona ahorra el ${p} % de su paga mensual de ${S} €. ¿Cuántos euros ahorra al mes?`,a:S*p/100,dec:1,hh:'Calcula el p % de la paga.'}},
+()=>{const T=P([20,25,40,50]),n=R(2,T-1);return{t:`En un examen de ${T} preguntas se aciertan ${n}. ¿Qué porcentaje de aciertos se ha tenido? (escribe solo el número)`,a:n*100/T,dec:1,hh:'Porcentaje = aciertos / preguntas · 100.'}},
+()=>{const L=R(45,85),D=R(5,40)*10;return{t:`Un coche gasta ${fx(L/10,1)} litros cada 100 km. ¿Cuántos litros gasta en ${D} km?`,a:L*D/1000,dec:1,hh:'Es una proporcionalidad directa: litros por kilómetro por los kilómetros.'}},
+()=>{const C=100*R(5,40),r=R(2,5),t=R(2,4);return{t:`Se depositan ${f(C)} € a un interés simple del ${r} % anual durante ${t} años. ¿Cuántos euros de intereses se generan?`,a:C*r*t/100,dec:1,hh:'Interés = capital · porcentaje · años / 100.'}},
+()=>{const p=P([10,20,25,30,40,50]),m=R(2,20),O=20*m;return{t:`Se pagan ${O*(100-p)/100} € por una mochila con un ${p} % de descuento. ¿Cuál era su precio sin descuento (en euros)?`,a:O,hh:'Divide el precio pagado entre el índice (1 − p/100).'}},
+()=>{const{a,b,T}=iv();return{t:`${a} máquinas iguales hacen un pedido en ${T/a} horas. ¿Cuántas horas tardarán ${b} máquinas?`,a:T/b,hh:'A más máquinas, menos horas: el producto es constante.'}},
+()=>{const p=5*R(1,8),O=20*R(10,60);return{t:`Una población pasa de ${f(O)} a ${f(O-O*p/100)} habitantes. ¿Qué porcentaje ha disminuido? (escribe solo el número)`,a:p,hh:'Porcentaje de disminución = (variación / valor inicial) · 100.'}},
+()=>{const m=R(2,8);return{t:`Un zumo se prepara con fruta y agua en razón 2 : 3. Si se usan ${2*m} litros de fruta, ¿cuántos litros de agua se necesitan?`,a:3*m,hh:'Por cada 2 partes de fruta hay 3 de agua.'}},
+()=>{const a=R(2,4),b=a+R(1,3),c=b+R(1,3),m=R(10,60);return{t:`Tres amigos juegan a la lotería con ${a} €, ${b} € y ${c} €. Ganan ${(a+b+c)*m} € y se reparten el premio en proporción a lo que pusieron. ¿Cuánto recibe el que puso ${c} €?`,a:c*m,hh:'Calcula el valor de cada euro apostado dividiendo el premio entre lo apostado en total.'}}
+]}
+];
+
+const mkO=q=>{const a=q.a,cor=ans(q);let c;
+if(q.dec){const k=q.k!=null?q.k:((dc(a).split(',')[1]||'').length),u=Math.pow(10,-k);c=[a+u,a-u,a+10*u,a-10*u,a*10,a/10,a+2*u,a-2*u,a+100*u].filter(v=>v>=0).map(v=>q.k!=null?fx(+v.toFixed(6),k):dc(+v.toFixed(6)))}
+else{c=[a+1,a-1,a+2,a-2,a+3,a-3,...(a>=10?[a+10,a-10]:[])].filter(v=>v>0&&v!=a).map(z)}
+const u=[...new Set(c)].filter(v=>v!==cor);return sh([cor,...sh(u).slice(0,3)])};
+const O=(q,i)=>`<div class="opts" role="radiogroup" aria-label="Opciones ${i+1}">`+q.o.map(v=>`<label><input type="radio" name="o${i}" value="${v}" ${q.pts!==null||q.bad.includes(v)?'disabled':''}${q.pts!==null&&q.pts>0&&v==ans(q)?' checked':''}>${v}</label>`).join('')+'</div>';
+const NQ=15;let St,cur=0,mode=null,lc=0;
+function gen0(sd){seed=sd;rnd=mul(sd);St=B.map(b=>sh(b.T).slice(0,NQ).map(fn=>fn()).map((q,i)=>{q.tries=0;q.pts=null;q.msg='';q.bad=[];if(q.o){q.ca=''+q.o[0];q.o=sh(q.o)}else if([1,3,6,8,11,13].includes(i))q.o=mkO(q);q.cat=q.ca!=null;return q}));
+}
+function gen(sd){gen0(sd);St.forEach(b=>b.forEach(q=>{q.h=q.hh||hintFor(q.t);q.hu=0}))}
+function start(){AV=newAv();gen((MR()*4294967296)>>>0);cur=0;mode=null;draw();say(PRES,'cheer')}
+function draw(){theme(cur);if(cur<B.length)lastCur=cur;
+document.getElementById('tabs').innerHTML=B.map((b,i)=>`<button style="--hi:${TH[i].h}" class="tab${St[i].every(q=>q.pts!==null)?' done':''}" role="tab" aria-selected="${cur==i}" onclick="cur=${i};draw()">${b.e} ${b.n}</button>`).join('')+`<button style="--hi:${TH[7].h}" class="tab" role="tab" aria-selected="${cur==B.length}" onclick="cur=B.length;draw()">🏆 Mi nota</button>`;
+const v=document.getElementById('view');
+if(cur==B.length)return report(v);
+const b=B[cur];
+v.innerHTML=`<div class="ban"><span>${b.e}</span><div><small>Bloque ${cur+1} de ${B.length}</small>${b.n}</div></div><details open><summary>💡 Recuerda</summary><p>${b.tip}</p></details>`+St[cur].map((q,i)=>`<div class="card"><div class="q"><div class="t"><b>${i+1}.</b> ${q.t}</div>${q.g?`<div class="gr">${q.g}</div>`:''}
+${q.o?O(q,i):`<input id="i${i}" inputmode="text" autocomplete="off" aria-label="Respuesta ${i+1}" ${q.pts!==null?'disabled':''} onkeydown="if(event.key=='Enter')chk(${i})">`}<button class="go" onclick="chk(${i})" ${q.pts!==null?'disabled':''}>Comprobar</button><span class="msg ${q.pts===null?'wrong':'good'}">${q.msg}</span>${hb(q,i)}</div></div>`).join('')+
+`<div class="nav"><button class="go" ${cur==0?'disabled':''} onclick="cur--;draw()">Anterior</button><button class="go" onclick="cur++;draw()">${cur==B.length-1?'Ver mi nota':'Siguiente'}</button></div>`}
+const pa=r=>{r=String(r).replace(/[−–]/g,'-').replace(/\s+/g,'').replace(',','.');if(/^-?\d+\/-?\d+$/.test(r)){const[n,d]=r.split('/').map(Number);return d?n/d:NaN}return/^-?\d*\.?\d+$/.test(r)?+r:NaN};
+function chk(i){const q=St[cur][i];if(q.pts!==null)return;const raw=q.o?((document.querySelector('input[name=o'+i+']:checked')||{}).value||''):document.getElementById('i'+i).value.trim();
+if(raw==='')return;let ok;if(q.ca!=null)ok=raw===q.ca;else{const v=pa(raw);if(isNaN(v)){q.msg='Escribe un número, por ejemplo 2,35 (sin puntos de millar).';draw();return}ok=Math.abs(v-q.a)<1e-9}q.tries++;q.ans=raw;if(q.o&&!ok)q.bad.push(raw);
+if(ok){q.pts=pen(q.tries==1?1:.5,q);q.msg=okm(q)}
+else if(q.tries==1)q.msg='Casi. Repasa el recuadro "Recuerda" e inténtalo otra vez.';
+else{q.pts=0;q.msg='La solución era '+ans(q)+'. ¡Fíjate cómo se hace!'}
+draw();if(q.pts===null){const e=document.getElementById('i'+i);e&&e.focus()}else for(let k=i+1;k<NQ;k++){const e=document.getElementById('i'+k);if(e&&!e.disabled){e.focus();break}}}
+const C=[
+{s:'A. Sentido numérico: razón y proporción; magnitudes comparables, términos de una proporción y escalas',c:['ACT.3.6.4','ACT.3.2.1','ACT.3.9.1']},
+{s:'A. Sentido numérico: relaciones de proporcionalidad directa; regla de tres, constante y repartos proporcionales',c:['ACT.3.6.4','ACT.3.2.1','ACT.3.2.2']},
+{s:'A. Sentido numérico: relaciones de proporcionalidad inversa; producto constante y regla de tres inversa',c:['ACT.3.6.4','ACT.3.2.1','ACT.3.2.2']},
+{s:'A. Sentido numérico: porcentajes, concepto y cálculo; parte, total y porcentaje',c:['ACT.3.6.4','ACT.3.2.1','ACT.3.8.1']},
+{s:'A. Sentido numérico: aumentos y disminuciones porcentuales; índices de variación e IVA',c:['ACT.3.6.4','ACT.3.8.1','ACT.3.1.2']},
+{s:'A. Sentido numérico: resolución de problemas cotidianos con proporcionalidad y porcentajes',c:['ACT.3.6.1','ACT.3.6.4','ACT.3.1.2','ACT.3.8.1']}];
+const CR={'ACT.3.1.2':'Comprobar la validez de las soluciones a un problema desde un punto de vista lógico-matemático y elaborar las respuestas evaluando su alcance, repercusión y coherencia en su contexto.','ACT.3.2.1':'Reconocer y usar las relaciones entre los conocimientos y experiencias matemáticas formando un todo coherente.','ACT.3.2.2':'Realizar conexiones entre diferentes procesos matemáticos aplicando conocimientos y experiencias.','ACT.3.6.1':'Interpretar y comprender problemas matemáticos de la vida cotidiana y fenómenos fisicoquímicos, organizando los datos dados, estableciendo relaciones entre ellos, comprendiendo las preguntas formuladas y explicarlos en términos básicos de los principios, teorías y leyes científicas.','ACT.3.6.4':'Resolver problemas matemáticos y fisicoquímicos movilizando los conocimientos necesarios, aplicando las teorías y leyes científicas, razonando los procedimientos, expresando adecuadamente los resultados y aceptando el error como parte del proceso.','ACT.3.8.1':'Analizar problemas cotidianos o dar explicación a procesos naturales, utilizando conocimientos, organizando datos e información aportados, a través del razonamiento lógico, el pensamiento computacional o recursos digitales.','ACT.3.9.1':'Analizar conceptos y procesos relacionados con los saberes de Biología y Geología, Física y Química y Matemáticas interpretando información en diferentes formatos (modelos, gráficos, tablas, diagramas, fórmulas, esquemas, símbolos, páginas web, etc.), manteniendo una actitud crítica, obteniendo conclusiones fundamentadas y usando adecuadamente los datos para la resolución de un problema.'};
+const cual=n=>n<5?'Insuficiente':n<6?'Suficiente':n<7?'Bien':n<9?'Notable':'Sobresaliente';
+const bp=i=>St[i].reduce((s,q)=>s+(q.pts||0),0),fn=x=>x.toFixed(1).replace('.',','),nota=()=>St.flat().reduce((s,q)=>s+(q.pts||0),0)/(B.length*NQ)*10;
+const crit=()=>Object.keys(CR).filter(k=>C.some(c=>c.c.includes(k))).map(k=>{const bs=C.map((c,i)=>c.c.includes(k)?i:-1).filter(i=>i>=0);return{k,t:CR[k],p:Math.round(bs.reduce((s,i)=>s+bp(i),0)/(NQ*bs.length)*100)}});
+const pl=s=>String(s).replace(/<sup>(.*?)<\/sup>/g,'^$1').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/√/g,'raiz de ').replace(/−/g,'-').replace(/€/g,' euros').replace(/→/g,'->').replace(/[^\x00-\xFF]/g,'');
+const det=()=>{const sol=q=>typeof ans=='function'?ans(q):q.a,nm=document.getElementById('nm').value.trim()||'Sin nombre',cs=document.getElementById('cs').value.trim()||'sin indicar';
+return`<div class="card" id="det"><h2>📋 Detalle de los ejercicios</h2><p class="sub">Alumno/a: ${nm} · Curso: ${cs} · Fecha: ${new Date().toLocaleDateString('es-ES')} · Pistas usadas: ${St.flat().filter(q=>q.hu).length}</p>`+B.map((b,i)=>`<p class="bh" style="background:${TH[i].h}"><b>${b.e} ${b.n}</b> (${fn(bp(i))} / ${NQ})</p>`+St[i].map((q,j)=>`<div class="crit"><b>${mk(q)} ${j+1}.</b> ${q.t}${q.alt?` <i>[${q.alt}]</i>`:''}<small>Respuesta: ${q.ans==null?'sin responder':q.ans}${mode=='con'?' · Solución: '+sol(q):''} · Puntos: ${q.pts==null?'-':String(q.pts).replace('.',',')}${q.hu?' · Pista usada (−0,25)':''}</small></div>`).join('')).join('')+`</div>`};
+function gate(v){v.innerHTML=`<div class="card"><h2>Antes de ver tu nota</h2><p>Elige qué informe quieres generar:</p>
+<div class="opts" role="radiogroup" aria-label="Tipo de informe" style="flex-direction:column;align-items:stretch"><label><input type="radio" name="md" value="sin"> Informe con resultados, sin soluciones</label>
+<label><input type="radio" name="md" value="con"> Informe con resultados y con soluciones (hace falta el código)</label></div>
+<p><label for="cd">Código (solo para el informe con soluciones):</label> <input id="cd" type="password" autocomplete="off" size="14"></p>
+<p><button class="go" onclick="setMode()">Ver mi nota y generar el informe</button></p>${St.flat().some(q=>q.pts===null)?'<p>Aún tienes ejercicios sin responder.</p><p><button class="go" style="background:var(--hi);color:#2a1550" onclick="resume()">▶ Seguir por donde iba</button></p>':''}<p class="msg wrong" id="gm" role="status"></p></div>`}
+function setMode(){const m=(document.querySelector('input[name=md]:checked')||{}).value,g=document.getElementById('gm');
+if(!m){g.textContent='Elige una de las dos opciones.';return}
+if(m=='con'&&document.getElementById('cd').value.trim().toLowerCase()!='revelar'){g.textContent='Código incorrecto.';return}
+mode=m;draw()}
+function report(v){if(!mode)return gate(v);
+const n=nota(),fl=St.flat(),pend=fl.filter(q=>q.pts===null).length,nm=document.getElementById('nm').value.trim()||'Sin nombre',cs=document.getElementById('cs').value.trim(),
+A=fl.filter(q=>q.pts>0&&q.tries==1).length,Bc=fl.filter(q=>q.pts>0&&q.tries>1).length,Z=fl.filter(q=>q.pts===0).length,H=fl.filter(q=>q.hu).length,sr=Math.round(n/2),mood=n>=9?'star':n>=7?'cheer':n>=5?'happy':'hi';
+const chip=(l,x,c)=>`<div class="chip" style="background:${c}"><b>${x}</b>${l}</div>`;
+v.innerHTML=`<div class="card"><div class="rhero"><div class="rav">${avSvg(mood)}</div><div class="rtx"><div class="rk">Informe de evaluación${mode=='con'?' · con soluciones':''}</div><div class="rn">${nm}</div><div class="rc">${cs?cs+' · ':''}${new Date().toLocaleDateString('es-ES')}</div><div class="rs" aria-label="${sr} estrellas de 5">${'⭐'.repeat(sr)}${'☆'.repeat(5-sr)}</div></div>
+<div class="rg"><div class="big">${fn(n)}</div><div>/ 10</div><b>${cual(n)}</b></div></div>
+<div class="hintc rmsg"><div class="hav">${avSvg('wink')}</div><div class="bub"><b>Chip dice:</b> ${amsg(n)}${pend?`<br>Te quedan ${pend} ejercicios sin responder.`:''}</div></div>
+<div class="chips">${chip('A la 1.ª',A,'#6fd68a')}${chip('A la 2.ª',Bc,'#5bb8ff')}${chip('Fallos',Z,'#ff8f7a')}${chip('Sin responder',pend,'#e3e3e3')}${chip('Pistas',H,'#ffc93c')}</div>
+<h2>🎨 Saberes básicos</h2><div class="bgrid">`+B.map((b,i)=>`<div class="bc" style="--c:${TH[i].h}"><div class="row"><span>${b.e} <b>${b.n}</b></span><span class="pill">${fn(bp(i))} / ${NQ}</span></div><div class="bar"><i style="width:${bp(i)/NQ*100}%;background:${TH[i].h}"></i></div><small>${C[i].s}</small></div>`).join('')+`</div>
+<h2>🎯 Criterios de evaluación</h2>`+crit().map((c,j)=>`<div class="crit"><div class="row" style="border:0;padding:0"><span><b>${c.k}</b></span><b>${c.p} %</b></div><small>${c.t}</small><div class="bar" style="height:12px"><i style="width:${c.p}%;background:${TH[j%7].h}"></i></div></div>`).join('')+
+`<p>${pend?'<button class="go" style="background:var(--hi);color:#2a1550" onclick="resume()">▶ Seguir por donde iba</button> ':''}<button class="go" onclick="makePdf()">Descargar informe en PDF</button> <button class="go" onclick="prn()">Imprimir / guardar como PDF</button> <button class="go" onclick="mode=null;draw()">Cambiar tipo de informe</button> <button class="go" style="background:var(--hi);color:#2a1550" onclick="start()">Empezar de nuevo</button></p><p class="msg" id="pm" role="status"></p></div>`+'<div class="pr">'+det()+'</div>'}
+function buildPdf(){
+const nm=document.getElementById('nm').value.trim()||'Sin nombre',cs=document.getElementById('cs').value.trim()||'sin indicar',n=nota(),d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),fl=St.flat();
+const KK=[42,21,80],GY=[90,90,90],A=fl.filter(q=>q.pts>0&&q.tries==1).length,Bc=fl.filter(q=>q.pts>0&&q.tries>1).length,Z=fl.filter(q=>q.pts===0).length,Pn=fl.filter(q=>q.pts===null).length,H=fl.filter(q=>q.hu).length,sr=Math.round(n/2),mood=n>=9?'star':n>=7?'cheer':n>=5?'happy':'hi';
+let y=16;try{d.setLineCap('round');d.setLineJoin('round')}catch(e){}
+const GR=['#b794f6','#ff7aa8','#ffb86b','#4cc3e8'],lerp=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),gc=t=>{const q=Math.min(2.999,t*3),i=Math.floor(q);return lerp(rgb(GR[i]),rgb(GR[i+1]),q-i)};
+const band=(y0,h)=>{const N=70,w=210/N;for(let i=0;i<N;i++){d.setFillColor(...gc(i/(N-1)));d.rect(i*w,y0,w+.3,h,'F')}};
+const ck=h=>{if(y+h>282){d.addPage();y=16}};
+const T=(t,o={})=>{d.setFont('helvetica',o.b?'bold':'normal');d.setFontSize(o.s||10);d.setTextColor(...(o.c||[30,30,30]));d.splitTextToSize(pl(t),o.w||180).forEach(l=>{if(y>280){d.addPage();y=16}d.text(l,o.x||15,y);y+=(o.s||10)*.45});y+=o.g==null?1.5:o.g};
+const H2=(t,col)=>{ck(16);d.setFillColor(...rgb(col));d.setDrawColor(...KK);d.setLineWidth(.4);d.roundedRect(15,y-5,180,9,2.5,2.5,'FD');d.setTextColor(...KK);d.setFont('helvetica','bold');d.setFontSize(12);d.text(pl(t),19,y+1);y+=11};
+// cabecera
+band(0,54);pdfAv(d,12,7,36,mood);
+y=17;T('Informe de evaluación'+(mode=='con'?' (con soluciones)':''),{b:1,s:16,x:54,w:108,c:KK,g:1});T(nm,{b:1,s:13,x:54,w:108,c:KK,g:1});T('Curso: '+cs+'  ·  Fecha: '+new Date().toLocaleDateString('es-ES'),{s:9.5,x:54,w:108,c:KK,g:1});T('Proporcionalidad y porcentajes · Ámbito científico-técnico · 3.º ESO',{s:9,x:54,w:108,c:KK});
+d.setFillColor(255,255,255);d.setDrawColor(...KK);d.setLineWidth(1.2);d.circle(182,27,18,'FD');d.setTextColor(...KK);d.setFont('helvetica','bold');d.setFontSize(26);d.text(fn(n),182,29,{align:'center'});d.setFontSize(10);d.text('/ 10',182,35,{align:'center'});d.setFontSize(8);d.text(pl(cual(n)),182,40,{align:'center'});
+// estrellas y nota
+y=64;for(let i=0;i<5;i++){const cx=21+i*10;d.setFillColor(...rgb(i<sr?'#ffc93c':'#e3e3e3'));d.setDrawColor(...KK);d.setLineWidth(.4);poly(d,stp(0,0).map(q=>[cx+q[0]*.8,y+q[1]*.8]),'FD',true)}
+d.setTextColor(...KK);d.setFont('helvetica','bold');d.setFontSize(15);d.text(pl(cual(n)),76,y+2);
+// globo de Chip
+y=74;d.setFillColor(246,239,255);d.setDrawColor(...KK);d.setLineWidth(.6);d.roundedRect(15,y,180,25,4,4,'FD');pdfAv(d,18,y+2,17,'wink');y+=8;T('Chip dice: '+amsg(n)+(Pn?' Te quedan '+Pn+' ejercicios sin responder.':''),{s:10.5,x:39,w:152,c:KK});
+y=104;
+// estadísticas
+[['A la 1.ª',A,'#6fd68a'],['A la 2.ª',Bc,'#5bb8ff'],['Fallos',Z,'#ff8f7a'],['Sin responder',Pn,'#e3e3e3'],['Pistas',H,'#ffc93c']].forEach((c,i)=>{const x=15+i*37;d.setFillColor(...rgb(c[2]));d.setDrawColor(...KK);d.setLineWidth(.5);d.roundedRect(x,y,34,19,3,3,'FD');d.setTextColor(...KK);d.setFont('helvetica','bold');d.setFontSize(15);d.text(String(c[1]),x+17,y+9,{align:'center'});d.setFontSize(8);d.text(pl(c[0]),x+17,y+15,{align:'center'})});
+y+=26;T('Calificación = puntos obtenidos ('+B.length*NQ+' máx.) / '+B.length*NQ+' x 10. Acierto a la primera: 1 punto; a la segunda: 0,5; fallo: 0. Usar una pista resta 0,25 puntos en ese ejercicio.',{s:8,c:GY,g:5});
+// saberes
+H2('Saberes básicos trabajados','#ffc93c');
+B.forEach((b,i)=>{ck(24);const col=TH[i].h;d.setFillColor(...rgb(col));d.setDrawColor(...KK);d.setLineWidth(.5);d.circle(19,y-1,3.4,'FD');d.setTextColor(...KK);d.setFont('helvetica','bold');d.setFontSize(8);d.text(String(i+1),19,y+.3,{align:'center'});d.setFontSize(10.5);d.text(pl(b.n),26,y);d.text(fn(bp(i))+' / '+NQ,195,y,{align:'right'});y+=3.5;
+d.setFillColor(236,236,236);d.roundedRect(26,y,169,3.4,1.7,1.7,'F');const w=169*bp(i)/NQ;if(w>1){d.setFillColor(...rgb(col));d.roundedRect(26,y,w,3.4,1.7,1.7,'F')}y+=7;T(C[i].s+'. Criterios: '+C[i].c.join(', '),{s:8,x:26,w:169,c:GY,g:3})});
+// criterios
+y+=2;H2('Criterios de evaluación (grado de logro)','#5bb8ff');
+crit().forEach((c,j)=>{ck(20);T(c.k+' ('+c.p+' %)',{b:1,c:KK,g:.5});T(c.t,{s:8.5,w:180,c:GY,g:1});d.setFillColor(236,236,236);d.roundedRect(15,y,180,3.4,1.7,1.7,'F');const w=180*c.p/100;if(w>1){d.setFillColor(...rgb(TH[j%7].h));d.roundedRect(15,y,w,3.4,1.7,1.7,'F')}y+=8});
+// detalle
+y+=2;H2('Detalle de los ejercicios','#ff7eb6');
+B.forEach((b,i)=>{ck(30);d.setFillColor(...rgb(TH[i].h));d.roundedRect(15,y-4.2,180,7,2,2,'F');d.setTextColor(...KK);d.setFont('helvetica','bold');d.setFontSize(10);d.text(pl(b.n)+'  ('+fn(bp(i))+' / '+NQ+')',18,y+.4);y+=7;
+St[i].forEach((q,j)=>{ck(16);d.setFillColor(...rgb(q.pts==null?'#bdbdbd':q.pts>0?'#2eb872':'#e5533d'));d.circle(18,y-1.2,1.8,'F');
+T((j+1)+'. '+q.t+(q.alt?' ['+q.alt+']':''),{x:22,w:172,g:.5});T('Respuesta: '+(q.ans==null?'sin responder':q.ans)+(mode=='con'?'   Solución: '+ans(q):'')+'   Puntos: '+(q.pts==null?'-':String(q.pts).replace('.',','))+(q.hu?'   Pista usada (-0,25)':''),{s:9,x:26,w:168,c:GY,g:2.5})});y+=2});
+y+=3;T('Criterios de evaluación del Ámbito científico-técnico (Diversificación 3.º ESO) según la Programación didáctica del Departamento de Matemáticas (IES Ntra. Sra. de la Cabeza, curso 2026-27).',{s:8,c:GY});
+// pie y franjas en todas las páginas
+const pn=d.getNumberOfPages();for(let i=1;i<=pn;i++){d.setPage(i);if(i>1)band(0,4);band(292,5);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(...GY);d.text(pl('Chip · Proporcionalidad y porcentajes · 3.º ESO · '+nm),15,289);d.text('Pág. '+i+' / '+pn,195,289,{align:'right'})}
+return d}
+const fname=()=>'informe-3eso-proporcionalidad-porcentajes-'+(document.getElementById('nm').value.trim()||'Sin nombre').replace(/[^\wáéíóúñÁÉÍÓÚÑ ]/g,'').trim().replace(/\s+/g,'-')+'.pdf';
+const prn=()=>{try{window.print()}catch(e){document.getElementById('pm').textContent='No se puede imprimir desde esta vista. Usa la opción de imprimir de tu navegador.'}};
+async function makePdf(){const pm=document.getElementById('pm');pm.textContent='Preparando el informe...';let d;
+try{d=buildPdf()}catch(e){pm.textContent='No se ha podido crear el PDF en esta vista. Usa "Imprimir / guardar como PDF" o consulta el detalle de abajo.';return}
+const fn2=fname();
+try{const D=window.claude&&claude.use?await claude.use('downloads'):null;if(D){await D.save({filename:fn2,data:d.output('arraybuffer')});pm.textContent='Informe listo.';return}}catch(e){if(e&&e.code=='declined'){pm.textContent='Descarga cancelada.';return}}
+try{const u=URL.createObjectURL(d.output('blob')),a=document.createElement('a');a.href=u;a.download=fn2;document.body.appendChild(a);a.click();a.remove();pm.innerHTML='Si el PDF no se ha descargado, <a href="'+u+'" target="_blank" rel="noopener">ábrelo aquí</a> o usa "Imprimir / guardar como PDF".'}catch(e){pm.textContent='Usa "Imprimir / guardar como PDF" para guardar el informe.'}}
+const f2=x=>String(x).replace('.',','),pen=(x,q)=>Math.max(0,x-(q.hu?.25:0)),okm=q=>(q.tries==1?'¡Correcto! ':'¡Bien, a la segunda! ')+'+'+f2(q.pts)+(q.hu?' (pista: −0,25)':'');let hl=null;
+const K='#2a1550',rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const qp=(a,b,c,d,e,f,n)=>{n=n||8;return Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t;return[u*u*a+2*u*t*c+t*t*e,u*u*b+2*u*t*d+t*t*f]})};
+const stp=(x,y)=>Array.from({length:10},(_,i)=>{const t=-Math.PI/2+i*Math.PI/5,r=i%2?2.4:5.6;return[x+r*Math.cos(t),y+r*Math.sin(t)]});
+const pk=a=>a[Math.floor(MR()*a.length)];
+const newAv=()=>({c:pk(['#ffc93c','#ff8f7a','#6fd68a','#5bb8ff','#c58bff','#ff7eb6','#4fd1d1','#ffa94d']),s:pk([0,1,2]),a:pk([0,1,2,3]),x:pk([0,1,2,3]),k:pk(['#ff9aa2','#ff6f91','#ffb3c1'])});
+let AV=newAv();
+const avPrims=(m,o)=>{o=o||AV;const L=[],rx=[16,8,21][o.s];
+const ln=(x1,y1,x2,y2,sw,st)=>L.push({t:'line',x1,y1,x2,y2,sw,st});
+if(o.a==0){ln(29,4,29,12,2.5,K);L.push({t:'circ',x:29,y:4,r:3,f:K,st:K,sw:2})}
+else if(o.a==1){ln(20,5,21,12,2.5,K);ln(38,5,37,12,2.5,K);L.push({t:'circ',x:20,y:5,r:3,f:'#ff5d8f',st:K,sw:1.5},{t:'circ',x:38,y:5,r:3,f:'#ff5d8f',st:K,sw:1.5})}
+else if(o.a==2)L.push({t:'poly',p:stp(29,7),f:'#ffe066',st:K,sw:1.5});
+else L.push({t:'poly',p:[[20,13],[22,4],[26,10],[29,3],[32,10],[36,4],[38,13]],f:'#ffe066',st:K,sw:1.5});
+L.push({t:'rect',x:6,y:12,w:46,h:42,r:rx,f:o.c,st:K,sw:2.5});
+if(o.x==3)L.push({t:'path',p:qp(6,30,6,8,29,8).concat(qp(29,8,52,8,52,30)),st:K,sw:3},{t:'rect',x:2,y:26,w:7,h:14,r:3,f:'#ff5d8f',st:K,sw:2},{t:'rect',x:49,y:26,w:7,h:14,r:3,f:'#ff5d8f',st:K,sw:2});
+L.push({t:'circ',x:13,y:34,r:3,f:o.k,sw:0},{t:'circ',x:45,y:34,r:3,f:o.k,sw:0});
+const dot=x=>L.push({t:'circ',x,y:24,r:3.5,f:K}),arc=x=>L.push({t:'path',p:qp(x-4,26,x,19,x+4,26),st:K,sw:2.5}),star=x=>L.push({t:'poly',p:stp(x,24),f:K});
+if(m=='cheer'||m=='happy'){arc(21);arc(37)}else if(m=='wink'){dot(21);arc(37)}else if(m=='star'){star(21);star(37)}else{dot(21);dot(37)}
+if(m=='cheer'||m=='star')L.push({t:'poly',p:qp(19,36,29,48,39,36),f:K,st:K,sw:2});else L.push({t:'path',p:qp(20,36,29,45,38,36),st:K,sw:2.5});
+if(o.x==1){L.push({t:'circ',x:21,y:24,r:7,st:K,sw:2},{t:'circ',x:37,y:24,r:7,st:K,sw:2});ln(28,24,30,24,2,K)}
+if(o.x==2)L.push({t:'poly',p:[[47,13],[56,7],[56,19]],f:'#ff5d8f',st:K,sw:1.5},{t:'poly',p:[[47,13],[39,7],[39,19]],f:'#ff5d8f',st:K,sw:1.5},{t:'circ',x:47,y:13,r:2.5,f:'#ff5d8f',st:K,sw:1.5});
+return L};
+const avSvg=m=>{const pts=p=>p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ');
+return`<svg viewBox="0 0 58 64" width="56" height="62" role="img" aria-label="Chip, tu ayudante">`+avPrims(m).map(p=>{const a=`fill="${p.f||'none'}" stroke="${p.st||'none'}" stroke-width="${p.sw||0}" stroke-linecap="round" stroke-linejoin="round"`;
+return p.t=='rect'?`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${p.r}" ${a}/>`:p.t=='circ'?`<circle cx="${p.x}" cy="${p.y}" r="${p.r}" ${a}/>`:p.t=='line'?`<line x1="${p.x1}" y1="${p.y1}" x2="${p.x2}" y2="${p.y2}" ${a}/>`:p.t=='poly'?`<polygon points="${pts(p.p)}" ${a}/>`:`<polyline points="${pts(p.p)}" ${a}/>`}).join('')+'</svg>'};
+const poly=(d,pts,sty,closed)=>{const dl=[];for(let i=1;i<pts.length;i++)dl.push([pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]]);d.lines(dl,pts[0][0],pts[0][1],[1,1],sty,closed)};
+const pdfAv=(d,X,Y,S,m)=>{const k=S/58;avPrims(m).forEach(p=>{const fl=p.f&&p.f!='none',sk=p.st&&p.st!='none'&&p.sw,sty=fl&&sk?'FD':fl?'F':'S';if(!fl&&!sk)return;if(fl)d.setFillColor(...rgb(p.f));if(sk){d.setDrawColor(...rgb(p.st));d.setLineWidth(p.sw*k)}
+if(p.t=='rect')d.roundedRect(X+p.x*k,Y+p.y*k,p.w*k,p.h*k,p.r*k,p.r*k,sty);else if(p.t=='circ')d.circle(X+p.x*k,Y+p.y*k,p.r*k,sty);else if(p.t=='line')d.line(X+p.x1*k,Y+p.y1*k,X+p.x2*k,Y+p.y2*k);else poly(d,p.p.map(q=>[X+q[0]*k,Y+q[1]*k]),p.t=='poly'?sty:'S',p.t=='poly')})};
+const TH=[
+{b:'#f6efff',h:'#b794f6',l:'#dccdf5',o:'#1f9e89',db:'#17102e',dl:'#3d3178'},
+{b:'#ffeaf2',h:'#ff7aa8',l:'#f3c4d6',o:'#1f9e89',db:'#2d1226',dl:'#6a3556'},
+{b:'#e6f7ff',h:'#4cc3e8',l:'#b8dcea',o:'#1b8f7a',db:'#0f2433',dl:'#2c5470'},
+{b:'#ecf9e3',h:'#8bd45f',l:'#c4e2b2',o:'#2a8f4a',db:'#13261a',dl:'#34603f'},
+{b:'#fff1de',h:'#ffa24d',l:'#efd1a8',o:'#2e9e6b',db:'#2e2012',dl:'#665030'},
+{b:'#e6fbf4',h:'#3ed3a6',l:'#b3e4d3',o:'#1a8a7a',db:'#0f2a24',dl:'#2a5a50'},
+{b:'#f1e8ff',h:'#9b7bf0',l:'#d4c6f0',o:'#1f9e89',db:'#1c1236',dl:'#463a7e'},
+{b:'#fde6f2',h:'#ff7eb6',l:'#f1c1da',o:'#1f9e89',db:'#2f1a2b',dl:'#6a3a5a'}];
+function theme(i){const t=TH[Math.min(i,TH.length-1)];let e=document.getElementById('th');if(!e){e=document.createElement('style');e.id='th';document.head.appendChild(e)}
+const dk=`--bg:${t.db};--hi:${t.h};--line:${t.dl};--ok:#46d1bb`;
+e.textContent=`:root{--bg:${t.b};--hi:${t.h};--line:${t.l};--ok:${t.o}}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){${dk}}}:root[data-theme="dark"]{${dk}}`}
+const mk=q=>q.pts==null?'⬜':q.pts>0?'✅':'❌';
+const amsg=n=>n>=9?'¡Increíble! Dominas la proporcionalidad y los porcentajes. ¡Eres una estrella!':n>=7?'¡Muy bien! Estás muy cerca de la cima. Repasa los fallos y llegarás arriba del todo.':n>=5?'¡Aprobado! Buen trabajo. Mira el detalle de los ejercicios y repasa lo que se te resistió.':'No te desanimes. Repasa los recuadros «Recuerda», usa las pistas y vuelve a intentarlo. ¡Tú puedes!';
+const say=(t,m)=>{const a=document.getElementById('ava'),b=document.getElementById('avt');if(a)a.innerHTML=avSvg(m||'hi');if(b)b.textContent=t};
+const HT=[[/^Calcula el valor numérico/,'Sustituye la x por el número en todos los términos, respetando los signos, y calcula: primero las potencias, luego los productos y al final las sumas y restas.'],
+[/^La expresión «/,'Sustituye x por el valor que te dan y calcula: primero el producto y después la suma.'],
+[/^Un taxi cobra/,'La x representa los kilómetros: sustituye x por el valor y calcula la tarifa.'],
+[/perímetro si x = \d+\?$/,'El perímetro es la suma de todos los lados. Escribe la suma de los lados con x, simplifica y sustituye x por su valor.'],
+[/grado del monomio/,'El grado de un monomio es la suma de los exponentes de todas sus letras.'],
+[/coeficiente del monomio/,'El coeficiente es el número que multiplica a la parte literal. Fíjate también en su signo.'],
+[/son semejantes a/,'Dos monomios son semejantes si tienen exactamente la misma parte literal (las mismas letras con los mismos exponentes); el coeficiente puede ser distinto.'],
+[/^Simplifica/,'Los monomios semejantes se suman sumando sus coeficientes y dejando la misma parte literal.'],
+[/^Al multiplicar \(/,'Al multiplicar monomios se multiplican los coeficientes entre sí y se suman los exponentes de la misma letra.'],
+[/^Al dividir \(/,'Al dividir monomios se dividen los coeficientes y se restan los exponentes de la misma letra.'],
+[/¿cuál es su grado\?/,'El grado de un polinomio es el mayor exponente de x entre los términos que tienen coeficiente distinto de cero.'],
+[/término independiente\?$/,'El término independiente es el que no lleva x. Fíjate bien en su signo.'],
+[/¿cuánto vale P\(/,'Sustituye la x por el número en cada término y calcula respetando la prioridad: potencias, productos y luego sumas y restas.'],
+[/son de grado/,'Fíjate solo en el mayor exponente de x de cada polinomio.'],
+[/términos tiene/,'Cuenta los monomios que están separados por + o −.'],
+[/en P\(x\) \+ Q\(x\)/,'Para sumar polinomios se suman los coeficientes de los términos del mismo grado. Mira solo el grado que te piden.'],
+[/en P\(x\) − Q\(x\)/,'Al restar, cambia el signo de todos los términos del segundo polinomio y suma los de igual grado. Mira solo el grado que te piden.'],
+[/^Desarrolla \(x \+ \d+\)\(x \+ \d+\)\./,'Multiplica cada término del primer paréntesis por cada término del segundo y agrupa los términos con x.'],
+[/^Desarrolla \(\d+x \+ \d+\)\(\d+x \+ \d+\)/,'Multiplica cada término del primer paréntesis por cada término del segundo y agrupa los términos con x.'],
+[/^Desarrolla \d+x ·/,'Multiplica el monomio por cada término del paréntesis: coeficiente por coeficiente y suma los exponentes de x.'],
+[/\) : \(x \+ \d+\) = x \+ \?/,'Prueba a multiplicar (x + a) por (x + ?) y comprueba que sale el dividendo. Piensa qué producto y qué suma deben cumplir los números.'],
+[/cuadrado de lado x \+ \d+ dividido/,'Mira las cuatro partes de la figura: hay un cuadrado de lado x, un cuadrado pequeño y dos rectángulos iguales. ¿Cuáles de ellos tienen x y cuántos hay?'],
+[/^Desarrolla \(x \+ \d+\)<sup>2/,'El cuadrado de una suma es: cuadrado del primero, más el doble producto del primero por el segundo, más el cuadrado del segundo.'],
+[/^Desarrolla \(x − \d+\)<sup>2/,'El cuadrado de una diferencia es: cuadrado del primero, menos el doble producto, más el cuadrado del segundo.'],
+[/^Desarrolla \(x \+ \d+\)\(x − \d+\)/,'Es una suma por diferencia: es igual al cuadrado del primero menos el cuadrado del segundo.'],
+[/usando una identidad notable/,'Escribe el número (o los números) como suma o resta de un número redondo y otro pequeño, y aplica la identidad notable que corresponda.'],
+[/jardín rectangular/,'El área de un rectángulo es base por altura. Sustituye x por su valor en cada lado y multiplica.'],
+[/Compro \d+ camisetas/,'Escribe el coste de cada tipo de prenda (cantidad por precio), súmalos y sustituye x por su valor.'],
+[/cuadrado de lado x \+ \d+ dm/,'El área de un cuadrado es lado por lado. Calcula primero cuánto mide el lado cuando x toma ese valor.'],
+[/su madre/,'Escribe la suma de las dos edades como una expresión con x, simplifícala y sustituye x.'],
+[/^Un triángulo tiene lados/,'El perímetro es la suma de los tres lados. Agrupa los monomios semejantes y sustituye x por su valor.']];
+const hintFor=t=>{const h=HT.find(x=>x[0].test(t));return h?h[1]:'Lee con calma el enunciado, repasa el recuadro «Recuerda» y resuélvelo paso a paso. Comprueba la posición de la coma decimal y las unidades.'};
+let lastCur=0,lm='cheer';function resume(){let t=lastCur;if(!St[t].some(q=>q.pts===null))t=St.findIndex(b=>b.some(q=>q.pts===null));if(t<0)return;cur=t;draw();const k=St[t].findIndex(q=>q.pts===null),e=document.getElementById('i'+k)||document.querySelector('input[name=o'+k+']');if(e){e.scrollIntoView({block:'center'});e.focus()}}function hint(i){const q=St[cur][i];if(q.hu||q.pts!==null)return;q.hu=1;const ms=['wink','star','happy','cheer'].filter(x=>x!=lm);q.hm=lm=ms[Math.floor(MR()*ms.length)];hl=q;draw();hl=null;const a=document.getElementById('ava');if(a)a.innerHTML=avSvg(q.hm)}
+const hb=(q,i)=>q.hu?`<div class="t hintc"><div class="hav${q===hl?' pop':''}">${avSvg(q.hm||'wink')}</div><div class="bub"><b>Chip te da una pista:</b> ${q.h}<div><button class="go" onclick="speak(St[cur][${i}].h,this)">🔊 Escuchar la pista</button></div></div></div>`:q.pts===null?`<button class="go hb" onclick="hint(${i})">💡 Pedir pista (−0,25 puntos)</button>`:'';
+const PRES='¡Hola! Soy Chip, tu ayudante de repaso. Escribe tu nombre y tu curso y empezamos. En cada ejercicio puedes pedirme una pista, y si quieres te la leo en voz alta. Pero ojo: si usas una pista, ese ejercicio tendrá una penalización del 25 % de su valor, es decir, 0,25 puntos menos. Y la respuesta tendrás que encontrarla tú. ¡Mucho ánimo!';
+let VC=[],VK='chip_voz2';
+const FM=/m[oó]nica|paulina|helena|sabina|laura|elvira|dalia|salome|lola|esperanza|marisol|female|mujer|mar[ií]a|luc[ií]a|elena|ximena|valentina|camila/i,ML=/pablo|diego|jorge|raul|carlos|enrique|alvaro|alonso|jaime|andr[eé]s|gonzalo|tom[aá]s|male|hombre/i;
+const vsc=v=>(/natural|neural|online|premium|enhanced|mejorada/i.test(v.name)?40:0)+(/google/i.test(v.name)?20:0)+(/^es-(ES|MX|US)/i.test(v.lang)?3:0)-(/desktop|espeak|compact|novelty/i.test(v.name)?25:0);
+const gv=()=>{try{return localStorage.getItem(VK)=='P'?'P':'L'}catch(e){return'L'}};
+function loadVoices(){const ss=window.speechSynthesis,sel=document.getElementById('vz');if(ss)VC=((ss.getVoices&&ss.getVoices())||[]).filter(v=>/^es/i.test(v.lang)).sort((a,b)=>vsc(b)-vsc(a));
+if(sel){const c=gv();sel.innerHTML=`<option value="L"${c=='L'?' selected':''}>Voz de Laura</option><option value="P"${c=='P'?' selected':''}>Voz de Pablo</option>`}}
+const pickVoice=()=>{if(!VC.length)loadVoices();if(!VC.length)return null;const L=gv()=='L',rx=L?/laura/i:/pablo/i,mine=L?FM:ML,other=L?ML:FM;
+return VC.find(v=>rx.test(v.name))||VC.find(v=>mine.test(v.name))||VC.find(v=>!other.test(v.name))||VC[0]};
+function setVz(n){try{localStorage.setItem(VK,n)}catch(e){}speak(n=='P'?'¡Hola! Soy Chip, y esta es la voz de Pablo.':'¡Hola! Soy Chip, y esta es la voz de Laura.',null)}
+try{window.speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
+function speak(text,btn){const ss=window.speechSynthesis;if(!ss||typeof SpeechSynthesisUtterance=='undefined'){if(btn)btn.textContent='🔇 La voz no está disponible aquí';return}
+if(btn&&btn.dataset.on=='1'){ss.cancel();return}
+ss.cancel();document.querySelectorAll('[data-on="1"]').forEach(x=>{x.dataset.on='0';x.textContent=x.dataset.t});
+const fin=()=>{if(btn){btn.dataset.on='0';btn.textContent=btn.dataset.t}};if(btn){btn.dataset.t=btn.dataset.t||btn.textContent;btn.dataset.on='1';btn.textContent='⏹ Parar'}
+const v=pickVoice(),fr=(text.match(/[^.!?…]+[.!?…]*/g)||[text]).map(x=>x.trim()).filter(Boolean).flatMap(x=>x.length>95?(x.match(/[^,;:]+[,;:]?/g)||[x]).reduce((r,p)=>{const l=r[r.length-1];if(l&&l.length+p.length<70)r[r.length-1]=l+p;else r.push(p);return r},[]).map(y=>y.trim()):[x]);
+fr.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:'es-ES';if(v)u.voice=v;const ex=/!\s*$/.test(t),qs=/\?\s*$/.test(t);u.pitch=Math.min(2,(gv()=='P'?1.5:1.8)+MR()*.15+(ex?.1:0)+(qs?.12:0));u.rate=1.1+MR()*.06+(ex?.04:0);u.volume=1;if(i==fr.length-1){u.onend=fin;u.onerror=fin}else u.onerror=fin;ss.speak(u)})}
+const stc=q=>q.pts===null?(q.tries?'w':'n'):q.pts>0?(q.tries==1?'a':'b'):'z';
+const hs=x=>{let h=0;for(const c of x)h=(h*31+c.charCodeAt(0))%1679616;return h.toString(36)};
+const b64=x=>btoa(unescape(encodeURIComponent(x))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const ub64=x=>decodeURIComponent(escape(atob(x.replace(/-/g,'+').replace(/_/g,'/'))));
+function mkCode(){const cl=x=>String(x).replace(/[;|]/g,''),p=[seed,cur,cl(document.getElementById('nm').value.trim()),cl(document.getElementById('cs').value.trim()),St.flat().map(q=>(q.hu?'h':'')+stc(q)+(q.ans==null?'':cl(q.ans))).join(';')].join('|');return'E3P.'+b64(p)+'.'+hs(p)}
+function ldCode(txt){try{const m=txt.trim().replace(/\s+/g,'').match(/^E3P\.([\w-]+)\.([0-9a-z]+)$/);if(!m)throw 0;const p=ub64(m[1]);if(hs(p)!==m[2])throw 1;const a=p.split('|'),it=a[4].split(';');if(it.length!=B.length*NQ)throw 2;gen(+a[0]);let k=0;
+St.forEach(b=>b.forEach(q=>{let s=it[k++];if(s[0]=='h'){q.hu=1;s=s.slice(1)}const c=s[0],v=s.slice(1);if(c=='n')return;q.ans=v;q.tries=c=='a'||c=='w'?1:2;if(c=='w'){q.msg='Casi. Repasa el recuadro "Recuerda" e inténtalo otra vez.';if(q.o)q.bad=[typeof q.o[0]=='number'?+v:v]}else{q.pts=c=='a'?pen(1,q):c=='b'?pen(.5,q):0;q.msg=c!='z'?okm(q):'La solución era '+(typeof ans=='function'?ans(q):f(q.a))+'. ¡Fíjate cómo se hace!'}}));
+document.getElementById('nm').value=a[2];document.getElementById('cs').value=a[3];cur=Math.min(+a[1],B.length);mode=null;draw();return''}catch(e){return'Código no válido, incompleto o de otra unidad. Revisa que lo has copiado entero.'}}
+const pnl=h=>{document.getElementById('pn').innerHTML=h};
+function svOpen(){const c=mkCode();pnl(`<div class="card"><h2>Tu código de progreso</h2><p>Copia este código y guárdalo. Para continuar, abre de nuevo el enlace, pulsa «Continuar con un código» y pégalo.</p><textarea id="cdt" readonly rows="5" style="width:100%">${c}</textarea><p><button class="go" onclick="cpCode()">Copiar código</button> <button class="go" onclick="pnl('')">Cerrar</button> <span class="msg good" id="cpm"></span></p><p class="sub">Longitud del código: ${c.length} caracteres</p></div>`)}
+function cpCode(){const t=document.getElementById('cdt'),m=document.getElementById('cpm');t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t.value).then(()=>m.textContent='Copiado.',()=>m.textContent='Selecciona el texto y cópialo a mano.');else m.textContent=ok?'Copiado.':'Selecciona el texto y cópialo a mano.'}
+function ldOpen(){pnl(`<div class="card"><h2>Continuar con un código</h2><p>Pega aquí tu código de progreso:</p><textarea id="cdi" rows="4" style="width:100%"></textarea><p><button class="go" onclick="ldGo()">Cargar</button> <button class="go" onclick="pnl('')">Cerrar</button></p><p class="msg wrong" id="ldm" role="status"></p></div>`)}
+function ldGo(){const m=ldCode(document.getElementById('cdi').value);if(m)document.getElementById('ldm').textContent=m;else pnl('')}
+start();
+say(PRES,'cheer');
+loadVoices();
+</script></body></html>
