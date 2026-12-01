@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario de Matemáticas: Proporcionalidad y Porcentajes (30 Preguntas)</title>
+    <!-- Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter y JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Iconos FontAwesome vía CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Librería jsPDF 2.5.1 vía CDN oficial -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between antialiased selection:bg-indigo-100 selection:text-indigo-950">
+
+    <!-- ===================================================================== -->
+    <!-- CABECERA FIJA SUPERIOR (STICKY)                                       -->
+    <!-- ===================================================================== -->
+    <header class="bg-slate-900 text-white border-b-4 border-indigo-500 shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 sm:px-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Identidad académica -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white text-lg shadow-inner flex-shrink-0">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-extrabold leading-tight tracking-tight">
+                            Matemáticas: Proporcionalidad y Porcentajes
+                        </h1>
+                        <p class="text-xs text-slate-300 hidden sm:block">
+                            Evaluación Oficial &bull; 5 Bloques Temáticos &bull; 30 Preguntas &bull; Intento Único
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Datos del alumno y cronómetro en vivo durante la prueba -->
+                <div id="header-exam-bar" class="hidden flex items-center space-x-3 sm:space-x-4">
+                    <div class="hidden md:flex items-center space-x-2 bg-slate-800 border border-slate-700 px-3.5 py-1.5 rounded-xl text-xs">
+                        <i class="fa-solid fa-user-graduate text-indigo-400"></i>
+                        <span id="header-student-badge" class="font-semibold text-slate-100">--</span>
+                    </div>
+                    <div class="bg-slate-800 border border-slate-700 px-3.5 py-1.5 rounded-xl flex items-center space-x-2 text-amber-400 font-mono text-sm shadow-inner" title="Tiempo transcurrido">
+                        <i class="fa-regular fa-clock"></i>
+                        <span id="header-live-timer" class="font-bold tracking-wider">00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de progreso global en cabecera -->
+            <div id="header-progress-section" class="hidden mt-3 pt-2.5 border-t border-slate-800">
+                <div class="flex items-center justify-between text-[11px] text-slate-300 mb-1">
+                    <span>Progreso global del cuestionario</span>
+                    <span id="header-progress-text" class="font-bold text-indigo-400">Respondidas: 0 / 30 (0%)</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                    <div id="header-progress-fill" class="bg-gradient-to-r from-indigo-500 to-emerald-400 h-2 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENEDOR PRINCIPAL DE VISTAS                                        -->
+    <!-- ===================================================================== -->
+    <main class="max-w-7xl mx-auto px-4 py-6 sm:px-6 flex-grow w-full">
+
+        <!-- ================================================================= -->
+        <!-- PANTALLA 1: IDENTIFICACIÓN CON VALIDACIÓN ESTRICTA                -->
+        <!-- ================================================================= -->
+        <section id="screen-identification" class="max-w-3xl mx-auto my-4 sm:my-8">
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <!-- Encabezado de tarjeta -->
+                <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 px-6 py-8 sm:px-10 text-white">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-3">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">
+                                    <i class="fa-solid fa-square-root-variable mr-1.5"></i> Unidad Didáctica &bull; Matemáticas
+                                </span>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-500/25 text-amber-200 border border-amber-400/40">
+                                    <i class="fa-solid fa-lock mr-1.5"></i> Intento único por alumno/a
+                                </span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                                Identificación del Alumno/a
+                            </h2>
+                            <p class="text-slate-300 text-sm mt-1.5">
+                                Completa tus datos académicos obligatorios para iniciar la evaluación oficial.
+                            </p>
+                        </div>
+                        <div class="w-16 h-16 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-3xl text-indigo-300 flex-shrink-0">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario con validación inline en tiempo real -->
+                <form id="student-id-form" novalidate onsubmit="handleBeginQuiz(event)" class="p-6 sm:p-10 space-y-6">
+                    <!-- Banner de alerta de validación -->
+                    <div id="form-validation-alert" class="hidden bg-rose-50 border-l-4 border-rose-600 p-4 rounded-r-xl flex items-start space-x-3" role="alert">
+                        <i class="fa-solid fa-circle-exclamation text-rose-600 mt-0.5 text-base"></i>
+                        <div class="text-sm text-rose-900">
+                            <p class="font-bold">Revisa los campos obligatorios antes de continuar</p>
+                            <p class="text-xs mt-0.5">Completa correctamente todos los datos marcados con asterisco (*) para registrar tu sesión.</p>
+                        </div>
+                    </div>
+
+                    <!-- Banner de aviso si el alumno YA completó su intento único -->
+                    <div id="duplicate-attempt-banner" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-5 space-y-4">
+                        <div class="flex items-start space-x-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-user-lock"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="text-base font-extrabold text-amber-950">
+                                    Intento único ya registrado para este alumno/a
+                                </h3>
+                                <p id="duplicate-attempt-details" class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+                                    Ya existe una evaluación completada con estos datos académicos. De acuerdo con la normativa de intento único por alumno, no es posible iniciar un nuevo intento.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                            <button
+                                type="button"
+                                onclick="loadSavedAttemptAndShowResults()"
+                                class="w-full sm:w-auto px-5 py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs sm:text-sm shadow transition flex items-center justify-center space-x-2 cursor-pointer"
+                            >
+                                <i class="fa-solid fa-eye text-indigo-400"></i>
+                                <span>Consultar mi resultado guardado</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="downloadSavedAttemptPdfDirectly()"
+                                class="w-full sm:w-auto px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow transition flex items-center justify-center space-x-2 cursor-pointer"
+                            >
+                                <i class="fa-solid fa-file-pdf"></i>
+                                <span>Descargar Informe PDF Oficial</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Campo 1: Nombre completo (mínimo 3 caracteres) -->
+                    <div>
+                        <label for="field-student-name" class="block text-sm font-bold text-slate-700 mb-1.5">
+                            Nombre completo del alumno/a <span class="text-rose-600">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input
+                                type="text"
+                                id="field-student-name"
+                                name="studentName"
+                                autocomplete="name"
+                                placeholder="Ej. Lucía Morales Córdoba"
+                                oninput="onIdentificationInput('name')"
+                                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition"
+                            >
+                        </div>
+                        <p id="error-student-name" class="hidden text-xs font-semibold text-rose-600 mt-1.5 flex items-center">
+                            <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>
+                            <span id="error-student-name-text">Introduce tu nombre completo (mínimo 3 caracteres).</span>
+                        </p>
+                    </div>
+
+                    <!-- Campos 2 y 3 en cuadrícula -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Campo 2: Curso / Grupo -->
+                        <div>
+                            <label for="field-student-group" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                Curso / Grupo <span class="text-rose-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                    <i class="fa-solid fa-users-line"></i>
+                                </span>
+                                <input
+                                    type="text"
+                                    id="field-student-group"
+                                    name="studentGroup"
+                                    placeholder="Ej. 2º ESO A / 3º ESO C"
+                                    oninput="onIdentificationInput('group')"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition"
+                                >
+                            </div>
+                            <p id="error-student-group" class="hidden text-xs font-semibold text-rose-600 mt-1.5 flex items-center">
+                                <i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Indica tu curso y grupo.
+                            </p>
+                        </div>
+
+                        <!-- Campo 3: Centro Educativo -->
+                        <div>
+                            <label for="field-student-school" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                Centro Educativo <span class="text-rose-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                    <i class="fa-solid fa-school"></i>
+                                </span>
+                                <input
+                                    type="text"
+                                    id="field-student-school"
+                                    name="studentSchool"
+                                    placeholder="Ej. IES Averroes"
+                                    oninput="onIdentificationInput('school')"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 transition"
+                                >
+                            </div>
+                            <p id="error-student-school" class="hidden text-xs font-semibold text-rose-600 mt-1.5 flex items-center">
+                                <i class="fa-solid fa-triangle-exclamation mr-1.5"></i> El nombre del centro educativo es obligatorio.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta previa con la estructura de los 5 bloques temáticos -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <span class="text-slate-900 font-bold text-sm flex items-center space-x-2">
+                                <i class="fa-solid fa-layer-group text-indigo-600 text-base"></i>
+                                <span>Estructura de la Prueba (5 Bloques &bull; 30 Preguntas)</span>
+                            </span>
+                            <span class="text-[11px] font-bold text-indigo-800 bg-indigo-100 border border-indigo-200 px-2.5 py-0.5 rounded-full">
+                                1/3 de punto por acierto (Nota sobre 10)
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-list-ol"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-900">30 Preguntas (6 por bloque)</p>
+                                    <p class="text-slate-500 mt-0.5">Cada acierto suma <strong>1/3 de punto (&approx; 0,33 pts)</strong> hasta alcanzar el 10,00.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-shuffle"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-900">Aleatorización Fisher-Yates</p>
+                                    <p class="text-slate-500 mt-0.5">Se barajan al azar tanto las 30 preguntas como las 4 opciones (A, B, C, D).</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-900">Intento Único Registrado</p>
+                                    <p class="text-slate-500 mt-0.5">Solo se permite un intento por alumno/a; el resultado queda guardado.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-900">Informe PDF Académico</p>
+                                    <p class="text-slate-500 mt-0.5">Descarga con nota, desglose y resolución paso a paso de las 30 preguntas.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200 text-xs text-slate-600">
+                            <p class="font-bold text-slate-800 mb-1.5">Contenidos evaluados (6 preguntas por bloque = 30 preguntas):</p>
+                            <ul class="space-y-1 text-slate-600">
+                                <li><span class="font-semibold text-indigo-700">Bloque 1 (6 preg.):</span> Razón y proporción (propiedad fundamental, cuarto y medio proporcional, razones equivalentes).</li>
+                                <li><span class="font-semibold text-indigo-700">Bloque 2 (6 preg.):</span> Proporcionalidad directa (magnitudes, constante <em>k = y/x</em>, reducción a la unidad, regla de tres directa).</li>
+                                <li><span class="font-semibold text-indigo-700">Bloque 3 (6 preg.):</span> Proporcionalidad inversa (magnitudes, constante <em>k = x&middot;y</em>, reducción a la unidad inversa, regla de tres inversa).</li>
+                                <li><span class="font-semibold text-indigo-700">Bloque 4 (6 preg.):</span> Porcentajes: concepto, fracción/decimal, cálculo de la parte, del total y de la razón porcentual.</li>
+                                <li><span class="font-semibold text-indigo-700">Bloque 5 (6 preg.):</span> Aumentos y disminuciones porcentuales (índices de variación, IVA, descuentos encadenados y vida cotidiana).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold py-4 px-6 rounded-xl shadow-lg shadow-indigo-600/25 transition-all flex items-center justify-center space-x-2.5 text-base cursor-pointer"
+                    >
+                        <span>Comenzar Evaluación de Intento Único</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PANTALLA 2: REALIZACIÓN DEL CUESTIONARIO Y NAVEGADOR DE 30 CASILLAS -->
+        <!-- ================================================================= -->
+        <section id="screen-quiz" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- COLUMNA IZQUIERDA: TARJETA CENTRAL DE PREGUNTA (8 columnas) -->
+            <div class="lg:col-span-8 space-y-5">
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                    <!-- Cabecera de tarjeta -->
+                    <div class="bg-slate-50 px-5 py-4 sm:px-8 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="quiz-number-pill" class="bg-indigo-600 text-white font-bold text-xs px-3.5 py-1.5 rounded-full tracking-wide shadow-xs">
+                                Pregunta 1 de 30
+                            </span>
+                            <span id="quiz-block-pill" class="bg-indigo-50 text-indigo-900 border border-indigo-200 font-semibold text-xs px-3 py-1 rounded-full">
+                                Bloque 1
+                            </span>
+                        </div>
+                        <span id="quiz-state-pill" class="bg-slate-200 text-slate-700 font-semibold text-xs px-3 py-1 rounded-full">
+                            Pendiente
+                        </span>
+                    </div>
+
+                    <!-- Enunciado y botones de opción -->
+                    <div class="p-5 sm:p-8">
+                        <h2 id="quiz-question-statement" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+                            --
+                        </h2>
+
+                        <!-- Contenedor de 4 botones interactivos (A, B, C, D) -->
+                        <div id="quiz-options-wrapper" class="space-y-3" role="radiogroup" aria-labelledby="quiz-question-statement">
+                            <!-- Generado por JS -->
+                        </div>
+
+                        <!-- Ayuda y botón Borrar respuesta -->
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 min-h-[36px]">
+                            <p class="text-xs text-slate-500">
+                                <i class="fa-regular fa-hand-pointer text-indigo-600 mr-1"></i> Pulsa de nuevo sobre tu opción si deseas desmarcarla.
+                            </p>
+                            <button
+                                id="btn-clear-choice"
+                                type="button"
+                                onclick="clearChoiceForCurrentQuestion()"
+                                class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-lg transition flex items-center space-x-1.5 cursor-pointer"
+                            >
+                                <i class="fa-solid fa-eraser"></i>
+                                <span>Borrar respuesta</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Pie de navegación Anterior / Siguiente / Entregar -->
+                    <div class="bg-slate-50 px-5 py-4 sm:px-8 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <button
+                            id="btn-prev-question"
+                            type="button"
+                            onclick="moveQuestion(-1)"
+                            class="px-4 py-2.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold rounded-xl text-sm transition flex items-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                        >
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                            <span>Anterior</span>
+                        </button>
+
+                        <div class="flex items-center space-x-2.5">
+                            <button
+                                id="btn-next-question"
+                                type="button"
+                                onclick="moveQuestion(1)"
+                                class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm shadow transition flex items-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                            >
+                                <span>Siguiente</span>
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="openSubmitConfirmModal()"
+                                class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-sm shadow transition flex items-center space-x-2 cursor-pointer"
+                            >
+                                <i class="fa-solid fa-flag-checkered text-emerald-400 text-xs"></i>
+                                <span class="hidden sm:inline">Finalizar y Entregar</span>
+                                <span class="sm:hidden">Entregar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: PANEL LATERAL FIJO DE 30 CASILLAS (4 columnas) -->
+            <aside class="lg:col-span-4 lg:sticky lg:top-28">
+                <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="font-bold text-slate-900 text-sm flex items-center space-x-2">
+                            <i class="fa-solid fa-table-cells text-indigo-600"></i>
+                            <span>Navegador de Preguntas</span>
+                        </h3>
+                        <span class="text-xs font-semibold text-slate-500">1 – 30</span>
+                    </div>
+
+                    <!-- Contadores dinámicos -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-center">
+                            <span class="block text-[11px] font-bold uppercase tracking-wide text-emerald-700">Respondidas</span>
+                            <span id="sidebar-answered-counter" class="text-base sm:text-lg font-extrabold text-emerald-800">0 / 30</span>
+                        </div>
+                        <div class="bg-slate-100 border border-slate-200 rounded-xl p-2.5 text-center">
+                            <span class="block text-[11px] font-bold uppercase tracking-wide text-slate-600">Pendientes</span>
+                            <span id="sidebar-pending-counter" class="text-base sm:text-lg font-extrabold text-slate-800">30</span>
+                        </div>
+                    </div>
+
+                    <!-- Cuadrícula de 30 casillas numeradas (1 a 30) -->
+                    <div id="navigator-grid-30" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 p-1">
+                        <!-- 30 casillas generadas por JS -->
+                    </div>
+
+                    <!-- Leyenda de colores -->
+                    <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-white ring-2 ring-blue-600 inline-block"></span>
+                            <span>Actual</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-emerald-600 inline-block"></span>
+                            <span>Respondida</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+                            <span>Pendiente</span>
+                        </div>
+                    </div>
+
+                    <!-- Botón Finalizar y Entregar Prueba -->
+                    <button
+                        type="button"
+                        onclick="openSubmitConfirmModal()"
+                        class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-4 rounded-xl text-sm shadow-md transition flex items-center justify-center space-x-2 cursor-pointer"
+                    >
+                        <i class="fa-solid fa-flag-checkered text-emerald-400"></i>
+                        <span>Finalizar y Entregar Prueba</span>
+                    </button>
+                </div>
+            </aside>
+
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PANTALLA 3: RESULTADOS, DESGLOSE E INFORME PDF ACADÉMICO          -->
+        <!-- ================================================================= -->
+        <section id="screen-results" class="hidden space-y-6 max-w-6xl mx-auto">
+
+            <!-- Tarjeta Resumen Principal -->
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-6 sm:p-8 text-white">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">
+                                    <i class="fa-solid fa-award mr-1.5"></i> Intento Único Registrado
+                                </span>
+                                <span id="results-qualitative-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500 text-white">
+                                    --
+                                </span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                                Resultados: Proporcionalidad y Porcentajes
+                            </h2>
+                            <p id="results-student-summary" class="text-xs sm:text-sm text-slate-300">
+                                Alumno/a: -- | Curso/Grupo: -- | Centro: --
+                            </p>
+                        </div>
+
+                        <!-- Botones de descarga PDF y cambiar de alumno -->
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button
+                                type="button"
+                                onclick="generateAcademicPdfReport()"
+                                class="px-5 py-3.5 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl shadow-lg shadow-rose-600/25 transition flex items-center justify-center space-x-2 text-sm cursor-pointer"
+                            >
+                                <i class="fa-solid fa-file-pdf text-lg"></i>
+                                <span>Descargar Informe PDF Oficial</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="returnToStudentLoginScreen()"
+                                class="px-5 py-3.5 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold rounded-xl transition flex items-center justify-center space-x-2 text-sm cursor-pointer"
+                            >
+                                <i class="fa-solid fa-user-plus"></i>
+                                <span>Acceder con otro alumno/a</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjetas de Estadísticas -->
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+                        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-indigo-700 mb-1">Nota Final</span>
+                            <span id="res-final-score" class="text-2xl sm:text-3xl font-extrabold text-indigo-950">0.00</span>
+                            <span class="block text-xs font-semibold text-indigo-700">sobre 10</span>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-blue-700 mb-1">Calificación</span>
+                            <span id="res-qualitative-label" class="text-base sm:text-lg font-extrabold text-blue-950 block mt-1.5">--</span>
+                            <span id="res-accuracy-pct" class="block text-xs font-bold text-blue-600 mt-1">0% acierto</span>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-emerald-700 mb-1">Aciertos</span>
+                            <span id="res-hits" class="text-2xl sm:text-3xl font-extrabold text-emerald-800">0</span>
+                            <span class="block text-xs font-semibold text-emerald-600">de 30</span>
+                        </div>
+                        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-rose-700 mb-1">Fallos</span>
+                            <span id="res-misses" class="text-2xl sm:text-3xl font-extrabold text-rose-800">0</span>
+                            <span class="block text-xs font-semibold text-rose-600">incorrectas</span>
+                        </div>
+                        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Sin responder</span>
+                            <span id="res-blanks" class="text-2xl sm:text-3xl font-extrabold text-slate-800">0</span>
+                            <span class="block text-xs font-semibold text-slate-500">en blanco</span>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center">
+                            <span class="block text-[11px] font-bold uppercase text-amber-700 mb-1">Tiempo invertido</span>
+                            <span id="res-duration" class="font-mono text-xl sm:text-2xl font-extrabold text-amber-900 block mt-1">00:00</span>
+                            <span class="block text-xs font-semibold text-amber-700 mt-0.5">duración</span>
+                        </div>
+                    </div>
+
+                    <!-- Desglose por los 5 Bloques Temáticos -->
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 sm:p-6">
+                        <h3 class="text-sm font-bold text-slate-900 mb-4 flex items-center space-x-2">
+                            <i class="fa-solid fa-chart-bar text-indigo-600"></i>
+                            <span>Rendimiento por Bloques Temáticos (6 preguntas por bloque)</span>
+                        </h3>
+                        <div id="results-blocks-bars" class="space-y-3.5">
+                            <!-- Barras horizontales generadas por JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revisión Interactiva Filtrable de las 30 Preguntas -->
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8 space-y-5">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-slate-200 pb-4">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center space-x-2">
+                            <i class="fa-solid fa-clipboard-check text-indigo-600"></i>
+                            <span>Revisión Detallada de las 30 Preguntas</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Filtra por estado o por bloque temático para consultar tu respuesta, la solución y su justificación didáctica paso a paso.</p>
+                    </div>
+
+                    <!-- Filtros por estado y bloque -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 border border-slate-200 text-xs font-semibold">
+                            <button type="button" id="filter-status-all" onclick="setReviewFilterStatus('all')" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition cursor-pointer">
+                                Todas (30)
+                            </button>
+                            <button type="button" id="filter-status-correct" onclick="setReviewFilterStatus('correct')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                                Acertadas
+                            </button>
+                            <button type="button" id="filter-status-incorrect" onclick="setReviewFilterStatus('incorrect')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                                Falladas
+                            </button>
+                            <button type="button" id="filter-status-blank" onclick="setReviewFilterStatus('blank')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                                Sin responder
+                            </button>
+                        </div>
+
+                        <select
+                            id="filter-block-dropdown"
+                            onchange="renderInteractiveReviewCards()"
+                            aria-label="Filtrar por bloque temático"
+                            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600"
+                        >
+                            <option value="all">Todos los bloques temáticos</option>
+                            <option value="1">Bloque 1: Razón y proporción</option>
+                            <option value="2">Bloque 2: Proporcionalidad directa</option>
+                            <option value="3">Bloque 3: Proporcionalidad inversa</option>
+                            <option value="4">Bloque 4: Porcentajes: concepto y relaciones</option>
+                            <option value="5">Bloque 5: Aumentos, disminuciones y problemas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="review-cards-list" class="space-y-4">
+                    <!-- Tarjetas de revisión generadas por JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL HTML PERSONALIZADO DE CONFIRMACIÓN DE ENTREGA (SIN confirm())   -->
+    <!-- ===================================================================== -->
+    <div id="submit-confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-5">
+            <div class="flex items-start space-x-3.5">
+                <div id="submit-modal-icon" class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl flex-shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <h3 id="submit-modal-title" class="text-lg font-bold text-slate-900">
+                        ¿Finalizar y entregar la evaluación?
+                    </h3>
+                    <p id="submit-modal-message" class="text-sm text-slate-600 mt-1 leading-relaxed">
+                        --
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 grid grid-cols-2 gap-3 text-center text-xs">
+                <div class="bg-white p-2.5 rounded-lg border border-emerald-200">
+                    <span class="block text-slate-500 font-medium">Respondidas</span>
+                    <span id="modal-answered-num" class="text-lg font-extrabold text-emerald-700">0 / 30</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                    <span class="block text-slate-500 font-medium">Sin responder</span>
+                    <span id="modal-pending-num" class="text-lg font-extrabold text-amber-600">30</span>
+                </div>
+            </div>
+
+            <p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                <i class="fa-solid fa-lock mr-1"></i> Recuerda que esta prueba es de <strong>intento único</strong>. Una vez entregada no podrás repetirla.
+            </p>
+
+            <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 pt-1">
+                <button
+                    type="button"
+                    onclick="closeSubmitConfirmModal()"
+                    class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm transition cursor-pointer"
+                >
+                    Seguir revisando
+                </button>
+                <button
+                    type="button"
+                    onclick="confirmDeliveryAndGrade()"
+                    class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition flex items-center justify-center space-x-2 cursor-pointer"
+                >
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>Sí, entregar definitivamente</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PIE DE PÁGINA                                                         -->
+    <!-- ===================================================================== -->
+    <footer class="bg-slate-900 text-slate-400 py-4 border-t border-slate-800 text-center text-xs mt-10">
+        <div class="max-w-7xl mx-auto px-4">
+            Cuestionario de Matemáticas: Proporcionalidad y Porcentajes &bull; Evaluación Interactiva de 30 Preguntas (Intento Único)
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA DE APLICACIÓN EN JAVASCRIPT                                    -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // CLAVE DE PERSISTENCIA EN localStorage PARA INTENTO ÚNICO POR ALUMNO
+        // ---------------------------------------------------------------------
+        const STORAGE_KEY_PREFIX = 'matematicas_prop_porc_intento_unico_v1_';
+
+        // ---------------------------------------------------------------------
+        // DEFINICIÓN DE LOS 5 BLOQUES TEMÁTICOS (6 PREGUNTAS POR BLOQUE = 30)
+        // ---------------------------------------------------------------------
+        const BLOCK_LABELS = {
+            1: "Bloque 1: Razón y proporción",
+            2: "Bloque 2: Proporcionalidad directa",
+            3: "Bloque 3: Proporcionalidad inversa",
+            4: "Bloque 4: Porcentajes: concepto, cálculo y relaciones parte-total-razón",
+            5: "Bloque 5: Aumentos y disminuciones porcentuales y vida cotidiana"
+        };
+
+        // ---------------------------------------------------------------------
+        // BANCO COMPLETO DE 30 PREGUNTAS (6 POR BLOQUE)
+        // El índice 0 de `opciones` es siempre la respuesta correcta antes de barajar.
+        // ---------------------------------------------------------------------
+        const BANCO_PREGUNTAS = [
+            // ================= BLOQUE 1: RAZÓN Y PROPORCIÓN (P1 - P6) =================
+            {
+                id: 1,
+                bloque: 1,
+                enunciado: "En una clase de 2º ESO hay 12 chicos y 18 chicas. ¿Cuál es la razón simplificada entre el número de chicos y el número de chicas?",
+                opciones: [
+                    "2/3",
+                    "3/2",
+                    "2/5",
+                    "3/5"
+                ],
+                explicacion: "Paso 1: Planteamos la razón entre chicos y chicas como el cociente 12 / 18. Paso 2: Dividimos numerador y denominador entre su máximo común divisor, MCD(12, 18) = 6. Paso 3: Obtenemos 12÷6 / 18÷6 = 2/3."
+            },
+            {
+                id: 2,
+                bloque: 1,
+                enunciado: "Según la propiedad fundamental de las proporciones, ¿qué condición debe cumplirse para que las razones a/b y c/d formen una proporción (a/b = c/d)?",
+                opciones: [
+                    "El producto de los extremos es igual al producto de los medios: a · d = b · c.",
+                    "La suma de los extremos es igual a la suma de los medios: a + d = b + c.",
+                    "El producto de los antecedentes es igual al producto de los consecuentes: a · c = b · d.",
+                    "La diferencia de los extremos es igual a la diferencia de los medios: a − d = b − c."
+                ],
+                explicacion: "Paso 1: En una proporción a/b = c/d, los términos 'a' y 'd' se llaman extremos, y 'b' y 'c' se llaman medios. Paso 2: La propiedad fundamental establece que dos razones forman proporción si y solo si a · d = b · c."
+            },
+            {
+                id: 3,
+                bloque: 1,
+                enunciado: "Calcula el valor de x (cuarto proporcional) en la siguiente proporción: 6 / 15 = 14 / x",
+                opciones: [
+                    "x = 35",
+                    "x = 23",
+                    "x = 5,6",
+                    "x = 42"
+                ],
+                explicacion: "Paso 1: Aplicamos la propiedad fundamental de las proporciones (producto de extremos igual a producto de medios): 6 · x = 15 · 14. Paso 2: Calculamos 15 · 14 = 210. Paso 3: Despejamos x = 210 / 6 = 35."
+            },
+            {
+                id: 4,
+                bloque: 1,
+                enunciado: "Halla el valor positivo de x (medio proporcional) en la proporción continua: 4 / x = x / 25",
+                opciones: [
+                    "x = 10",
+                    "x = 14,5",
+                    "x = 50",
+                    "x = 100"
+                ],
+                explicacion: "Paso 1: Aplicamos la propiedad fundamental: x · x = 4 · 25, es decir, x² = 100. Paso 2: Calculamos la raíz cuadrada positiva: x = √100 = 10."
+            },
+            {
+                id: 5,
+                bloque: 1,
+                enunciado: "¿Cuál de los siguientes pares de razones forma una verdadera proporción?",
+                opciones: [
+                    "8 / 12  y  14 / 21",
+                    "6 / 9  y  10 / 16",
+                    "5 / 7  y  15 / 20",
+                    "9 / 15  y  12 / 18"
+                ],
+                explicacion: "Paso 1: Comprobamos el producto cruzado en cada par. Paso 2: En 8/12 y 14/21 se cumple 8 · 21 = 168 y 12 · 14 = 168 (además ambas se simplifican a 2/3). En el resto los productos cruzados no coinciden."
+            },
+            {
+                id: 6,
+                bloque: 1,
+                enunciado: "Un mapa está dibujado a escala 1 : 50 000. Si dos localidades están separadas en el mapa por 7 cm, ¿qué distancia real en kilómetros las separa?",
+                opciones: [
+                    "3,5 km",
+                    "35 km",
+                    "0,35 km",
+                    "350 km"
+                ],
+                explicacion: "Paso 1: La escala 1 : 50 000 indica que 1 cm del mapa equivale a 50 000 cm en la realidad. Paso 2: Multiplicamos 7 cm · 50 000 = 350 000 cm. Paso 3: Pasamos de centímetros a kilómetros dividiendo entre 100 000: 350 000 / 100 000 = 3,5 km."
+            },
+
+            // ================= BLOQUE 2: PROPORCIONALIDAD DIRECTA (P7 - P12) =================
+            {
+                id: 7,
+                bloque: 2,
+                enunciado: "¿Cuándo afirmamos que dos magnitudes A y B son directamente proporcionales?",
+                opciones: [
+                    "Cuando al multiplicar o dividir una de ellas por un número, la otra queda multiplicada o dividida por ese mismo número, manteniéndose constante el cociente y/x = k.",
+                    "Cuando al aumentar una magnitud al doble, la otra se reduce a la mitad.",
+                    "Cuando al sumar una misma cantidad a ambas magnitudes se obtiene el mismo resultado.",
+                    "Cuando el producto x · y entre sus valores correspondientes es siempre constante."
+                ],
+                explicacion: "Paso 1: Dos magnitudes son directamente proporcionales si varían en el mismo sentido y en idéntica proporción (si una se duplica, la otra también se duplica). Paso 2: Su constante de proporcionalidad directa es el cociente k = y / x."
+            },
+            {
+                id: 8,
+                bloque: 2,
+                enunciado: "Si 4 kg de naranjas cuestan 5,40 €, ¿cuál es la constante de proporcionalidad directa k (precio por kilogramo)?",
+                opciones: [
+                    "k = 1,35 €/kg",
+                    "k = 21,60 €·kg",
+                    "k = 0,74 kg/€",
+                    "k = 1,40 €/kg"
+                ],
+                explicacion: "Paso 1: La constante de proporcionalidad directa se calcula mediante el cociente k = y / x (coste dividido entre kilogramos). Paso 2: k = 5,40 / 4 = 1,35 €/kg."
+            },
+            {
+                id: 9,
+                bloque: 2,
+                enunciado: "Aplicando el método de reducción a la unidad: si 6 cuadernos iguales cuestan 13,50 €, ¿cuánto costarán 11 cuadernos?",
+                opciones: [
+                    "24,75 €",
+                    "22,50 €",
+                    "27,00 €",
+                    "19,80 €"
+                ],
+                explicacion: "Paso 1 (Reducción a la unidad): Calculamos el precio de 1 cuaderno: 13,50 / 6 = 2,25 €. Paso 2: Multiplicamos el valor unitario por 11 cuadernos: 2,25 · 11 = 24,75 €."
+            },
+            {
+                id: 10,
+                bloque: 2,
+                enunciado: "Un automóvil circula a velocidad constante y recorre 210 km en 2,5 horas. Aplicando una regla de tres simple directa, ¿qué distancia recorrerá en 4 horas?",
+                opciones: [
+                    "336 km",
+                    "131,25 km",
+                    "315 km",
+                    "420 km"
+                ],
+                explicacion: "Paso 1: Distancia y tiempo (a velocidad constante) son magnitudes directamente proporcionales: 210 / 2,5 = x / 4. Paso 2: Despejamos x = (210 · 4) / 2,5 = 840 / 2,5 = 336 km."
+            },
+            {
+                id: 11,
+                bloque: 2,
+                enunciado: "La siguiente tabla corresponde a dos magnitudes directamente proporcionales. Calcula el valor de a + b:\nMagnitud X:  3   |   7   |   b\nMagnitud Y:  12  |   a   |  44",
+                opciones: [
+                    "39",
+                    "28",
+                    "11",
+                    "35"
+                ],
+                explicacion: "Paso 1: Hallamos la constante de proporcionalidad directa: k = 12 / 3 = 4. Paso 2: Calculamos a = 7 · 4 = 28. Paso 3: Calculamos b = 44 / 4 = 11. Paso 4: Sumamos a + b = 28 + 11 = 39."
+            },
+            {
+                id: 12,
+                bloque: 2,
+                enunciado: "Para preparar 8 litros de pintura de un tono especial se necesitan 1,2 litros de tinte azul. ¿Cuántos litros de tinte azul harán falta para preparar 30 litros de esa misma pintura?",
+                opciones: [
+                    "4,5 litros",
+                    "3,6 litros",
+                    "4,8 litros",
+                    "5,0 litros"
+                ],
+                explicacion: "Paso 1: Planteamos la proporción directa entre pintura total y tinte: 8 / 1,2 = 30 / x. Paso 2: Despejamos x = (30 · 1,2) / 8 = 36 / 8 = 4,5 litros de tinte azul."
+            },
+
+            // ================= BLOQUE 3: PROPORCIONALIDAD INVERSA (P13 - P18) =================
+            {
+                id: 13,
+                bloque: 3,
+                enunciado: "¿Qué propiedad caracteriza a dos magnitudes X e Y inversamente proporcionales?",
+                opciones: [
+                    "Al multiplicar una magnitud por un número distinto de cero, la otra queda dividida por ese mismo número, siendo constante su producto k = x · y.",
+                    "Al aumentar una magnitud, la otra aumenta en la misma proporción, siendo constante el cociente y / x.",
+                    "La diferencia entre ambas magnitudes permanece siempre constante.",
+                    "Cuando una magnitud vale cero, la otra también vale cero."
+                ],
+                explicacion: "Paso 1: Dos magnitudes son inversamente proporcionales si al multiplicar una por un factor n, la otra queda dividida entre n (varían en sentido inverso). Paso 2: El producto de pares correspondientes es constante: k = x · y."
+            },
+            {
+                id: 14,
+                bloque: 3,
+                enunciado: "Seis pintores tardan 10 días en pintar un edificio trabajando al mismo ritmo. ¿Cuál es la constante de proporcionalidad inversa k y qué representa en este contexto?",
+                opciones: [
+                    "k = 60; representa el número de días que tardaría 1 solo pintor en hacer todo el trabajo.",
+                    "k = 1,67; representa los edificios pintados por día.",
+                    "k = 16; representa la suma de trabajadores y días.",
+                    "k = 0,6; representa la fracción de edificio pintada por hora."
+                ],
+                explicacion: "Paso 1: La constante de proporcionalidad inversa es el producto k = x · y = 6 pintores · 10 días = 60 jornadas-pintor. Paso 2: Por reducción a la unidad inversa, 1 solo pintor necesitaría 60 / 1 = 60 días."
+            },
+            {
+                id: 15,
+                bloque: 3,
+                enunciado: "Un grifo que arroja un caudal de 18 litros por minuto tarda 25 minutos en llenar un depósito. ¿Cuánto tiempo tardará en llenarlo otro grifo con un caudal de 30 litros por minuto?",
+                opciones: [
+                    "15 minutos",
+                    "41,7 minutos",
+                    "12 minutos",
+                    "20 minutos"
+                ],
+                explicacion: "Paso 1: A mayor caudal, menor tiempo de llenado (proporcionalidad inversa). Paso 2: Calculamos la capacidad total del depósito: k = 18 · 25 = 450 litros. Paso 3: Dividimos entre el nuevo caudal: t = 450 / 30 = 15 minutos."
+            },
+            {
+                id: 16,
+                bloque: 3,
+                enunciado: "Un tren que viaja a una velocidad media de 90 km/h cubre un trayecto en 4 horas. Si desea realizar el mismo trayecto en 3 horas, ¿a qué velocidad media deberá circular?",
+                opciones: [
+                    "120 km/h",
+                    "67,5 km/h",
+                    "110 km/h",
+                    "135 km/h"
+                ],
+                explicacion: "Paso 1: Para una misma distancia, velocidad y tiempo son inversamente proporcionales. Paso 2: Distancia total: d = 90 km/h · 4 h = 360 km. Paso 3: Velocidad necesaria para 3 h: v = 360 / 3 = 120 km/h."
+            },
+            {
+                id: 17,
+                bloque: 3,
+                enunciado: "En una granja hay pienso almacenado para alimentar a 24 vacas durante 15 días. Si se venden 4 vacas, ¿para cuántos días alcanzará la misma cantidad de pienso?",
+                opciones: [
+                    "18 días",
+                    "12,5 días",
+                    "20 días",
+                    "16 días"
+                ],
+                explicacion: "Paso 1: Si se venden 4 vacas, quedan 24 − 4 = 20 vacas. Paso 2: Número de animales y días de duración del pienso son inversamente proporcionales: 24 · 15 = 20 · x. Paso 3: Despejamos x = 360 / 20 = 18 días."
+            },
+            {
+                id: 18,
+                bloque: 3,
+                enunciado: "Completa la siguiente tabla de proporcionalidad inversa y calcula el valor de m + n:\nMagnitud X:  4   |   8   |   n\nMagnitud Y:  18  |   m   |   6",
+                opciones: [
+                    "21",
+                    "48",
+                    "15",
+                    "30"
+                ],
+                explicacion: "Paso 1: Calculamos la constante de proporcionalidad inversa: k = 4 · 18 = 72. Paso 2: Hallamos m = 72 / 8 = 9. Paso 3: Hallamos n = 72 / 6 = 12. Paso 4: Sumamos m + n = 9 + 12 = 21."
+            },
+
+            // ================= BLOQUE 4: PORCENTAJES Y RELACIONES (P19 - P24) =================
+            {
+                id: 19,
+                bloque: 4,
+                enunciado: "¿Cuál de las siguientes equivalencias entre porcentaje, fracción irreducible y número decimal es correcta?",
+                opciones: [
+                    "35% = 7/20 = 0,35",
+                    "35% = 35/10 = 3,5",
+                    "35% = 7/50 = 0,035",
+                    "35% = 3/5 = 0,6"
+                ],
+                explicacion: "Paso 1: El porcentaje 35% significa 35 de cada 100, es decir, la fracción 35/100. Paso 2: Simplificando entre 5 obtenemos la fracción irreducible 7/20. Paso 3: Al dividir 35 ÷ 100 obtenemos el número decimal 0,35."
+            },
+            {
+                id: 20,
+                bloque: 4,
+                enunciado: "Cálculo de una parte conocido el porcentaje y el total: En un instituto de 650 estudiantes, el 24% participa en actividades deportivas extraescolares. ¿Cuántos estudiantes participan?",
+                opciones: [
+                    "156 estudiantes",
+                    "144 estudiantes",
+                    "162 estudiantes",
+                    "130 estudiantes"
+                ],
+                explicacion: "Paso 1: Calculamos el 24% de 650 multiplicando el total por la razón decimal 0,24. Paso 2: 650 · 0,24 = (650 · 24) / 100 = 15 600 / 100 = 156 estudiantes."
+            },
+            {
+                id: 21,
+                bloque: 4,
+                enunciado: "Cálculo de la cantidad total conocido el porcentaje y la parte: El 18% de los asistentes a un congreso son médicos especialistas. Si hay 54 médicos especialistas, ¿cuántas personas asisten en total al congreso?",
+                opciones: [
+                    "300 personas",
+                    "972 personas",
+                    "270 personas",
+                    "324 personas"
+                ],
+                explicacion: "Paso 1: Sabemos que el 18% del total T es 54, es decir, 0,18 · T = 54. Paso 2: Despejamos el total T = 54 / 0,18 = (54 · 100) / 18 = 5400 / 18 = 300 personas."
+            },
+            {
+                id: 22,
+                bloque: 4,
+                enunciado: "Cálculo del porcentaje (razón) conocidos la parte y el total: De los 40 penaltis lanzados durante una temporada, un delantero ha marcado 34. ¿Qué porcentaje de acierto tiene?",
+                opciones: [
+                    "85%",
+                    "75%",
+                    "80%",
+                    "90%"
+                ],
+                explicacion: "Paso 1: Formamos la razón entre la parte acertada y el total de lanzamientos: 34 / 40 = 0,85. Paso 2: Multiplicamos por 100 para expresarlo en porcentaje: 0,85 · 100 = 85%."
+            },
+            {
+                id: 23,
+                bloque: 4,
+                enunciado: "En un depósito de agua quedan 420 litros, lo que supone exactamente el 35% de su capacidad máxima. ¿Cuántos litros caben en el depósito cuando está completamente lleno?",
+                opciones: [
+                    "1 200 litros",
+                    "1 470 litros",
+                    "980 litros",
+                    "1 050 litros"
+                ],
+                explicacion: "Paso 1: Planteamos la ecuación 0,35 · C = 420, donde C es la capacidad total. Paso 2: Despejamos C = 420 / 0,35 = 42 000 / 35 = 1 200 litros."
+            },
+            {
+                id: 24,
+                bloque: 4,
+                enunciado: "En una votación escolar se emitieron 250 votos válidos: Ana obtuvo 110 votos, Carlos 85 votos y el resto fueron votos en blanco. ¿Qué porcentaje del total representaron los votos en blanco?",
+                opciones: [
+                    "22%",
+                    "18%",
+                    "25%",
+                    "55%"
+                ],
+                explicacion: "Paso 1: Calculamos el número de votos en blanco: 250 − (110 + 85) = 250 − 195 = 55 votos. Paso 2: Calculamos el porcentaje respecto del total: (55 / 250) · 100 = 0,22 · 100 = 22%."
+            },
+
+            // ================= BLOQUE 5: AUMENTOS, DISMINUCIONES Y VIDA COTIDIANA (P25 - P30) =================
+            {
+                id: 25,
+                bloque: 5,
+                enunciado: "¿Qué índice de variación porcentual corresponde a un aumento del 15% y cuál a una disminución del 22%?",
+                opciones: [
+                    "1,15 para el aumento del 15%  y  0,78 para la disminución del 22%.",
+                    "0,15 para el aumento del 15%  y  0,22 para la disminución del 22%.",
+                    "1,15 para el aumento del 15%  y  1,22 para la disminución del 22%.",
+                    "0,85 para el aumento del 15%  y  0,78 para la disminución del 22%."
+                ],
+                explicacion: "Paso 1: Para un aumento del r%, el índice de variación es 1 + r/100 = 1 + 0,15 = 1,15. Paso 2: Para una disminución del r%, el índice de variación es 1 − r/100 = 1 − 0,22 = 0,78."
+            },
+            {
+                id: 26,
+                bloque: 5,
+                enunciado: "Un abrigo que costaba 140 € tiene en rebajas un descuento del 30%. ¿Cuál es su precio final tras aplicar el descuento?",
+                opciones: [
+                    "98 €",
+                    "110 €",
+                    "42 €",
+                    "102 €"
+                ],
+                explicacion: "Paso 1: Una disminución del 30% equivale a pagar el 70% del precio inicial (índice de variación = 1 − 0,30 = 0,70). Paso 2: Multiplicamos 140 · 0,70 = 98 €."
+            },
+            {
+                id: 27,
+                bloque: 5,
+                enunciado: "El precio sin IVA de un ordenador portátil es de 750 €. Si se le aplica un IVA del 21%, ¿cuánto pagará el cliente en total?",
+                opciones: [
+                    "907,50 €",
+                    "892,50 €",
+                    "921,00 €",
+                    "885,00 €"
+                ],
+                explicacion: "Paso 1: Un aumento del 21% corresponde al índice de variación 1 + 0,21 = 1,21. Paso 2: Calculamos el precio final: 750 · 1,21 = 907,50 € (750 € de base + 157,50 € de IVA)."
+            },
+            {
+                id: 28,
+                bloque: 5,
+                enunciado: "Tras aplicarnos un descuento del 15%, hemos pagado 68 € por unas zapatillas deportivas. ¿Cuál era su precio original antes de la rebaja?",
+                opciones: [
+                    "80 €",
+                    "78,20 €",
+                    "83 €",
+                    "85 €"
+                ],
+                explicacion: "Paso 1: Al descontar un 15%, el precio pagado (68 €) representa el 85% del precio original P: 0,85 · P = 68. Paso 2: Despejamos el precio inicial: P = 68 / 0,85 = 80 €."
+            },
+            {
+                id: 29,
+                bloque: 5,
+                enunciado: "Aumentos y disminuciones encadenados: El precio de una bicicleta de 500 € sube primero un 20% y posteriormente baja un 20% en promoción. ¿Cuál es su precio final?",
+                opciones: [
+                    "480 € (supone una disminución neta del 4% respecto al precio inicial).",
+                    "500 € (vuelve exactamente al precio original).",
+                    "520 € (supone un aumento neto del 4%).",
+                    "460 € (supone una disminución neta del 8%)."
+                ],
+                explicacion: "Paso 1: Aplicamos sucesivamente los índices de variación: subida del 20% (× 1,20) y bajada del 20% (× 0,80). Paso 2: Índice global = 1,20 · 0,80 = 0,96 (bajada neta del 4%). Paso 3: Precio final = 500 · 0,96 = 480 €."
+            },
+            {
+                id: 30,
+                bloque: 5,
+                enunciado: "Un embalse contenía 180 hm³ de agua en otoño. Gracias a las lluvias de invierno su volumen aumentó un 25%, y en primavera descendió un 10% por el riego. ¿Cuántos hm³ almacena al final?",
+                opciones: [
+                    "202,5 hm³",
+                    "207 hm³",
+                    "198 hm³",
+                    "210,5 hm³"
+                ],
+                explicacion: "Paso 1: Tras aumentar un 25% (× 1,25): 180 · 1,25 = 225 hm³. Paso 2: Tras descender un 10% (× 0,90): 225 · 0,90 = 202,5 hm³."
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // VARIABLES DE ESTADO DE SESIÓN
+        // ---------------------------------------------------------------------
+        let studentRecord = {
+            name: '',
+            group: '',
+            school: ''
+        };
+
+        let validationAttempted = false;
+        let sessionQuestions = [];
+        let userChoices = new Array(30).fill(null);
+        let currentQuestionIdx = 0;
+        let elapsedSecs = 0;
+        let timerInterval = null;
+        let reviewFilterStatus = 'all';
+        let cachedSavedAttempt = null;
+
+        // ---------------------------------------------------------------------
+        // CONTROL DE INTENTO ÚNICO POR ALUMNO EN localStorage
+        // ---------------------------------------------------------------------
+        function buildNormalizedStudentKey(name, group, school) {
+            const normalizePart = (txt) => String(txt || '')
+                .trim()
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/\s+/g, '_');
+
+            return `${STORAGE_KEY_PREFIX}${normalizePart(name)}__${normalizePart(group)}__${normalizePart(school)}`;
+        }
+
+        function findSavedAttemptForStudent(name, group, school) {
+            try {
+                const key = buildNormalizedStudentKey(name, group, school);
+                const raw = localStorage.getItem(key);
+                if (!raw) return null;
+                return JSON.parse(raw);
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function persistCompletedAttemptToStorage(attemptPayload) {
+            try {
+                const key = buildNormalizedStudentKey(
+                    attemptPayload.studentRecord.name,
+                    attemptPayload.studentRecord.group,
+                    attemptPayload.studentRecord.school
+                );
+                localStorage.setItem(key, JSON.stringify(attemptPayload));
+            } catch (err) {
+                // Silencioso si el almacenamiento estuviera restringido
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // ALGORITMO FISHER-YATES (SIN MUTAR EL ARRAY ORIGINAL)
+        // ---------------------------------------------------------------------
+        function shuffleFisherYates(array) {
+            const copy = [...array];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = tmp;
+            }
+            return copy;
+        }
+
+        // Genera una sesión nueva reordenando al azar las 30 preguntas y sus 4 opciones
+        function initializeRandomizedSession() {
+            const shuffledQuestions = shuffleFisherYates(BANCO_PREGUNTAS);
+
+            sessionQuestions = shuffledQuestions.map((q) => {
+                // La respuesta correcta original siempre está en el índice 0
+                const correctText = q.opciones[0];
+                const shuffledOptions = shuffleFisherYates(q.opciones);
+                const newCorrectIndex = shuffledOptions.indexOf(correctText);
+
+                return {
+                    id: q.id,
+                    bloque: q.bloque,
+                    enunciado: q.enunciado,
+                    opciones: shuffledOptions,
+                    correctIndex: newCorrectIndex,
+                    explicacion: q.explicacion
+                };
+            });
+
+            userChoices = new Array(sessionQuestions.length).fill(null);
+            currentQuestionIdx = 0;
+            elapsedSecs = 0;
+        }
+
+        // ---------------------------------------------------------------------
+        // CRONÓMETRO EN VIVO (MM:SS)
+        // ---------------------------------------------------------------------
+        function formatMMSS(totalSeconds) {
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function startLiveTimer() {
+            stopLiveTimer();
+            elapsedSecs = 0;
+            document.getElementById('header-live-timer').textContent = formatMMSS(0);
+            timerInterval = setInterval(() => {
+                elapsedSecs++;
+                document.getElementById('header-live-timer').textContent = formatMMSS(elapsedSecs);
+            }, 1000);
+        }
+
+        function stopLiveTimer() {
+            if (timerInterval !== null) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // VALIDACIÓN ESTRICTA EN TIEMPO REAL E INLINE (SIN alert())
+        // ---------------------------------------------------------------------
+        function applyFieldErrorState(inputId, errorId, hasError) {
+            const inputEl = document.getElementById(inputId);
+            const errorEl = document.getElementById(errorId);
+
+            if (hasError) {
+                inputEl.classList.remove('border-slate-300', 'focus:ring-indigo-600', 'focus:border-indigo-600');
+                inputEl.classList.add('border-rose-500', 'bg-rose-50/40', 'focus:ring-rose-500', 'focus:border-rose-500');
+                errorEl.classList.remove('hidden');
+            } else {
+                inputEl.classList.remove('border-rose-500', 'bg-rose-50/40', 'focus:ring-rose-500', 'focus:border-rose-500');
+                inputEl.classList.add('border-slate-300', 'focus:ring-indigo-600', 'focus:border-indigo-600');
+                errorEl.classList.add('hidden');
+            }
+        }
+
+        function validateNameField() {
+            const val = document.getElementById('field-student-name').value.trim();
+            const textSpan = document.getElementById('error-student-name-text');
+
+            if (val.length === 0) {
+                textSpan.textContent = 'El nombre completo del alumno/a es obligatorio.';
+                applyFieldErrorState('field-student-name', 'error-student-name', true);
+                return false;
+            }
+            if (val.length < 3) {
+                textSpan.textContent = 'Introduce al menos 3 caracteres para el nombre completo.';
+                applyFieldErrorState('field-student-name', 'error-student-name', true);
+                return false;
+            }
+            applyFieldErrorState('field-student-name', 'error-student-name', false);
+            return true;
+        }
+
+        function validateRequiredTextField(inputId, errorId) {
+            const val = document.getElementById(inputId).value.trim();
+            const isValid = val.length > 0;
+            applyFieldErrorState(inputId, errorId, !isValid);
+            return isValid;
+        }
+
+        function onIdentificationInput() {
+            document.getElementById('duplicate-attempt-banner').classList.add('hidden');
+            cachedSavedAttempt = null;
+
+            if (!validationAttempted) return;
+
+            const nameOk = validateNameField();
+            const groupOk = validateRequiredTextField('field-student-group', 'error-student-group');
+            const schoolOk = validateRequiredTextField('field-student-school', 'error-student-school');
+
+            if (nameOk && groupOk && schoolOk) {
+                document.getElementById('form-validation-alert').classList.add('hidden');
+            }
+        }
+
+        function handleBeginQuiz(event) {
+            event.preventDefault();
+            validationAttempted = true;
+
+            const nameOk = validateNameField();
+            const groupOk = validateRequiredTextField('field-student-group', 'error-student-group');
+            const schoolOk = validateRequiredTextField('field-student-school', 'error-student-school');
+
+            if (!nameOk || !groupOk || !schoolOk) {
+                document.getElementById('form-validation-alert').classList.remove('hidden');
+                return;
+            }
+
+            document.getElementById('form-validation-alert').classList.add('hidden');
+
+            const candidateName = document.getElementById('field-student-name').value.trim();
+            const candidateGroup = document.getElementById('field-student-group').value.trim();
+            const candidateSchool = document.getElementById('field-student-school').value.trim();
+
+            // Comprobación de intento único por alumno en localStorage
+            const existingAttempt = findSavedAttemptForStudent(candidateName, candidateGroup, candidateSchool);
+            if (existingAttempt) {
+                cachedSavedAttempt = existingAttempt;
+                const detailsEl = document.getElementById('duplicate-attempt-details');
+                detailsEl.innerHTML = `El alumno/a <strong>${existingAttempt.studentRecord.name}</strong> (${existingAttempt.studentRecord.group} - ${existingAttempt.studentRecord.school}) ya completó esta evaluación el <strong>${existingAttempt.completedDateStr}</strong> con una calificación de <strong>${existingAttempt.results.formattedScore} / 10 (${existingAttempt.results.qualitative})</strong>. Debido a la norma de intento único, no se permite iniciar un nuevo intento.`;
+                document.getElementById('duplicate-attempt-banner').classList.remove('hidden');
+                return;
+            }
+
+            studentRecord = {
+                name: candidateName,
+                group: candidateGroup,
+                school: candidateSchool
+            };
+
+            document.getElementById('header-student-badge').textContent = `${studentRecord.name} · ${studentRecord.group}`;
+
+            initializeRandomizedSession();
+            startLiveTimer();
+
+            document.getElementById('screen-identification').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            document.getElementById('header-exam-bar').classList.remove('hidden');
+            document.getElementById('header-progress-section').classList.remove('hidden');
+
+            renderNavigatorGrid30();
+            renderActiveQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function loadSavedAttemptAndShowResults() {
+            if (!cachedSavedAttempt) return;
+
+            studentRecord = cachedSavedAttempt.studentRecord;
+            sessionQuestions = cachedSavedAttempt.sessionQuestions;
+            userChoices = cachedSavedAttempt.userChoices;
+            elapsedSecs = cachedSavedAttempt.elapsedSecs;
+
+            document.getElementById('header-student-badge').textContent = `${studentRecord.name} · ${studentRecord.group}`;
+            document.getElementById('header-live-timer').textContent = formatMMSS(elapsedSecs);
+            document.getElementById('header-exam-bar').classList.remove('hidden');
+            document.getElementById('header-progress-section').classList.add('hidden');
+
+            document.getElementById('screen-identification').classList.add('hidden');
+            renderResultsScreen(cachedSavedAttempt.results, cachedSavedAttempt.completedDateStr);
+        }
+
+        function downloadSavedAttemptPdfDirectly() {
+            if (!cachedSavedAttempt) return;
+
+            studentRecord = cachedSavedAttempt.studentRecord;
+            sessionQuestions = cachedSavedAttempt.sessionQuestions;
+            userChoices = cachedSavedAttempt.userChoices;
+            elapsedSecs = cachedSavedAttempt.elapsedSecs;
+
+            generateAcademicPdfReport(cachedSavedAttempt.completedDateTimeStr);
+        }
+
+        // ---------------------------------------------------------------------
+        // RENDERIZADO DE LA PREGUNTA Y DEL NAVEGADOR DE 30 CASILLAS
+        // ---------------------------------------------------------------------
+        function updateCountersAndProgress() {
+            const total = sessionQuestions.length;
+            const answered = userChoices.filter((c) => c !== null).length;
+            const pending = total - answered;
+            const pct = Math.round((answered / total) * 100);
+
+            document.getElementById('header-progress-text').textContent = `Respondidas: ${answered} / ${total} (${pct}%)`;
+            document.getElementById('header-progress-fill').style.width = `${pct}%`;
+
+            document.getElementById('sidebar-answered-counter').textContent = `${answered} / ${total}`;
+            document.getElementById('sidebar-pending-counter').textContent = `${pending}`;
+        }
+
+        function renderNavigatorGrid30() {
+            const grid = document.getElementById('navigator-grid-30');
+            grid.innerHTML = '';
+
+            sessionQuestions.forEach((_, idx) => {
+                const isAnswered = userChoices[idx] !== null;
+                const isCurrent = idx === currentQuestionIdx;
+
+                const cellBtn = document.createElement('button');
+                cellBtn.type = 'button';
+                cellBtn.textContent = idx + 1;
+                cellBtn.setAttribute('aria-label', `Ir a la pregunta ${idx + 1}`);
+                cellBtn.onclick = () => goToQuestionIndex(idx);
+
+                let classes = 'w-full aspect-square rounded-lg font-bold text-xs flex items-center justify-center transition-all cursor-pointer ';
+
+                if (isCurrent) {
+                    classes += 'ring-2 ring-blue-600 ring-offset-1 z-10 ';
+                }
+
+                if (isAnswered) {
+                    classes += 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs';
+                } else {
+                    classes += 'bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200';
+                }
+
+                cellBtn.className = classes;
+                grid.appendChild(cellBtn);
+            });
+
+            updateCountersAndProgress();
+        }
+
+        function renderActiveQuestion() {
+            const q = sessionQuestions[currentQuestionIdx];
+            const selectedOptionIdx = userChoices[currentQuestionIdx];
+            const isAnswered = selectedOptionIdx !== null;
+
+            document.getElementById('quiz-number-pill').textContent = `Pregunta ${currentQuestionIdx + 1} de ${sessionQuestions.length}`;
+            document.getElementById('quiz-block-pill').textContent = BLOCK_LABELS[q.bloque];
+
+            const statePill = document.getElementById('quiz-state-pill');
+            const eraseBtn = document.getElementById('btn-clear-choice');
+
+            if (isAnswered) {
+                statePill.textContent = 'Respondida';
+                statePill.className = 'bg-emerald-100 text-emerald-800 font-bold text-xs px-3 py-1 rounded-full';
+                eraseBtn.classList.remove('hidden');
+            } else {
+                statePill.textContent = 'Pendiente';
+                statePill.className = 'bg-slate-200 text-slate-700 font-semibold text-xs px-3 py-1 rounded-full';
+                eraseBtn.classList.add('hidden');
+            }
+
+            // Respetamos saltos de línea si el enunciado incluye tabla de valores
+            const statementEl = document.getElementById('quiz-question-statement');
+            statementEl.style.whiteSpace = 'pre-line';
+            statementEl.textContent = `${currentQuestionIdx + 1}. ${q.enunciado}`;
+
+            const optionsWrapper = document.getElementById('quiz-options-wrapper');
+            optionsWrapper.innerHTML = '';
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            q.opciones.forEach((optText, idx) => {
+                const isSelected = selectedOptionIdx === idx;
+
+                const optBtn = document.createElement('button');
+                optBtn.type = 'button';
+                optBtn.setAttribute('role', 'radio');
+                optBtn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+                optBtn.onclick = () => selectOrToggleOption(idx);
+
+                optBtn.className = `w-full text-left p-4 rounded-xl border transition-all flex items-start space-x-3.5 cursor-pointer ${
+                    isSelected
+                        ? 'border-indigo-600 bg-indigo-50/85 text-indigo-950 font-semibold shadow-xs ring-1 ring-indigo-600'
+                        : 'border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-800'
+                }`;
+
+                const letterBadge = document.createElement('span');
+                letterBadge.className = `w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors ${
+                    isSelected
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-slate-100 text-slate-600 border border-slate-300'
+                }`;
+                letterBadge.textContent = optionLetters[idx];
+
+                const textSpan = document.createElement('span');
+                textSpan.className = 'text-sm sm:text-base leading-snug';
+                textSpan.textContent = optText;
+
+                optBtn.appendChild(letterBadge);
+                optBtn.appendChild(textSpan);
+                optionsWrapper.appendChild(optBtn);
+            });
+
+            document.getElementById('btn-prev-question').disabled = (currentQuestionIdx === 0);
+            document.getElementById('btn-next-question').disabled = (currentQuestionIdx === sessionQuestions.length - 1);
+
+            renderNavigatorGrid30();
+        }
+
+        function selectOrToggleOption(optionIdx) {
+            if (userChoices[currentQuestionIdx] === optionIdx) {
+                userChoices[currentQuestionIdx] = null;
+            } else {
+                userChoices[currentQuestionIdx] = optionIdx;
+            }
+            renderActiveQuestion();
+        }
+
+        function clearChoiceForCurrentQuestion() {
+            userChoices[currentQuestionIdx] = null;
+            renderActiveQuestion();
+        }
+
+        function moveQuestion(delta) {
+            const next = currentQuestionIdx + delta;
+            if (next >= 0 && next < sessionQuestions.length) {
+                currentQuestionIdx = next;
+                renderActiveQuestion();
+            }
+        }
+
+        function goToQuestionIndex(idx) {
+            if (idx >= 0 && idx < sessionQuestions.length) {
+                currentQuestionIdx = idx;
+                renderActiveQuestion();
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // MODAL PERSONALIZADO DE CONFIRMACIÓN DE ENTREGA
+        // ---------------------------------------------------------------------
+        function openSubmitConfirmModal() {
+            const answered = userChoices.filter((c) => c !== null).length;
+            const pending = sessionQuestions.length - answered;
+
+            document.getElementById('modal-answered-num').textContent = `${answered} / 30`;
+            document.getElementById('modal-pending-num').textContent = `${pending}`;
+
+            const iconEl = document.getElementById('submit-modal-icon');
+            const msgEl = document.getElementById('submit-modal-message');
+
+            if (pending > 0) {
+                iconEl.className = 'w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl flex-shrink-0';
+                iconEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+                msgEl.innerHTML = `Atención: aún quedan <strong>${pending} pregunta(s) sin responder</strong>. Si entregas ahora, contarán como en blanco. ¿Confirmas la entrega definitiva?`;
+            } else {
+                iconEl.className = 'w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0';
+                iconEl.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                msgEl.innerHTML = 'Has respondido a las <strong>30 preguntas</strong> del cuestionario. ¿Confirmas la entrega definitiva para registrar tu calificación oficial?';
+            }
+
+            document.getElementById('submit-confirm-modal').classList.remove('hidden');
+        }
+
+        function closeSubmitConfirmModal() {
+            document.getElementById('submit-confirm-modal').classList.add('hidden');
+        }
+
+        // ---------------------------------------------------------------------
+        // EVALUACIÓN, PERSISTENCIA DEL INTENTO ÚNICO Y PANTALLA DE RESULTADOS
+        // ---------------------------------------------------------------------
+        function computeQualitativeGrade(score) {
+            if (score >= 9.0) return 'Sobresaliente';
+            if (score >= 7.0) return 'Notable';
+            if (score >= 6.0) return 'Bien';
+            if (score >= 5.0) return 'Suficiente';
+            return 'Insuficiente';
+        }
+
+        function evaluateSessionResults() {
+            let hits = 0;
+            let misses = 0;
+            let blanks = 0;
+
+            const blockBreakdown = {
+                1: { total: 0, hits: 0, misses: 0, blanks: 0 },
+                2: { total: 0, hits: 0, misses: 0, blanks: 0 },
+                3: { total: 0, hits: 0, misses: 0, blanks: 0 },
+                4: { total: 0, hits: 0, misses: 0, blanks: 0 },
+                5: { total: 0, hits: 0, misses: 0, blanks: 0 }
+            };
+
+            sessionQuestions.forEach((q, idx) => {
+                const choice = userChoices[idx];
+                blockBreakdown[q.bloque].total++;
+
+                if (choice === null) {
+                    blanks++;
+                    blockBreakdown[q.bloque].blanks++;
+                } else if (choice === q.correctIndex) {
+                    hits++;
+                    blockBreakdown[q.bloque].hits++;
+                } else {
+                    misses++;
+                    blockBreakdown[q.bloque].misses++;
+                }
+            });
+
+            // Proporción exacta sobre 10: (aciertos * 10) / 30 = aciertos * (1/3)
+            const numericScore = (hits * 10) / 30;
+            const formattedScore = numericScore.toFixed(2);
+            const qualitative = computeQualitativeGrade(numericScore);
+            const percentage = Math.round((hits / 30) * 100);
+
+            return {
+                hits,
+                misses,
+                blanks,
+                numericScore,
+                formattedScore,
+                qualitative,
+                percentage,
+                blockBreakdown
+            };
+        }
+
+        function confirmDeliveryAndGrade() {
+            closeSubmitConfirmModal();
+            stopLiveTimer();
+
+            const results = evaluateSessionResults();
+            const now = new Date();
+            const completedDateStr = now.toLocaleDateString('es-ES');
+            const completedDateTimeStr = now.toLocaleString('es-ES');
+
+            // Guardar el intento único en localStorage vinculado al alumno
+            persistCompletedAttemptToStorage({
+                studentRecord: { ...studentRecord },
+                sessionQuestions: [...sessionQuestions],
+                userChoices: [...userChoices],
+                elapsedSecs,
+                results,
+                completedDateStr,
+                completedDateTimeStr
+            });
+
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('header-progress-section').classList.add('hidden');
+
+            renderResultsScreen(results, completedDateStr);
+        }
+
+        function renderResultsScreen(results, dateLabel) {
+            const durationStr = formatMMSS(elapsedSecs);
+
+            document.getElementById('screen-results').classList.remove('hidden');
+
+            document.getElementById('results-student-summary').textContent =
+                `Alumno/a: ${studentRecord.name}  |  Curso/Grupo: ${studentRecord.group}  |  Centro: ${studentRecord.school}  |  Fecha: ${dateLabel}`;
+
+            document.getElementById('res-final-score').textContent = results.formattedScore;
+            document.getElementById('res-qualitative-label').textContent = results.qualitative;
+            document.getElementById('res-accuracy-pct').textContent = `${results.percentage}% acierto`;
+            document.getElementById('res-hits').textContent = results.hits;
+            document.getElementById('res-misses').textContent = results.misses;
+            document.getElementById('res-blanks').textContent = results.blanks;
+            document.getElementById('res-duration').textContent = durationStr;
+
+            const badge = document.getElementById('results-qualitative-badge');
+            badge.textContent = `${results.qualitative} (${results.formattedScore}/10)`;
+            if (results.numericScore >= 7) {
+                badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500 text-white';
+            } else if (results.numericScore >= 5) {
+                badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-slate-950';
+            } else {
+                badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500 text-white';
+            }
+
+            // Barras de rendimiento por los 5 bloques temáticos
+            const barsContainer = document.getElementById('results-blocks-bars');
+            barsContainer.innerHTML = '';
+
+            for (let b = 1; b <= 5; b++) {
+                const bInfo = results.blockBreakdown[b];
+                const bPct = bInfo.total > 0 ? Math.round((bInfo.hits / bInfo.total) * 100) : 0;
+                const fillClass = bPct >= 70 ? 'bg-emerald-500' : (bPct >= 50 ? 'bg-indigo-600' : 'bg-rose-500');
+
+                const item = document.createElement('div');
+                item.className = 'bg-white p-3.5 rounded-xl border border-slate-200 space-y-2';
+                item.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="font-bold text-slate-800">${BLOCK_LABELS[b]}</span>
+                        <span class="font-extrabold ${bPct >= 50 ? 'text-emerald-700' : 'text-rose-600'}">
+                            ${bInfo.hits} / ${bInfo.total} aciertos (${bPct}%)
+                        </span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                        <div class="${fillClass} h-2.5 rounded-full transition-all duration-500" style="width: ${bPct}%;"></div>
+                    </div>
+                `;
+                barsContainer.appendChild(item);
+            }
+
+            reviewFilterStatus = 'all';
+            document.getElementById('filter-block-dropdown').value = 'all';
+            updateReviewFilterTabs();
+            renderInteractiveReviewCards();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setReviewFilterStatus(status) {
+            reviewFilterStatus = status;
+            updateReviewFilterTabs();
+            renderInteractiveReviewCards();
+        }
+
+        function updateReviewFilterTabs() {
+            ['all', 'correct', 'incorrect', 'blank'].forEach((key) => {
+                const btn = document.getElementById(`filter-status-${key}`);
+                if (key === reviewFilterStatus) {
+                    btn.className = 'px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition cursor-pointer';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer';
+                }
+            });
+        }
+
+        function renderInteractiveReviewCards() {
+            const container = document.getElementById('review-cards-list');
+            container.innerHTML = '';
+
+            const blockFilter = document.getElementById('filter-block-dropdown').value;
+            const letters = ['A', 'B', 'C', 'D'];
+            let renderedCount = 0;
+
+            sessionQuestions.forEach((q, idx) => {
+                const choice = userChoices[idx];
+                const state = choice === null ? 'blank' : (choice === q.correctIndex ? 'correct' : 'incorrect');
+
+                if (reviewFilterStatus !== 'all' && state !== reviewFilterStatus) return;
+                if (blockFilter !== 'all' && String(q.bloque) !== blockFilter) return;
+
+                renderedCount++;
+
+                const userAnswerText = choice !== null
+                    ? `${letters[choice]}) ${q.opciones[choice]}`
+                    : 'Sin responder';
+                const correctAnswerText = `${letters[q.correctIndex]}) ${q.opciones[q.correctIndex]}`;
+
+                let cardStyle = 'border-slate-200 bg-slate-50/50';
+                let statusBadge = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700"><i class="fa-regular fa-circle mr-1"></i>Sin responder</span>';
+
+                if (state === 'correct') {
+                    cardStyle = 'border-emerald-200 bg-emerald-50/40';
+                    statusBadge = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-circle-check mr-1"></i>Acertada</span>';
+                } else if (state === 'incorrect') {
+                    cardStyle = 'border-rose-200 bg-rose-50/40';
+                    statusBadge = '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800"><i class="fa-solid fa-circle-xmark mr-1"></i>Fallada</span>';
+                }
+
+                const card = document.createElement('article');
+                card.className = `p-4 sm:p-5 rounded-2xl border ${cardStyle} space-y-2.5`;
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div class="space-y-1 max-w-3xl">
+                            <span class="text-[11px] font-bold text-indigo-700 uppercase tracking-wide">${BLOCK_LABELS[q.bloque]}</span>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base whitespace-pre-line">${idx + 1}. ${q.enunciado}</h4>
+                        </div>
+                        <div class="flex-shrink-0">${statusBadge}</div>
+                    </div>
+
+                    <div class="text-xs sm:text-sm space-y-1 pt-1">
+                        <p class="${state === 'correct' ? 'text-emerald-900 font-semibold' : (state === 'incorrect' ? 'text-rose-800 font-semibold' : 'text-slate-600 italic')}">
+                            <strong>Respuesta marcada:</strong> ${userAnswerText}
+                        </p>
+                        ${state !== 'correct' ? `<p class="text-emerald-900 font-semibold"><strong>Respuesta correcta:</strong> ${correctAnswerText}</p>` : ''}
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200/90 text-xs text-slate-700 leading-relaxed">
+                        <strong class="text-indigo-700"><i class="fa-solid fa-book-open mr-1"></i>Justificación didáctica paso a paso:</strong> ${q.explicacion}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            if (renderedCount === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 text-slate-500 text-sm bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+                        <i class="fa-solid fa-filter-circle-xmark text-2xl text-slate-400 mb-2"></i>
+                        <p>No hay preguntas que coincidan con el filtro seleccionado.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function returnToStudentLoginScreen() {
+            stopLiveTimer();
+            validationAttempted = false;
+            cachedSavedAttempt = null;
+
+            document.getElementById('field-student-name').value = '';
+            document.getElementById('field-student-group').value = '';
+            document.getElementById('field-student-school').value = '';
+
+            applyFieldErrorState('field-student-name', 'error-student-name', false);
+            applyFieldErrorState('field-student-group', 'error-student-group', false);
+            applyFieldErrorState('field-student-school', 'error-student-school', false);
+            document.getElementById('form-validation-alert').classList.add('hidden');
+            document.getElementById('duplicate-attempt-banner').classList.add('hidden');
+
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('header-exam-bar').classList.add('hidden');
+            document.getElementById('header-progress-section').classList.add('hidden');
+            document.getElementById('screen-identification').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ---------------------------------------------------------------------
+        // SANITIZACIÓN DE CARACTERES PARA jsPDF (HELVETICA ESTÁNDAR)
+        // Conserva tildes, ñ y € en español, y adapta operadores matemáticos
+        // (·, ÷, −, √, ², ³, ≈) para una impresión nítida sin caracteres rotos.
+        // ---------------------------------------------------------------------
+        function sanitizePdfText(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/\n/g, ' | ')
+                .replace(/·/g, ' x ')
+                .replace(/×/g, 'x')
+                .replace(/÷/g, '/')
+                .replace(/−/g, '-')
+                .replace(/—/g, '-')
+                .replace(/–/g, '-')
+                .replace(/√/g, 'raiz de ')
+                .replace(/²/g, '^2')
+                .replace(/³/g, '^3')
+                .replace(/≈/g, '~=')
+                .replace(/€/g, 'EUR');
+        }
+
+        // ---------------------------------------------------------------------
+        // GENERACIÓN DE INFORME PDF ACADÉMICO MULTIPÁGINA CON jsPDF
+        // ---------------------------------------------------------------------
+        function generateAcademicPdfReport(customDateTimeStr) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'p',
+                unit: 'mm',
+                format: 'a4'
+            });
+
+            const results = evaluateSessionResults();
+            const durationStr = formatMMSS(elapsedSecs);
+            const dateTimeStr = customDateTimeStr || new Date().toLocaleString('es-ES');
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+            const marginLeft = 14;
+            const marginRight = 14;
+            const usableWidth = pageWidth - marginLeft - marginRight;
+            const bottomMargin = 18;
+
+            let y = 18;
+
+            function checkPageBreak(neededHeight) {
+                if (y + neededHeight > pageHeight - bottomMargin) {
+                    doc.addPage();
+                    y = 18;
+                }
+                return y;
+            }
+
+            // 1. ENCABEZADO ACADÉMICO INSTITUCIONAL
+            doc.setFillColor(15, 23, 42); // Slate-900
+            doc.rect(0, 0, pageWidth, 30, 'F');
+            doc.setFillColor(79, 70, 229); // Indigo-600
+            doc.rect(0, 30, pageWidth, 2, 'F');
+
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(13.5);
+            doc.text(sanitizePdfText('INFORME ACADÉMICO DE EVALUACIÓN - INTENTO ÚNICO'), marginLeft, 12);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9);
+            doc.setTextColor(203, 213, 225);
+            doc.text(sanitizePdfText('Matemáticas: Proporcionalidad y Porcentajes (30 Preguntas)'), marginLeft, 19);
+
+            doc.setFontSize(8);
+            doc.setTextColor(148, 163, 184);
+            doc.text(sanitizePdfText(`Fecha y hora de registro: ${dateTimeStr}`), marginLeft, 25.5);
+
+            // 2. FICHA CON DATOS DEL ALUMNO Y RESUMEN DE CALIFICACIÓN
+            y = 38;
+
+            // Caja izquierda: Datos del alumno
+            doc.setFillColor(248, 250, 252);
+            doc.setDrawColor(203, 213, 225);
+            doc.rect(marginLeft, y, 108, 30, 'FD');
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8);
+            doc.setTextColor(79, 70, 229);
+            doc.text(sanitizePdfText('DATOS DEL ALUMNO/A'), marginLeft + 3.5, y + 5.5);
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9);
+            doc.setTextColor(15, 23, 42);
+            doc.text(sanitizePdfText(`Nombre: ${studentRecord.name}`), marginLeft + 3.5, y + 12.5);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.5);
+            doc.setTextColor(51, 65, 85);
+            doc.text(sanitizePdfText(`Curso / Grupo: ${studentRecord.group}`), marginLeft + 3.5, y + 18.5);
+            doc.text(sanitizePdfText(`Centro Educativo: ${studentRecord.school}`), marginLeft + 3.5, y + 24.5);
+
+            // Caja derecha: Calificación oficial
+            doc.setFillColor(238, 242, 255);
+            doc.setDrawColor(165, 180, 252);
+            doc.rect(marginLeft + 112, y, 70, 30, 'FD');
+
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8);
+            doc.setTextColor(79, 70, 229);
+            doc.text(sanitizePdfText('CALIFICACIÓN OFICIAL'), marginLeft + 115.5, y + 5.5);
+
+            doc.setFontSize(14.5);
+            doc.setTextColor(15, 23, 42);
+            doc.text(sanitizePdfText(`${results.formattedScore} / 10`), marginLeft + 115.5, y + 13);
+
+            doc.setFontSize(8.8);
+            doc.setTextColor(55, 48, 163);
+            doc.text(sanitizePdfText(`${results.qualitative} (${results.percentage}%)`), marginLeft + 115.5, y + 19);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(7.5);
+            doc.setTextColor(51, 65, 85);
+            doc.text(
+                sanitizePdfText(`Aciertos: ${results.hits} | Fallos: ${results.misses} | Blanco: ${results.blanks}`),
+                marginLeft + 115.5,
+                y + 24.2
+            );
+            doc.text(
+                sanitizePdfText(`Tiempo invertido: ${durationStr}`),
+                marginLeft + 115.5,
+                y + 28.2
+            );
+
+            y += 36;
+
+            // 3. TABLA RESUMEN POR BLOQUES TEMÁTICOS
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10);
+            doc.setTextColor(15, 23, 42);
+            doc.text(sanitizePdfText('Desglose de Rendimiento por Bloques Temáticos (6 preguntas por bloque)'), marginLeft, y);
+            y += 3.5;
+
+            doc.setFillColor(49, 46, 129); // Indigo-900
+            doc.rect(marginLeft, y, usableWidth, 6.5, 'F');
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8);
+            doc.setTextColor(255, 255, 255);
+            doc.text(sanitizePdfText('Bloque Temático'), marginLeft + 3, y + 4.4);
+            doc.text(sanitizePdfText('Aciertos / Total'), marginLeft + 130, y + 4.4);
+            doc.text(sanitizePdfText('Porcentaje'), marginLeft + 162, y + 4.4);
+            y += 6.5;
+
+            for (let b = 1; b <= 5; b++) {
+                const bInfo = results.blockBreakdown[b];
+                const bPct = bInfo.total > 0 ? Math.round((bInfo.hits / bInfo.total) * 100) : 0;
+
+                doc.setFillColor(b % 2 === 0 ? 248 : 255, 250, 252);
+                doc.setDrawColor(226, 232, 240);
+                doc.rect(marginLeft, y, usableWidth, 6.5, 'FD');
+
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(7.8);
+                doc.setTextColor(30, 41, 59);
+                doc.text(sanitizePdfText(BLOCK_LABELS[b]), marginLeft + 3, y + 4.4);
+
+                doc.setFont('helvetica', 'bold');
+                doc.text(sanitizePdfText(`${bInfo.hits} / ${bInfo.total}`), marginLeft + 136, y + 4.4);
+                doc.text(sanitizePdfText(`${bPct}%`), marginLeft + 166, y + 4.4);
+
+                y += 6.5;
+            }
+
+            y += 8;
+
+            // 4. REVISIÓN DETALLADA DE LAS 30 PREGUNTAS
+            checkPageBreak(14);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.setTextColor(15, 23, 42);
+            doc.text(sanitizePdfText('Revisión Detallada de las 30 Preguntas y Justificaciones Didácticas'), marginLeft, y);
+            y += 5;
+
+            sessionQuestions.forEach((q, idx) => {
+                const choice = userChoices[idx];
+                const statusTag = choice === null
+                    ? 'SIN RESPONDER'
+                    : (choice === q.correctIndex ? 'ACERTADA' : 'FALLADA');
+
+                const qHeader = sanitizePdfText(`${idx + 1}. [${BLOCK_LABELS[q.bloque]}] ${q.enunciado}`);
+                const studentLine = sanitizePdfText(
+                    choice !== null
+                        ? `Respuesta marcada: ${optionLetters[choice]}) ${q.opciones[choice]}`
+                        : 'Respuesta marcada: Sin responder'
+                );
+                const solutionLine = sanitizePdfText(
+                    `Respuesta correcta: ${optionLetters[q.correctIndex]}) ${q.opciones[q.correctIndex]}`
+                );
+                const rationaleLine = sanitizePdfText(`Justificación didáctica: ${q.explicacion}`);
+
+                const splitHeader = doc.splitTextToSize(qHeader, usableWidth - 33);
+                const splitStudent = doc.splitTextToSize(studentLine, usableWidth - 6);
+                const splitSolution = statusTag !== 'ACERTADA'
+                    ? doc.splitTextToSize(solutionLine, usableWidth - 6)
+                    : [];
+                const splitRationale = doc.splitTextToSize(rationaleLine, usableWidth - 6);
+
+                const itemHeight =
+                    (splitHeader.length * 4) +
+                    (splitStudent.length * 3.8) +
+                    (splitSolution.length * 3.8) +
+                    (splitRationale.length * 3.6) + 6;
+
+                checkPageBreak(itemHeight);
+
+                // Enunciado
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(8.7);
+                doc.setTextColor(15, 23, 42);
+                doc.text(splitHeader, marginLeft, y);
+
+                // Etiqueta de estado
+                if (statusTag === 'ACERTADA') {
+                    doc.setFillColor(209, 250, 229);
+                    doc.setTextColor(6, 95, 70);
+                    doc.rect(pageWidth - marginRight - 29, y - 3.2, 29, 5, 'F');
+                    doc.setFontSize(7.2);
+                    doc.text('ACERTADA', pageWidth - marginRight - 25.5, y + 0.3);
+                } else if (statusTag === 'FALLADA') {
+                    doc.setFillColor(254, 226, 226);
+                    doc.setTextColor(153, 27, 27);
+                    doc.rect(pageWidth - marginRight - 29, y - 3.2, 29, 5, 'F');
+                    doc.setFontSize(7.2);
+                    doc.text('FALLADA', pageWidth - marginRight - 23.5, y + 0.3);
+                } else {
+                    doc.setFillColor(241, 245, 249);
+                    doc.setTextColor(71, 85, 105);
+                    doc.rect(pageWidth - marginRight - 29, y - 3.2, 29, 5, 'F');
+                    doc.setFontSize(6.5);
+                    doc.text('SIN RESPONDER', pageWidth - marginRight - 28, y + 0.3);
+                }
+
+                y += splitHeader.length * 4;
+
+                // Respuesta marcada
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8.1);
+                if (statusTag === 'ACERTADA') {
+                    doc.setTextColor(6, 95, 70);
+                } else if (statusTag === 'FALLADA') {
+                    doc.setTextColor(153, 27, 27);
+                } else {
+                    doc.setTextColor(100, 116, 139);
+                }
+                doc.text(splitStudent, marginLeft + 3, y);
+                y += splitStudent.length * 3.8;
+
+                // Respuesta correcta si no acertó
+                if (statusTag !== 'ACERTADA') {
+                    doc.setTextColor(6, 95, 70);
+                    doc.text(splitSolution, marginLeft + 3, y);
+                    y += splitSolution.length * 3.8;
+                }
+
+                // Justificación didáctica
+                doc.setFontSize(7.7);
+                doc.setTextColor(71, 85, 105);
+                doc.text(splitRationale, marginLeft + 3, y);
+                y += splitRationale.length * 3.6 + 3.5;
+
+                // Separador horizontal sutil
+                doc.setDrawColor(226, 232, 240);
+                doc.line(marginLeft, y - 1.5, pageWidth - marginRight, y - 1.5);
+            });
+
+            // 5. NUMERACIÓN DE PÁGINAS "Página X de Y"
+            const totalPages = doc.internal.getNumberOfPages();
+            for (let p = 1; p <= totalPages; p++) {
+                doc.setPage(p);
+                doc.setDrawColor(203, 213, 225);
+                doc.line(marginLeft, pageHeight - 13, pageWidth - marginRight, pageHeight - 13);
+
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8);
+                doc.setTextColor(100, 116, 139);
+                doc.text(
+                    sanitizePdfText(`Matemáticas: Proporcionalidad y Porcentajes - ${studentRecord.name} (${studentRecord.group})`),
+                    marginLeft,
+                    pageHeight - 8
+                );
+                doc.text(
+                    sanitizePdfText(`Página ${p} de ${totalPages}`),
+                    pageWidth - marginRight - 22,
+                    pageHeight - 8
+                );
+            }
+
+            const safeStudentName = studentRecord.name
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9]/g, '_');
+
+            doc.save(`Informe_Matematicas_Proporcionalidad_Porcentajes_${safeStudentName}.pdf`);
+        }
+    </script>
+</body>
+</html>
